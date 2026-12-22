@@ -1,0 +1,370 @@
+// Game/Season Info:
+Mod Name = F1 Challenge
+Track Filter = *
+Vehicle Filter = *
+SafetyCar = Safety_AI.veh
+
+Matchmaker = match.rfactor.net
+Matchmaker TCP Port = 39001
+Matchmaker UDP Port = 39002
+Loading Bar Color = 16750848
+RaceCast Location = racecast.rfactor.net
+
+Max Opponents = 21   // maximum opponents in practice/quick race/grand prix/championship (21 AI + 1 player = 22)
+Min Championship Opponents = 21 // minimum opponents in championship only (forces full 22-car grid)
+
+ConfigOverrides
+{
+  SoundDir=MODDATA\F1_CHALLENGE\SOUNDS\
+  VehicleSound=MODDATA\F1_CHALLENGE\SOUNDS\VEHICLE\
+  VehiclesDir=MODDATA\F1_CHALLENGE\VEHICLES\
+  PitsDir=MODDATA\F1_CHALLENGE\SCRIPTS\
+  DriversDir=MODDATA\F1_CHALLENGE\TALENT\
+  OptionsSounds=MODDATA\F1_CHALLENGE\UIDATA\UISOUNDS\
+  OptionsDir=MODDATA\F1_CHALLENGE\UIDATA\
+  MovieDir=MODDATA\F1_CHALLENGE\MOVIEFILES\
+  MusicDir=MODDATA\F1_CHALLENGE\MUSIC\
+}
+
+Drafting 
+{ 
+  BaseDropoff=0.180 // higher number -> more drafting effect (default=0.185)
+  LeadingExponent=1.95 // higher number -> lower effect on leader (default=2.0)
+  FollowingExponent=1.8 // higher number -> lower effect on followers (default=2.0)
+  VehicleWidth=1.6 // helps determine base width of wake (default=1.9)
+  SideEffect=0.30 // negative effects of side-by-side drafting (default=0.35, used to be ~3.0 which was way too strong!)
+  SideLeadingExponent=2.0 // added to regular LeadingExponent to affect the side wake (default=2.0, used to be 0.0)
+  SideFollowingExponent=5.0 // added to regular FollowingExponent to affect the side wake (default=5.0, used to be 0.0)
+}
+
+// Race season definitions
+
+Season = Academy Challenge
+{
+  FullSeasonName = Academy Challenge
+  BaseCreditMult = 1.0
+  MinExperience = 0
+  EntryFee = 0
+  Vehicle Filter = Academy
+
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 180
+  QualifyDuration = 10
+  PitSpeedingAllowance = 4.0
+
+  SceneOrder
+  {
+    Silverstone2006
+    A1Ring2003
+    Nurburgring2001
+    2001_Barcelona
+    2001_Montreal
+    2001_Imola
+    Melbourne2006
+  }
+}
+
+Season = F1 1999
+{
+  FullSeasonName = F1 1999
+  BaseCreditMult = 2.0
+  MinExperience = 0
+  EntryFee = 0
+  Vehicle Filter = F1_1999
+
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 180
+  QualifyDuration = 10
+  PitSpeedingAllowance = 4.0
+
+  SceneOrder
+  {
+    Melbourne2006
+    Interlagos2006
+    2001_Imola
+    MonteCarlo98
+    2001_Barcelona
+    2001_Montreal
+    MagnyCours98
+    Silverstone2006
+    A1Ring2003
+    Hockenheim_RFE
+    Hungaroring98
+    2001_Spa
+    Monza98
+    Nurburgring2001
+    Sepang2006
+    Suzuka98
+  }
+}
+
+Season = F1 2000
+{
+  FullSeasonName = F1 2000
+  BaseCreditMult = 2.0
+  MinExperience = 0
+  EntryFee = 0
+  Vehicle Filter = F1_2000
+
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 180
+  QualifyDuration = 10
+  PitSpeedingAllowance = 4.0
+
+  SceneOrder
+  {
+    Melbourne2006
+    Interlagos2006
+    2001_Imola
+    Silverstone2006
+    2001_Barcelona
+    Nurburgring2001
+    MonteCarlo98
+    2001_Montreal
+    MagnyCours98
+    A1Ring2003
+    Hockenheim_RFE
+    Hungaroring98
+    2001_Spa
+    Monza2006
+    Indianapolis2006
+    Suzuka98
+    Sepang2006
+  }
+}
+
+Season = F1 2001
+{
+  FullSeasonName = F1 2001
+  BaseCreditMult = 2.0
+  MinExperience = 0
+  EntryFee = 0
+  Vehicle Filter = F1_2001
+
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 180
+  QualifyDuration = 10
+  PitSpeedingAllowance = 4.0
+
+  SceneOrder
+  {
+    Melbourne2006
+    Sepang2006
+    Interlagos2006
+    2001_Imola
+    2001_Barcelona
+    A1Ring2003
+    MonteCarlo98
+    2001_Montreal
+    Nurburgring2001
+    MagnyCours98
+    Silverstone2006
+    Hockenheim_RFE
+    Hungaroring98
+    2001_Spa
+    Monza2006
+    Indianapolis2006
+    Suzuka98
+  }
+}
+
+Season = F1 2002
+{
+  FullSeasonName = F1 2002
+  BaseCreditMult = 2.0
+  MinExperience = 0
+  EntryFee = 0
+  Vehicle Filter = F1_2002
+
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 180
+  QualifyDuration = 10
+  PitSpeedingAllowance = 4.0
+
+  SceneOrder
+  {
+    Melbourne2006
+    Sepang2006
+    Interlagos2006
+    2001_Imola
+    2001_Barcelona
+    A1Ring2003
+    MonteCarlo98
+    Montreal2006
+    Nuerburgring2006
+    Silverstone2006
+    MagnyCours98
+    Hockenheim2006
+    Hungaroring98
+    2001_Spa
+    Monza2006
+    Indianapolis2006
+    Suzuka98
+  }
+}
+
+DefaultScoring
+{
+  RacePitKPH = 100
+  QualPitKPH = 80
+  NormalPitKPH = 80
+  FormationSpeedKPH = 160
+  Practice1Day = Friday
+  Practice1Start = 11:00
+  Practice1Duration = 60
+  Practice2Day = Friday
+  Practice2Start = 14:00
+  Practice2Duration = 60
+  Practice3Day = Saturday
+  Practice3Start = 11:00
+  Practice3Duration = 60
+  Practice4Day = Saturday
+  Practice4Start = 13:15
+  Practice4Duration = 15
+  QualifyDay = Saturday
+  QualifyStart = 14:00
+  QualifyDuration = 10
+  QualifyLaps = 12
+  WarmupDay = Sunday
+  WarmupStart = 9:00
+  WarmupDuration = 30
+  RaceDay = Sunday
+  RaceStart = 14:00
+  RaceLaps = 50
+  RaceTime = 120
+
+  //RULES (See "NSCRS06.rfm", for full rules list and descriptions)
+
+  PitSpeedingAllowance = 4.0
+
+  // 1 = steering lock, 2 = brake pressure, 4 = starting fuel, 8 = fuel strategy, 16 = tire compound, 32 = brake bias, 64 = front wing, 128 = engine settings (rev limit, boost, and engine braking)
+  FreeSettings = 255
+
+}
+
+// Money and experience accumulation (mostly multipliers for hard-coded values
+// which have various factors taken into account like number of competitors)
+StartingMoney = 100        // always start with zero experience, but you need some money
+StartingVehicle=Academy01
+DriveAnyUnlocked = 2         // 0 = must own to drive, 1 = must be unlocked to drive, 2 = drive anything
+BaseCreditMult = 1.0         // base which is multiplied by all the other multipliers
+LapMoneyMult = 1.0           // laps completed (based roughly on expected lap times)
+LapExpMult = 1.0
+FineMoneyMult = 0.0          // fines
+FineExpMult = 0.0
+PoleSingleMoneyMult = 1.0    // pole positions in single player
+PoleSingleExpMult = 1.0
+PoleCareerMoneyMult = 1.0    // pole positions in career mode
+PoleCareerExpMult = 1.0
+PoleMultiMoneyMult = 1.0     // pole positions in multiplayer
+PoleMultiExpMult = 1.0
+WinSingleMoneyMult = 1.0     // wins in single player
+WinSingleExpMult = 1.0
+WinCareerMoneyMult = 1.0     // wins in career mode
+WinCareerExpMult = 1.0
+WinMultiMoneyMult = 1.0      // wins in multiplayer
+WinMultiExpMult = 1.0
+PointsSingleMoneyMult = 1.0  // points in single player
+PointsSingleExpMult = 1.0
+PointsCareerMoneyMult = 1.0  // points in career mode
+PointsCareerExpMult = 1.0
+PointsMultiMoneyMult = 1.0   // points in multiplayer
+PointsMultiExpMult = 1.0
+
+// Season scoring info
+SeasonScoringInfo
+{
+  FirstPlace = 10
+  SecondPlace = 6
+  ThirdPlace = 4
+  FourthPlace = 3
+  FifthPlace = 2
+  SixthPlace = 1
+}
+
+SceneOrder // first one in the list will be the default track when loading up the first time
+{
+  Melbourne2006
+  Interlagos2006
+  2001_Imola
+  MonteCarlo98
+  2001_Barcelona
+  2001_Montreal
+  MagnyCours98
+  Silverstone2006
+  A1Ring2003
+  Hockenheim_RFE
+  Hungaroring98
+  2001_Spa
+  Monza98
+  Nurburgring2001
+  Sepang2006
+  Suzuka98
+  Monza2006
+  Indianapolis2006
+  Montreal2006
+  Nuerburgring2006
+  Hockenheim2006
+  Melbourne2006_B
+  Interlagos2006_B
+  2001_Imola_B
+  MonteCarlo98_B
+  2001_Barcelona_B
+  2001_Montreal_B
+  MagnyCours98_B
+  Silverstone2006_B
+  A1Ring2003_B
+  Hockenheim_RFE_B
+  Hungaroring98_B
+  2001_Spa_B
+  Monza98_B
+  Nurburgring2001_B
+  Sepang2006_B
+  Suzuka98_B
+  Monza2006_B
+  Indianapolis2006_B
+  Montreal2006_B
+  Nuerburgring2006_B
+  Hockenheim2006_B
+}
+
+// Pitstop locations in order from front to back, with the number
+// of vehicles sharing each pit ... if the order needs to be
+// reversed on an individual track, set "ReversePitOrder=1" in
+// the track-specific GDB file.
+// These are now "pit group" names, not necessarily team names.
+// In the VEH file, the pit group defaults to the team name but
+// can be overridden by defining "PitGroup=<name>".
+PitGroupOrder
+{
+  // format is: PitGroup = <# of vehicles sharing pit>, <groupname>
+  PitGroup = 2, Group1
+  PitGroup = 2, Group2
+  PitGroup = 2, Group3
+  PitGroup = 2, Group4
+  PitGroup = 2, Group5
+  PitGroup = 2, Group6
+  PitGroup = 2, Group7
+  PitGroup = 2, Group8
+  PitGroup = 2, Group9
+  PitGroup = 2, Group10
+  PitGroup = 2, Group11
+  PitGroup = 2, Group12
+  PitGroup = 2, Group13
+  PitGroup = 2, Group14
+  PitGroup = 2, Group15
+  PitGroup = 2, Group16
+  PitGroup = 2, Group17
+}
+
+

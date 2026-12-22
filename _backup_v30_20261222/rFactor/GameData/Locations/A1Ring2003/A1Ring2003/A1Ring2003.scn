@@ -1,0 +1,3127 @@
+CUBEASF
+
+//-------------------------------------------------------
+
+SearchPath=.
+SearchPath=A1Ring2003
+SearchPath=A1Ring2003\A1Ring2003
+
+//-------------------------------------------------------
+
+MASFile=commonmaps.mas
+MASFile=A1Ring2003.MAS
+MASFile=A1Ring2003Maps.MAS
+
+//-------------------------------------------------------
+
+View=mainview
+{
+  Clear=True
+  Color=(139, 191, 239)
+  Size=(1.0, 1.0) Center=(0.5, 0.5)
+  FOV=(76.75, 66.50)
+  ClipPlanes=(0.50, 7500.00)
+  View=rearview
+  {
+    Clear=True
+    Color=(139, 191, 239)
+    Size=(1024.0, 64.0) Center=(512.0, 32.0)
+    FOV=(66.5, 66.5)p
+    ClipPlanes=(0.50, 1000.00)
+  }
+}
+
+//-------------------------------------------------------
+
+GroupMethod=Dynamic
+AmbientColor=(100, 109, 136)
+FogMode=LINEAR FogIn=(100.00) FogOut=(3850.00) FogDensity=(0.975) FogColor=(72, 116, 165)
+
+//-------------------Lights------------------------------------
+
+Light=FDirect01
+{
+Type=Directional Dir=(0.279204,-0.932359,-0.229680) Color=(236, 237, 255)
+}
+
+//-------------------------------------------------------------
+Instance=skyboxi
+{
+  Moveable=True
+  MeshFile=skyboxi.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+  Pos=(0.0,-10.0,0.0)
+  Instance=Sky
+  {
+  Moveable=True 
+  MeshFile=Sky.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+  Pos=(0.0,-10.0,0.0)
+  }  
+}
+
+//--------------------------TIMINGS---------------------------------------
+
+Instance=xfinish
+{
+  Render=False Change=False VisGroups=(32)
+  MeshFile=xfinish.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xsector1
+{
+  Render=False Change=False VisGroups=(32)
+  MeshFile=xsector1.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xsector2
+{
+  Render=False Change=False VisGroups=(32)
+  MeshFile=xsector2.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xpitin
+{
+  Render=False Change=False VisGroups=(32)
+  MeshFile=xpitin.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+Instance=xpitout
+{
+  Render=False Change=False VisGroups=(32)
+  MeshFile=xpitout.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+
+//---------------------------PIT&STARTLIGHTS------------------------------
+
+Instance=pitglowout
+{
+ VisGroups=(32)
+ MeshFile=pitglowout.gmt CollTarget=False HATTarget=True ShadowReceiver=True
+}
+ Instance=pitglowin
+{
+ VisGroups=(32)
+ MeshFile=pitglowin.gmt CollTarget=False HATTarget=True ShadowReceiver=True
+}
+Instance=pitlightout
+{
+ MeshFile=pitlightout.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=pitlightin
+{
+ MeshFile=pitlightin.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=startglow
+{
+VisGroups=(32)
+MeshFile=startglow.gmt CollTarget=False HATTarget=True ShadowReceiver=True
+}
+Instance=startlight
+{
+VisGroups=(32)
+MeshFile=startlight.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+
+//-------------------Lightpoles---------------------------------------------------
+
+Instance=litpole
+{
+VisGroups=(38)
+MeshFile=litpole.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole001
+{
+VisGroups=(38)
+MeshFile=litpole001.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole002
+{
+VisGroups=(38)
+MeshFile=litpole002.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole003
+{
+VisGroups=(38)
+MeshFile=litpole003.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole004
+{
+VisGroups=(38)
+MeshFile=litpole004.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole005
+{
+VisGroups=(38)
+MeshFile=litpole005.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole006
+{
+VisGroups=(38)
+MeshFile=litpole006.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole007
+{
+VisGroups=(38)
+MeshFile=litpole007.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole008
+{
+VisGroups=(38)
+MeshFile=litpole008.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole009
+{
+VisGroups=(38)
+MeshFile=litpole009.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole010
+{
+VisGroups=(38)
+MeshFile=litpole010.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole012
+{
+VisGroups=(38)
+MeshFile=litpole012.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole014
+{
+VisGroups=(38)
+MeshFile=litpole014.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole015
+{
+VisGroups=(38)
+MeshFile=litpole015.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole016
+{
+VisGroups=(38)
+MeshFile=litpole016.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole017
+{
+VisGroups=(38)
+MeshFile=litpole017.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole018
+{
+VisGroups=(38)
+MeshFile=litpole018.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole019
+{
+VisGroups=(38)
+MeshFile=litpole019.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole020
+{
+VisGroups=(38)
+MeshFile=litpole020.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole021
+{
+VisGroups=(38)
+MeshFile=litpole021.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole022
+{
+VisGroups=(38)
+MeshFile=litpole022.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole023
+{
+VisGroups=(38)
+MeshFile=litpole023.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole024
+{
+VisGroups=(38)
+MeshFile=litpole024.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole025
+{
+VisGroups=(38)
+MeshFile=litpole025.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole026
+{
+VisGroups=(38)
+MeshFile=litpole026.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole027
+{
+VisGroups=(38)
+MeshFile=litpole027.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole028
+{
+VisGroups=(38)
+MeshFile=litpole028.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole029
+{
+VisGroups=(38)
+MeshFile=litpole029.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole030
+{
+VisGroups=(38)
+MeshFile=litpole030.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole031
+{
+VisGroups=(38)
+MeshFile=litpole031.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole032
+{
+VisGroups=(38)
+MeshFile=litpole032.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole033
+{
+VisGroups=(38)
+MeshFile=litpole033.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole034
+{
+VisGroups=(38)
+MeshFile=litpole034.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole035
+{
+VisGroups=(38)
+MeshFile=litpole035.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole036
+{
+VisGroups=(38)
+MeshFile=litpole036.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole037
+{
+VisGroups=(38)
+MeshFile=litpole037.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole038
+{
+VisGroups=(38)
+MeshFile=litpole038.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole039
+{
+VisGroups=(38)
+MeshFile=litpole039.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole040
+{
+VisGroups=(38)
+MeshFile=litpole040.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole041
+{
+VisGroups=(38)
+MeshFile=litpole041.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole042
+{
+VisGroups=(38)
+MeshFile=litpole042.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole043
+{
+VisGroups=(38)
+MeshFile=litpole043.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole044
+{
+VisGroups=(38)
+MeshFile=litpole044.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole045
+{
+VisGroups=(38)
+MeshFile=litpole045.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole046
+{
+VisGroups=(38)
+MeshFile=litpole046.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole047
+{
+VisGroups=(38)
+MeshFile=litpole047.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole048
+{
+VisGroups=(38)
+MeshFile=litpole048.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole049
+{
+VisGroups=(38)
+MeshFile=litpole049.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole050
+{
+VisGroups=(38)
+MeshFile=litpole050.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole051
+{
+VisGroups=(38)
+MeshFile=litpole051.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole052
+{
+VisGroups=(38)
+MeshFile=litpole052.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole053
+{
+VisGroups=(38)
+MeshFile=litpole053.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole054
+{
+VisGroups=(38)
+MeshFile=litpole054.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole055
+{
+VisGroups=(38)
+MeshFile=litpole055.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole056
+{
+VisGroups=(38)
+MeshFile=litpole056.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole057
+{
+VisGroups=(38)
+MeshFile=litpole057.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole058
+{
+VisGroups=(38)
+MeshFile=litpole058.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole059
+{
+VisGroups=(38)
+MeshFile=litpole059.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole060
+{
+VisGroups=(38)
+MeshFile=litpole060.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole061
+{
+VisGroups=(38)
+MeshFile=litpole061.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole062
+{
+VisGroups=(38)
+MeshFile=litpole062.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole063
+{
+VisGroups=(38)
+MeshFile=litpole063.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole064
+{
+VisGroups=(38)
+MeshFile=litpole064.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole065
+{
+VisGroups=(38)
+MeshFile=litpole065.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole066
+{
+VisGroups=(38)
+MeshFile=litpole066.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole067
+{
+VisGroups=(38)
+MeshFile=litpole067.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole068
+{
+VisGroups=(38)
+MeshFile=litpole068.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole069
+{
+VisGroups=(38)
+MeshFile=litpole069.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole070
+{
+VisGroups=(38)
+MeshFile=litpole070.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole071
+{
+VisGroups=(38)
+MeshFile=litpole071.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole072
+{
+VisGroups=(38)
+MeshFile=litpole072.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole073
+{
+VisGroups=(38)
+MeshFile=litpole073.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole074
+{
+VisGroups=(38)
+MeshFile=litpole074.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole075
+{
+VisGroups=(38)
+MeshFile=litpole075.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole076
+{
+VisGroups=(38)
+MeshFile=litpole076.gmt CollTarget=True HATTarget=False ShadowReciever=False 
+}
+Instance=litpole077
+{
+VisGroups=(38)
+MeshFile=litpole077.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole078
+{
+VisGroups=(38)
+MeshFile=litpole078.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole079
+{
+VisGroups=(38)
+MeshFile=litpole079.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole080
+{
+VisGroups=(38)
+MeshFile=litpole080.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole081
+{
+VisGroups=(38)
+MeshFile=litpole081.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole082
+{
+VisGroups=(38)
+MeshFile=litpole082.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole083
+{
+VisGroups=(38)
+MeshFile=litpole083.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole084
+{
+VisGroups=(38)
+MeshFile=litpole084.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole085
+{
+VisGroups=(38)
+MeshFile=litpole085.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole086
+{
+VisGroups=(38)
+MeshFile=litpole086.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+Instance=litpole067001
+{
+VisGroups=(38)
+MeshFile=litpole067001.gmt CollTarget=True HATTarget=False ShadowReciever=False
+}
+
+//--------------------------Decorations---------------------------------------------------------
+
+
+VisGroups=(96)
+MeshFile=occan001.gmt CollTarget=False HATTarget=False
+}
+Instance=trnsvan
+{
+VisGroups=(96)
+MeshFile=trnsvan.gmt CollTarget=False HATTarget=False ShadowReceiver=True 
+}
+Instance=trnsvan001
+{
+VisGroups=(96)
+MeshFile=trnsvan001.gmt CollTarget=False HATTarget=False ShadowReceiver=True 
+}
+Instance=trnsvan002
+{
+VisGroups=(96)
+MeshFile=trnsvan002.gmt CollTarget=False HATTarget=False ShadowReceiver=True 
+}
+Instance=trnsvan002001
+{
+VisGroups=(96)
+MeshFile=trnsvan002001.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=trucks
+{
+VisGroups=(96)
+MeshFile=trucks.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=trucks001
+{
+VisGroups=(96)
+MeshFile=trucks001.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=trucks002
+{
+VisGroups=(96)
+MeshFile=trucks002.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=trucks003
+{
+VisGroups=(96)
+MeshFile=trucks003.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=trucks004
+{
+VisGroups=(96)
+MeshFile=trucks004.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker
+{
+VisGroups=(96)
+MeshFile=worker.gmt CollTarget=False HATTarget=False ShadowReceiver=True 
+}
+Instance=worker001
+{
+VisGroups=(96)
+MeshFile=worker001.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker002
+{
+VisGroups=(96)
+MeshFile=worker002.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker003
+{
+VisGroups=(96)
+MeshFile=worker003.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker004
+{
+VisGroups=(96)
+MeshFile=worker004.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker005
+{
+VisGroups=(96)
+MeshFile=worker005.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker006
+{
+VisGroups=(96)
+MeshFile=worker006.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker007
+{
+VisGroups=(96)
+MeshFile=worker007.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker008
+{
+VisGroups=(96)
+MeshFile=worker008.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker010
+{
+VisGroups=(96)
+MeshFile=worker010.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker011
+{
+VisGroups=(96)
+MeshFile=worker011.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker012
+{
+VisGroups=(96)
+MeshFile=worker012.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker013
+{
+VisGroups=(96)
+MeshFile=worker013.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker014
+{
+VisGroups=(96)
+MeshFile=worker014.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker015
+{
+VisGroups=(96)
+MeshFile=worker015.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker016
+{
+VisGroups=(96)
+MeshFile=worker016.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker017
+{
+VisGroups=(96)
+MeshFile=worker017.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker018
+{
+VisGroups=(96)
+MeshFile=worker018.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker019
+{
+VisGroups=(96)
+MeshFile=worker019.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker020
+{
+VisGroups=(96)
+MeshFile=worker020.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker021
+{
+VisGroups=(96)
+MeshFile=worker021.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker022
+{
+VisGroups=(96)
+MeshFile=worker022.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker023
+{
+VisGroups=(96)
+MeshFile=worker023.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker024
+{
+VisGroups=(96)
+MeshFile=worker024.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker025
+{
+VisGroups=(96)
+MeshFile=worker025.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker026
+{
+VisGroups=(96)
+MeshFile=worker026.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker027
+{
+VisGroups=(96)
+MeshFile=worker027.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker028
+{
+VisGroups=(96)
+MeshFile=worker028.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker029
+{
+VisGroups=(96)
+MeshFile=worker029.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker030
+{
+VisGroups=(96)
+MeshFile=worker030.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=worker031
+{
+VisGroups=(96)
+MeshFile=worker031.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+
+//----------------------------------------------------------------------------------------------
+
+Instance=blbd01
+{
+VisGroups=(36)
+MeshFile=blbd01.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd02
+{
+VisGroups=(36)
+MeshFile=blbd02.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd03
+{
+VisGroups=(36)
+MeshFile=blbd03.gmt CollTarget=False HATTarget=False ShadowReceiver=False 
+}
+Instance=blbd04
+{
+VisGroups=(36)
+MeshFile=blbd04.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd05
+{
+VisGroups=(36)
+MeshFile=blbd05.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd06
+{
+VisGroups=(36)
+MeshFile=blbd06.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd07
+{
+VisGroups=(36)
+MeshFile=blbd07.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd08
+{
+VisGroups=(36)
+MeshFile=blbd08.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd09
+{
+VisGroups=(36)
+MeshFile=blbd09.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd10
+{
+VisGroups=(36)
+MeshFile=blbd10.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd11
+{
+VisGroups=(36)
+MeshFile=blbd11.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd14
+{
+VisGroups=(36)
+MeshFile=blbd14.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd15
+{
+VisGroups=(36)
+MeshFile=blbd15.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd16
+{
+VisGroups=(36)
+MeshFile=blbd16.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd17
+{
+VisGroups=(36)
+MeshFile=blbd17.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd654
+{
+VisGroups=(36)
+MeshFile=blbd654.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=blbd655
+{
+VisGroups=(36)
+MeshFile=blbd655.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=bldg01
+{
+MeshFile=bldg01.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg02
+{
+MeshFile=bldg02.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg03
+{
+MeshFile=bldg03.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg04
+{
+MeshFile=bldg04.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg05
+{
+MeshFile=bldg05.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg06
+{
+MeshFile=bldg06.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg07
+{
+MeshFile=bldg07.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=bldg08
+{
+MeshFile=bldg08.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=brdg01
+{
+VisGroups=(4)
+MeshFile=brdg01.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg02
+{
+VisGroups=(4)
+MeshFile=brdg02.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg03
+{
+VisGroups=(4)
+MeshFile=brdg03.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg04
+{
+VisGroups=(4)
+MeshFile=brdg04.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg05
+{
+VisGroups=(4)
+MeshFile=brdg05.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg06
+{
+VisGroups=(4)
+MeshFile=brdg06.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg07
+{
+VisGroups=(4)
+MeshFile=brdg07.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdg08
+{
+MeshFile=brdg08.gmt CollTarget=True HATTarget=True ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=brdgin01
+{
+VisGroups=(4)
+MeshFile=brdgin01.gmt CollTarget=True HATTarget=False ShadowReceiver=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=cam100
+{
+VisGroups=(102)
+MeshFile=cam100.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam101
+{
+VisGroups=(102)
+MeshFile=cam101.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam102
+{
+VisGroups=(102)
+MeshFile=cam102.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam103
+{
+VisGroups=(102)
+MeshFile=cam103.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam105
+{
+VisGroups=(102)
+MeshFile=cam105.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam106
+{
+VisGroups=(102)
+MeshFile=cam106.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam107
+{
+VisGroups=(102)
+MeshFile=cam107.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam108
+{
+VisGroups=(102)
+MeshFile=cam108.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam109
+{
+VisGroups=(102)
+MeshFile=cam109.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam110
+{
+VisGroups=(102)
+MeshFile=cam110.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam111
+{
+VisGroups=(102)
+MeshFile=cam111.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam112
+{
+VisGroups=(102)
+MeshFile=cam112.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam113
+{
+VisGroups=(102)
+MeshFile=cam113.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam114
+{
+VisGroups=(102)
+MeshFile=cam114.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=cam115
+{
+VisGroups=(102)
+MeshFile=cam115.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+} 
+Instance=crane01
+{
+VisGroups=(32)
+MeshFile=crane01.gmt CollTarget=False HATTarget=False ShadowReceiver=True ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=crane07
+{
+	VisGroups=(32)
+	MeshFile=crane07.gmt CollTarget=False HATTarget=False 
+}
+Instance=fnce01
+{
+VisGroups=(32)
+MeshFile=fnce01.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce02
+{
+VisGroups=(32)
+MeshFile=fnce02.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce03
+{
+VisGroups=(32)
+MeshFile=fnce03.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce04
+{
+VisGroups=(32)
+MeshFile=fnce04.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce05
+{
+VisGroups=(32)
+MeshFile=fnce05.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce06
+{
+VisGroups=(32)
+MeshFile=fnce06.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce07
+{
+VisGroups=(32)
+MeshFile=fnce07.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce08
+{
+VisGroups=(32)
+MeshFile=fnce08.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce09
+{
+VisGroups=(32)
+MeshFile=fnce09.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce10
+{
+VisGroups=(32)
+MeshFile=fnce10.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce12
+{
+VisGroups=(32)
+MeshFile=fnce12.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce14
+{
+VisGroups=(32)
+MeshFile=fnce14.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce15
+{
+VisGroups=(32)
+MeshFile=fnce15.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce334
+{
+VisGroups=(32)
+MeshFile=fnce334.gmt CollTarget=True HATTarget=True
+}
+Instance=fnce335
+{
+VisGroups=(32)
+MeshFile=fnce335.gmt CollTarget=True HATTarget=True
+}
+Instance=gstdet01
+{
+MeshFile=gstdet01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstdet02
+{
+MeshFile=gstdet02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstdet03
+{
+MeshFile=gstdet03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstdet04
+{
+MeshFile=gstdet04.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstnd01
+{
+MeshFile=gstnd01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstnd02
+{
+MeshFile=gstnd02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=gstnd03
+{
+MeshFile=gstnd03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=hut01
+{
+VisGroups=(32)
+MeshFile=hut01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=hut02
+{
+VisGroups=(32)
+MeshFile=hut02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=jumbo01
+{
+VisGroups=(32)
+MeshFile=jumbo01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=jumbo02
+{
+VisGroups=(32)
+MeshFile=jumbo02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=jumbo03
+{
+VisGroups=(32)
+MeshFile=jumbo03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=jumbo01001
+{
+VisGroups=(32)
+MeshFile=jumbo01001.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=line19
+{
+MeshFile=line19.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=line20
+{
+MeshFile=line20.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=line21
+{
+MeshFile=line21.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=line22
+{
+MeshFile=line22.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=lptree01
+{
+VisGroups=(38)
+MeshFile=lptree01.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree02
+{
+VisGroups=(38)
+MeshFile=lptree02.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree03
+{
+VisGroups=(38)
+MeshFile=lptree03.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree04
+{
+VisGroups=(38)
+MeshFile=lptree04.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree05
+{
+VisGroups=(38)
+MeshFile=lptree05.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree06
+{
+VisGroups=(38)
+MeshFile=lptree06.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree07
+{
+VisGroups=(38)
+MeshFile=lptree07.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree08
+{
+VisGroups=(38)
+MeshFile=lptree08.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree09
+{
+VisGroups=(38)
+MeshFile=lptree09.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree10
+{
+VisGroups=(38)
+MeshFile=lptree10.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree11
+{
+VisGroups=(38)
+MeshFile=lptree11.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree12
+{
+VisGroups=(38)
+MeshFile=lptree12.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree13
+{
+VisGroups=(38)
+MeshFile=lptree13.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree14
+{
+VisGroups=(38)
+MeshFile=lptree14.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree15
+{
+VisGroups=(38)
+MeshFile=lptree15.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree16
+{
+VisGroups=(38)
+MeshFile=lptree16.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree17
+{
+VisGroups=(38)
+MeshFile=lptree17.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree18
+{
+VisGroups=(38)
+MeshFile=lptree18.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree19
+{
+VisGroups=(38)
+MeshFile=lptree19.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree20
+{
+VisGroups=(38)
+MeshFile=lptree20.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree21
+{
+VisGroups=(38)
+MeshFile=lptree21.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree23
+{
+VisGroups=(38)
+MeshFile=lptree23.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree25
+{
+VisGroups=(38)
+MeshFile=lptree25.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree26
+{
+VisGroups=(38)
+MeshFile=lptree26.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree27
+{
+VisGroups=(38)
+MeshFile=lptree27.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree28
+{
+VisGroups=(38)
+MeshFile=lptree28.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree29
+{
+VisGroups=(38)
+MeshFile=lptree29.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree30
+{
+VisGroups=(38)
+MeshFile=lptree30.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree31
+{
+VisGroups=(38)
+MeshFile=lptree31.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree32
+{
+VisGroups=(38)
+MeshFile=lptree32.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree33
+{
+VisGroups=(38)
+MeshFile=lptree33.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree34
+{
+VisGroups=(38)
+MeshFile=lptree34.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree35
+{
+VisGroups=(38)
+MeshFile=lptree35.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree36
+{
+VisGroups=(38)
+MeshFile=lptree36.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree37
+{
+VisGroups=(38)
+MeshFile=lptree37.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree37001
+{
+VisGroups=(38)
+MeshFile=lptree37001.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree37002
+{
+VisGroups=(38)
+MeshFile=lptree37002.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree38
+{
+VisGroups=(38)
+MeshFile=lptree38.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree39
+{
+VisGroups=(38)
+MeshFile=lptree39.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree40
+{
+VisGroups=(38)
+MeshFile=lptree40.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree41
+{
+VisGroups=(38)
+MeshFile=lptree41.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree42
+{
+VisGroups=(38)
+MeshFile=lptree42.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree43
+{
+VisGroups=(38)
+MeshFile=lptree43.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree44
+{
+VisGroups=(38)
+MeshFile=lptree44.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree45
+{
+VisGroups=(38)
+MeshFile=lptree45.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree46
+{
+VisGroups=(38)
+MeshFile=lptree46.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree47
+{
+VisGroups=(38)
+MeshFile=lptree47.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree48
+{
+VisGroups=(38)
+MeshFile=lptree48.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree49
+{
+VisGroups=(38)
+MeshFile=lptree49.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50
+{
+VisGroups=(38)
+MeshFile=lptree50.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50001
+{
+VisGroups=(38)
+MeshFile=lptree50001.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50002
+{
+VisGroups=(38)
+MeshFile=lptree50002.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50003
+{
+VisGroups=(38)
+MeshFile=lptree50003.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50004
+{
+VisGroups=(38)
+MeshFile=lptree50004.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree51
+{
+VisGroups=(38)
+MeshFile=lptree51.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree52
+{
+VisGroups=(38)
+MeshFile=lptree52.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree53
+{
+VisGroups=(38)
+MeshFile=lptree53.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree54
+{
+VisGroups=(38)
+MeshFile=lptree54.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree55
+{
+VisGroups=(38)
+MeshFile=lptree55.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree56
+{
+VisGroups=(38)
+MeshFile=lptree56.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree57
+{
+VisGroups=(38)
+MeshFile=lptree57.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree58
+{
+VisGroups=(38)
+MeshFile=lptree58.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree59
+{
+VisGroups=(38)
+MeshFile=lptree59.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree60
+{
+VisGroups=(38)
+MeshFile=lptree60.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree61
+{
+VisGroups=(38)
+MeshFile=lptree61.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree62
+{
+VisGroups=(38)
+MeshFile=lptree62.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree63
+{
+VisGroups=(38)
+MeshFile=lptree63.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree64
+{
+VisGroups=(38)
+MeshFile=lptree64.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree65
+{
+VisGroups=(38)
+MeshFile=lptree65.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree66
+{
+VisGroups=(38)
+MeshFile=lptree66.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree67
+{
+VisGroups=(38)
+MeshFile=lptree67.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree68
+{
+VisGroups=(38)
+MeshFile=lptree68.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree69
+{
+VisGroups=(38)
+MeshFile=lptree69.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree70
+{
+VisGroups=(38)
+MeshFile=lptree70.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree71
+{
+VisGroups=(38)
+MeshFile=lptree71.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree72
+{
+VisGroups=(38)
+MeshFile=lptree72.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree73
+{
+VisGroups=(38)
+MeshFile=lptree73.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree75
+{
+VisGroups=(38)
+MeshFile=lptree75.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree76
+{
+VisGroups=(38)
+MeshFile=lptree76.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree80
+{
+VisGroups=(38)
+MeshFile=lptree80.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree81
+{
+VisGroups=(38)
+MeshFile=lptree81.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree83
+{
+VisGroups=(38)
+MeshFile=lptree83.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree84
+{
+VisGroups=(38)
+MeshFile=lptree84.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree86
+{
+VisGroups=(38)
+MeshFile=lptree86.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree87
+{
+VisGroups=(38)
+MeshFile=lptree87.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree88
+{
+VisGroups=(38)
+MeshFile=lptree88.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree90
+{
+VisGroups=(38)
+MeshFile=lptree90.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree91
+{
+VisGroups=(38)
+MeshFile=lptree91.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree92
+{
+VisGroups=(38)
+MeshFile=lptree92.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree93
+{
+VisGroups=(38)
+MeshFile=lptree93.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree94
+{
+VisGroups=(38)
+MeshFile=lptree94.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree95
+{
+VisGroups=(38)
+MeshFile=lptree95.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree96
+{
+VisGroups=(38)
+MeshFile=lptree96.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree97
+{
+VisGroups=(38)
+MeshFile=lptree97.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree98
+{
+VisGroups=(38)
+MeshFile=lptree98.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree99
+{
+VisGroups=(38)
+MeshFile=lptree99.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree100
+{
+VisGroups=(38)
+MeshFile=lptree100.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree101
+{
+VisGroups=(38)
+MeshFile=lptree101.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree102
+{
+VisGroups=(38)
+MeshFile=lptree102.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree103
+{
+VisGroups=(38)
+MeshFile=lptree103.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree104
+{
+VisGroups=(38)
+MeshFile=lptree104.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree105
+{
+VisGroups=(38)
+MeshFile=lptree105.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree37001
+{
+VisGroups=(38)
+MeshFile=lptree37001.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree37002
+{
+VisGroups=(38)
+MeshFile=lptree37002.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50001
+{
+VisGroups=(38)
+MeshFile=lptree50001.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50002
+{
+VisGroups=(38)
+MeshFile=lptree50002.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50003
+{
+VisGroups=(38)
+MeshFile=lptree50003.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=lptree50004
+{
+VisGroups=(38)
+MeshFile=lptree50004.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=mesh01
+{
+MeshFile=mesh01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=mesh02
+{
+MeshFile=mesh02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=mesh03
+{
+MeshFile=mesh03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=mesh04
+{
+MeshFile=mesh04.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=object01
+{
+MeshFile=object01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=object02
+{
+MeshFile=object02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=pitbldg01
+{
+MeshFile=pitbldg01.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=pitbldg02
+{
+MeshFile=pitbldg02.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=pitdet01
+{
+MeshFile=pitdet01.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=pitdet03
+{
+MeshFile=pitdet03.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ppl01
+{
+VisGroups=(102)
+MeshFile=ppl01.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl02
+{
+VisGroups=(100)
+ MeshFile=ppl02.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl03
+{
+VisGroups=(102)
+MeshFile=ppl03.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl04
+{
+VisGroups=(100)
+MeshFile=ppl04.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl05
+{
+VisGroups=(102)
+MeshFile=ppl05.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl06
+{
+VisGroups=(100)
+MeshFile=ppl06.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl07
+{
+VisGroups=(102)
+MeshFile=ppl07.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl08
+{
+VisGroups=(100)
+MeshFile=ppl08.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl09
+{
+VisGroups=(102)
+MeshFile=ppl09.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl10
+{
+VisGroups=(100)
+MeshFile=ppl10.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl12
+{
+VisGroups=(102)
+MeshFile=ppl12.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl13
+{
+VisGroups=(100)
+MeshFile=ppl13.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl14
+{
+VisGroups=(102)
+MeshFile=ppl14.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl15
+{
+VisGroups=(100)
+MeshFile=ppl15.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl16
+{
+VisGroups=(102)
+MeshFile=ppl16.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl17
+{
+VisGroups=(100)
+MeshFile=ppl17.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl20
+{
+VisGroups=(102)
+MeshFile=ppl20.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl21
+{
+VisGroups=(100)
+MeshFile=ppl21.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl22
+{
+VisGroups=(102)
+MeshFile=ppl22.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl23
+{
+VisGroups=(100)
+MeshFile=ppl23.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=ppl24
+{
+VisGroups=(102)
+MeshFile=ppl24.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=sfbox01
+{
+MeshFile=sfbox01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida01
+{
+MeshFile=sida01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida02
+{
+MeshFile=sida02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida03
+{
+MeshFile=sida03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida04
+{
+MeshFile=sida04.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida06
+{
+MeshFile=sida06.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida07
+{
+MeshFile=sida07.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida08
+{
+MeshFile=sida08.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida09
+{
+MeshFile=sida09.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida10
+{
+MeshFile=sida10.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=sida11
+{
+MeshFile=sida11.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=stline01
+{
+MeshFile=stline01.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=stline02
+{
+MeshFile=stline02.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=stline05
+{
+MeshFile=stline05.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=tenta
+{
+MeshFile=tenta.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=trak01
+{
+MeshFile=trak01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak02
+{
+MeshFile=trak02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak03
+{
+MeshFile=trak03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak04
+{
+MeshFile=trak04.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak05
+{
+MeshFile=trak05.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak06
+{
+MeshFile=trak06.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak07
+{
+MeshFile=trak07.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak08
+{
+MeshFile=trak08.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak09
+{
+MeshFile=trak09.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak10
+{
+MeshFile=trak10.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak11
+{
+MeshFile=trak11.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak12
+{
+MeshFile=trak12.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak13
+{
+MeshFile=trak13.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak14
+{
+MeshFile=trak14.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak15
+{
+MeshFile=trak15.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak16
+{
+MeshFile=trak16.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak17
+{
+MeshFile=trak17.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak18
+{
+MeshFile=trak18.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak19
+{
+MeshFile=trak19.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak20
+{
+MeshFile=trak20.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=trak22
+{
+MeshFile=trak22.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tree01
+{
+VisGroups=(36) 
+MeshFile=tree01.gmt CollTarget=False HATTarget=False
+}
+Instance=tree02
+{
+VisGroups=(36) 
+MeshFile=tree02.gmt CollTarget=False HATTarget=False
+}
+Instance=tree03
+{ 
+VisGroups=(36) 
+MeshFile=tree03.gmt CollTarget=False HATTarget=False
+}
+Instance=tree04
+{ 
+VisGroups=(36) 
+MeshFile=tree04.gmt CollTarget=False HATTarget=False
+}
+Instance=tree05
+{
+VisGroups=(36) 
+MeshFile=tree05.gmt CollTarget=False HATTarget=False
+}
+Instance=tree06
+{ 
+VisGroups=(36) 
+MeshFile=tree06.gmt CollTarget=False HATTarget=False
+}
+Instance=tree07
+{ 
+VisGroups=(36) 
+MeshFile=tree07.gmt CollTarget=False HATTarget=False
+}
+Instance=tree08
+{ 
+VisGroups=(36) 
+MeshFile=tree08.gmt CollTarget=False HATTarget=False
+}
+Instance=tree09
+{ 
+VisGroups=(36) 
+MeshFile=tree09.gmt CollTarget=False HATTarget=False
+}
+Instance=tree10
+{ 
+VisGroups=(36) 
+MeshFile=tree10.gmt CollTarget=False HATTarget=False
+}
+Instance=tree11
+{ 
+VisGroups=(36) 
+MeshFile=tree11.gmt CollTarget=False HATTarget=False
+}
+Instance=tree12
+{ 
+VisGroups=(36) 
+MeshFile=tree12.gmt CollTarget=False HATTarget=False
+}
+Instance=tree13
+{ 
+VisGroups=(36) 
+MeshFile=tree13.gmt CollTarget=False HATTarget=False
+}
+Instance=tree14
+{ 
+VisGroups=(36) 
+MeshFile=tree14.gmt CollTarget=False HATTarget=False
+}
+Instance=tree15
+{ 
+VisGroups=(36) 
+MeshFile=tree15.gmt CollTarget=False HATTarget=False
+}
+Instance=tree16
+{ 
+VisGroups=(36) 
+MeshFile=tree16.gmt CollTarget=False HATTarget=False 
+}
+Instance=tree17
+{ 
+VisGroups=(36) 
+MeshFile=tree17.gmt CollTarget=False HATTarget=False
+}
+Instance=tree18
+{ 
+VisGroups=(36) 
+MeshFile=tree18.gmt CollTarget=False HATTarget=False
+}
+Instance=tree19
+{ 
+VisGroups=(36) 
+MeshFile=tree19.gmt CollTarget=False HATTarget=False
+}
+Instance=tree20
+{ 
+VisGroups=(36) 
+MeshFile=tree20.gmt CollTarget=False HATTarget=False
+}
+Instance=tree21
+{ 
+VisGroups=(36) 
+MeshFile=tree21.gmt CollTarget=False HATTarget=False
+}
+Instance=tree22
+{ 
+VisGroups=(36) 
+MeshFile=tree22.gmt CollTarget=False HATTarget=False
+}
+Instance=tree23
+{ 
+VisGroups=(36) 
+MeshFile=tree23.gmt CollTarget=False HATTarget=False
+}
+Instance=tree24
+{ 
+VisGroups=(36) 
+MeshFile=tree24.gmt CollTarget=False HATTarget=False
+}
+Instance=tree25
+{ 
+VisGroups=(36) 
+MeshFile=tree25.gmt CollTarget=False HATTarget=False
+}
+Instance=tree26
+{ 
+VisGroups=(36) 
+MeshFile=tree26.gmt CollTarget=False HATTarget=False
+}
+Instance=tree27
+{ 
+VisGroups=(36) 
+MeshFile=tree27.gmt CollTarget=False HATTarget=False
+}
+Instance=tree28
+{ 
+VisGroups=(36) 
+MeshFile=tree28.gmt CollTarget=False HATTarget=False
+}
+Instance=tree29
+{ 
+VisGroups=(36) 
+MeshFile=tree29.gmt CollTarget=False HATTarget=False
+}
+Instance=tree30
+{ 
+VisGroups=(36) 
+MeshFile=tree30.gmt CollTarget=False HATTarget=False
+}
+Instance=tree31
+{
+VisGroups=(36) 
+MeshFile=tree31.gmt CollTarget=False HATTarget=False
+}
+Instance=tree32
+{ 
+VisGroups=(36) 
+MeshFile=tree32.gmt CollTarget=False HATTarget=False
+}
+Instance=tree36
+{ 
+VisGroups=(36) 
+MeshFile=tree36.gmt CollTarget=False HATTarget=False
+}
+Instance=tree37
+{ 
+VisGroups=(36) 
+MeshFile=tree37.gmt CollTarget=False HATTarget=False
+}
+Instance=tree38
+{ 
+VisGroups=(36) 
+MeshFile=tree38.gmt CollTarget=False HATTarget=False
+}
+Instance=tree39
+{ 
+VisGroups=(36) 
+MeshFile=tree39.gmt CollTarget=False HATTarget=False
+}
+Instance=tree40
+{ 
+VisGroups=(36) 
+MeshFile=tree40.gmt CollTarget=False HATTarget=False
+}
+Instance=tree41
+{ 
+VisGroups=(36) 
+MeshFile=tree41.gmt CollTarget=False HATTarget=False
+}
+Instance=tree42
+{ 
+VisGroups=(36) 
+MeshFile=tree42.gmt CollTarget=False HATTarget=False
+}
+Instance=tree43
+{ 
+VisGroups=(36) 
+MeshFile=tree43.gmt CollTarget=False HATTarget=False
+}
+Instance=tree44
+{ 
+VisGroups=(36) 
+MeshFile=tree44.gmt CollTarget=False HATTarget=False
+}
+Instance=tree45
+{ 
+VisGroups=(36) 
+MeshFile=tree45.gmt CollTarget=False HATTarget=False
+}
+Instance=tree46
+{ 
+VisGroups=(36) 
+MeshFile=tree46.gmt CollTarget=False HATTarget=False
+}
+Instance=tree47
+{ 
+VisGroups=(36) 
+MeshFile=tree47.gmt CollTarget=False HATTarget=False
+}
+Instance=tree48
+{ 
+VisGroups=(36) 
+MeshFile=tree48.gmt CollTarget=False HATTarget=False
+}
+Instance=tree49
+{ 
+VisGroups=(36) 
+MeshFile=tree49.gmt CollTarget=False HATTarget=False
+}
+Instance=tree50
+{ 
+VisGroups=(36) 
+MeshFile=tree50.gmt CollTarget=False HATTarget=False
+}
+Instance=tree51
+{ 
+VisGroups=(36) 
+MeshFile=tree51.gmt CollTarget=False HATTarget=False
+}
+Instance=tree52
+{ 
+VisGroups=(36) 
+MeshFile=tree52.gmt CollTarget=False HATTarget=False
+}
+Instance=tree53
+{ 
+VisGroups=(36) 
+MeshFile=tree53.gmt CollTarget=False HATTarget=False
+}
+Instance=tree54
+{ 
+VisGroups=(36) 
+MeshFile=tree54.gmt CollTarget=False HATTarget=False
+}
+Instance=tree55
+{ 
+VisGroups=(36) 
+MeshFile=tree55.gmt CollTarget=False HATTarget=False
+}
+Instance=tree56
+{ 
+VisGroups=(36) 
+MeshFile=tree56.gmt CollTarget=False HATTarget=False
+}
+Instance=tree57
+{ 
+VisGroups=(36) 
+MeshFile=tree57.gmt CollTarget=False HATTarget=False
+}
+Instance=tree58
+{ 
+VisGroups=(36) 
+MeshFile=tree58.gmt CollTarget=False HATTarget=False
+}
+Instance=tree59
+{ 
+VisGroups=(36) 
+MeshFile=tree59.gmt CollTarget=False HATTarget=False
+}
+Instance=tree60
+{ 
+VisGroups=(36) 
+MeshFile=tree60.gmt CollTarget=False HATTarget=False
+}
+Instance=tree61
+{ 
+VisGroups=(36) 
+MeshFile=tree61.gmt CollTarget=False HATTarget=False
+}
+Instance=tree62
+{ 
+VisGroups=(36) 
+MeshFile=tree62.gmt CollTarget=False HATTarget=False
+}
+Instance=tree63
+{ 
+VisGroups=(36) 
+MeshFile=tree63.gmt CollTarget=False HATTarget=False
+}
+Instance=tree64
+{ 
+VisGroups=(36) 
+MeshFile=tree64.gmt CollTarget=False HATTarget=False
+}
+Instance=tree65
+{ 
+VisGroups=(36) 
+MeshFile=tree65.gmt CollTarget=False HATTarget=False
+}
+Instance=tree66
+{ 
+VisGroups=(36) 
+MeshFile=tree66.gmt CollTarget=False HATTarget=False
+}
+Instance=tree67
+{ 
+VisGroups=(36) 
+MeshFile=tree67.gmt CollTarget=False HATTarget=False
+}
+Instance=tree68
+{ 
+VisGroups=(36) 
+MeshFile=tree68.gmt CollTarget=False HATTarget=False
+}
+Instance=tree69
+{ 
+VisGroups=(36) 
+MeshFile=tree69.gmt CollTarget=False HATTarget=False
+}
+Instance=tree70
+{ 
+VisGroups=(36) 
+MeshFile=tree70.gmt CollTarget=False HATTarget=False
+}
+Instance=tree71
+{ 
+VisGroups=(36) 
+MeshFile=tree71.gmt CollTarget=False HATTarget=False
+}
+Instance=tree72
+{ 
+VisGroups=(36) 
+MeshFile=tree72.gmt CollTarget=False HATTarget=False
+}
+Instance=tree73
+{ 
+VisGroups=(36) 
+MeshFile=tree73.gmt CollTarget=False HATTarget=False
+}
+Instance=tree74
+{ 
+VisGroups=(36) 
+MeshFile=tree74.gmt CollTarget=False HATTarget=False
+}
+Instance=tree75
+{ 
+VisGroups=(36) 
+MeshFile=tree75.gmt CollTarget=False HATTarget=False
+}
+Instance=tree77
+{ 
+VisGroups=(36) 
+MeshFile=tree77.gmt CollTarget=False HATTarget=False
+}
+Instance=tree78
+{ 
+VisGroups=(36) 
+MeshFile=tree78.gmt CollTarget=False HATTarget=False
+}
+Instance=tree80
+{ 
+VisGroups=(36) 
+MeshFile=tree80.gmt CollTarget=False HATTarget=False
+}
+Instance=tree83
+{ 
+VisGroups=(36) 
+MeshFile=tree83.gmt CollTarget=False HATTarget=False
+}
+Instance=tree84
+{ 
+VisGroups=(36) 
+MeshFile=tree84.gmt CollTarget=False HATTarget=False
+}
+Instance=tree85
+{ 
+VisGroups=(36) 
+MeshFile=tree85.gmt CollTarget=False HATTarget=False
+}
+Instance=tree86
+{ 
+VisGroups=(36) 
+MeshFile=tree86.gmt CollTarget=False HATTarget=False
+}
+Instance=tree87
+{ 
+VisGroups=(36) 
+MeshFile=tree87.gmt CollTarget=False HATTarget=False
+}
+Instance=tree88
+{ 
+VisGroups=(36) 
+MeshFile=tree88.gmt CollTarget=False HATTarget=False
+}
+Instance=tree89
+{ 
+VisGroups=(36) 
+MeshFile=tree89.gmt CollTarget=False HATTarget=False
+}
+Instance=tree91
+{ 
+VisGroups=(36) 
+MeshFile=tree91.gmt CollTarget=False HATTarget=False
+}
+Instance=tree92
+{ 
+VisGroups=(36) 
+MeshFile=tree92.gmt CollTarget=False HATTarget=False
+}
+Instance=tree93
+{ 
+VisGroups=(36) 
+MeshFile=tree93.gmt CollTarget=False HATTarget=False
+}
+Instance=tree94
+{ 
+VisGroups=(36) 
+MeshFile=tree94.gmt CollTarget=False HATTarget=False
+}
+Instance=tree95
+{ 
+VisGroups=(36) 
+MeshFile=tree95.gmt CollTarget=False HATTarget=False
+}
+Instance=tree96
+{ 
+VisGroups=(36) 
+MeshFile=tree96.gmt CollTarget=False HATTarget=False
+}
+Instance=tree97
+{ 
+VisGroups=(36) 
+MeshFile=tree97.gmt CollTarget=False HATTarget=False
+}
+Instance=tree98
+{ 
+VisGroups=(36) 
+MeshFile=tree98.gmt CollTarget=False HATTarget=False
+}
+Instance=tree99
+{ 
+VisGroups=(36) 
+MeshFile=tree99.gmt CollTarget=False HATTarget=False
+}
+Instance=tree100
+{ 
+VisGroups=(36) 
+MeshFile=tree100.gmt CollTarget=False HATTarget=False
+}
+Instance=tree101
+{ 
+VisGroups=(36) 
+MeshFile=tree101.gmt CollTarget=False HATTarget=False
+}
+Instance=tree102
+{ 
+VisGroups=(36) 
+MeshFile=tree102.gmt CollTarget=False HATTarget=False
+}
+Instance=tree103
+{ 
+VisGroups=(36) 
+MeshFile=tree103.gmt CollTarget=False HATTarget=False
+}
+Instance=tree104
+{ 
+VisGroups=(36) 
+MeshFile=tree104.gmt CollTarget=False HATTarget=False
+}
+Instance=tree105
+{ 
+VisGroups=(36) 
+MeshFile=tree105.gmt CollTarget=False HATTarget=False
+}
+Instance=tree106
+{ 
+VisGroups=(36) 
+MeshFile=tree106.gmt CollTarget=False HATTarget=False
+}
+Instance=tree107
+{ 
+VisGroups=(36) 
+MeshFile=tree107.gmt CollTarget=False HATTarget=False
+}
+Instance=tree108
+{ 
+VisGroups=(36) 
+MeshFile=tree108.gmt CollTarget=False HATTarget=False
+}
+Instance=tree109
+{ 
+VisGroups=(36) 
+MeshFile=tree109.gmt CollTarget=False HATTarget=False
+}
+Instance=trel01
+{ 
+MeshFile=trel01.gmt CollTarget=False HATTarget=False ShadowReciever=False
+}
+Instance=treea
+{
+VisGroups=(36) 
+MeshFile=treea.gmt CollTarget=False HATTarget=False
+}
+Instance=treea001
+{ 
+VisGroups=(36) 
+MeshFile=treea001.gmt CollTarget=False HATTarget=False
+}
+Instance=treea002
+{ 
+VisGroups=(36) 
+MeshFile=treea002.gmt CollTarget=False HATTarget=False
+}
+Instance=treea003
+{ 
+VisGroups=(36) 
+MeshFile=treea003.gmt CollTarget=False HATTarget=False
+}
+Instance=treea004
+{ 
+VisGroups=(36) 
+MeshFile=treea004.gmt CollTarget=False HATTarget=False
+}
+Instance=treea005
+{ 
+VisGroups=(36) 
+MeshFile=treea005.gmt CollTarget=False HATTarget=False
+}
+Instance=treea006
+{ 
+VisGroups=(36) 
+MeshFile=treea006.gmt CollTarget=False HATTarget=False
+}
+Instance=treea007
+{ 
+VisGroups=(36) 
+MeshFile=treea007.gmt CollTarget=False HATTarget=False
+}
+Instance=treea008
+{ 
+VisGroups=(36) 
+MeshFile=treea008.gmt CollTarget=False HATTarget=False
+}
+Instance=treea009
+{ 
+VisGroups=(36) 
+MeshFile=treea009.gmt CollTarget=False HATTarget=False
+}
+Instance=treea010
+{ 
+VisGroups=(36) 
+MeshFile=treea010.gmt CollTarget=False HATTarget=False
+}
+Instance=treea011
+{ 
+VisGroups=(36) 
+MeshFile=treea011.gmt CollTarget=False HATTarget=False
+}
+Instance=treea012
+{ 
+VisGroups=(36) 
+MeshFile=treea012.gmt CollTarget=False HATTarget=False
+}
+Instance=treea013
+{ 
+VisGroups=(36) 
+MeshFile=treea013.gmt CollTarget=False HATTarget=False
+}
+Instance=treea014
+{ 
+VisGroups=(36) 
+MeshFile=treea014.gmt CollTarget=False HATTarget=False
+}
+Instance=treea015
+{ 
+VisGroups=(36) 
+MeshFile=treea015.gmt CollTarget=False HATTarget=False
+}
+Instance=treea016
+{ 
+VisGroups=(36) 
+MeshFile=treea016.gmt CollTarget=False HATTarget=False
+}
+Instance=treea017
+{ 
+VisGroups=(36) 
+MeshFile=treea017.gmt CollTarget=False HATTarget=False
+}
+Instance=treea018
+{ 
+VisGroups=(36) 
+MeshFile=treea018.gmt CollTarget=False HATTarget=False
+}
+Instance=treea019
+{ 
+VisGroups=(36) 
+MeshFile=treea019.gmt CollTarget=False HATTarget=False
+}
+Instance=treea020
+{ 
+VisGroups=(36) 
+MeshFile=treea020.gmt CollTarget=False HATTarget=False
+}
+Instance=treea021
+{ 
+VisGroups=(36) 
+MeshFile=treea021.gmt CollTarget=False HATTarget=False
+}
+Instance=treea022
+{ 
+VisGroups=(36) 
+MeshFile=treea022.gmt CollTarget=False HATTarget=False
+}
+Instance=treea023
+{ 
+VisGroups=(36) 
+MeshFile=treea023.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb
+{ 
+VisGroups=(36) 
+MeshFile=treeb.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb001
+{ 
+VisGroups=(36) 
+MeshFile=treeb001.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb002
+{ 
+VisGroups=(36) 
+MeshFile=treeb002.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb003
+{ 
+VisGroups=(36) 
+MeshFile=treeb003.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb004
+{ 
+VisGroups=(36) 
+MeshFile=treeb004.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb005
+{ 
+VisGroups=(36) 
+MeshFile=treeb005.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb006
+{
+ VisGroups=(36) 
+MeshFile=treeb006.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb007
+{ 
+VisGroups=(36) 
+MeshFile=treeb007.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb008
+{ 
+VisGroups=(36) 
+MeshFile=treeb008.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb009
+{ 
+VisGroups=(36) 
+MeshFile=treeb009.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb010
+{ 
+VisGroups=(36) 
+MeshFile=treeb010.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb011
+{ 
+VisGroups=(36) 
+MeshFile=treeb011.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb012
+{ 
+VisGroups=(36) 
+MeshFile=treeb012.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb013
+{ 
+VisGroups=(36) 
+MeshFile=treeb013.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb014
+{ 
+VisGroups=(36) 
+MeshFile=treeb014.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb015
+{ 
+VisGroups=(36) 
+MeshFile=treeb015.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb016
+{ 
+VisGroups=(36) 
+MeshFile=treeb016.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb017
+{ 
+VisGroups=(36) 
+MeshFile=treeb017.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb018
+{ 
+VisGroups=(36) 
+MeshFile=treeb018.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb019
+{ 
+VisGroups=(36) 
+MeshFile=treeb019.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb020
+{ 
+VisGroups=(36) 
+MeshFile=treeb020.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb021
+{ 
+VisGroups=(36) 
+MeshFile=treeb021.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb022
+{ 
+VisGroups=(36) 
+MeshFile=treeb022.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb023
+{ 
+VisGroups=(36) 
+MeshFile=treeb023.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb024
+{
+ VisGroups=(36) 
+MeshFile=treeb024.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb025
+{ 
+VisGroups=(36) 
+MeshFile=treeb025.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb026
+{ 
+VisGroups=(36) 
+MeshFile=treeb026.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb027
+{ 
+VisGroups=(36) 
+MeshFile=treeb027.gmt CollTarget=False HATTarget=False
+}
+Instance=treeb028
+{ 
+VisGroups=(36) 
+MeshFile=treeb028.gmt CollTarget=False HATTarget=False
+}
+Instance=ts01
+{
+MeshFile=ts01.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts02
+{
+MeshFile=ts02.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts03
+{
+MeshFile=ts03.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts04
+{
+MeshFile=ts04.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts05
+{
+MeshFile=ts05.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts06
+{
+MeshFile=ts06.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts07
+{
+MeshFile=ts07.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts08
+{
+MeshFile=ts08.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts09
+{
+MeshFile=ts09.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts10
+{
+MeshFile=ts10.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts15
+{
+MeshFile=ts15.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts16
+{
+MeshFile=ts16.gmt CollTarget=True HATTarget=True ShadowReceiver=False 
+}
+Instance=ts17
+{
+MeshFile=ts17.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts18
+{
+MeshFile=ts18.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts19
+{
+MeshFile=ts19.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts21
+{
+MeshFile=ts21.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts22
+{
+MeshFile=ts22.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts23
+{
+MeshFile=ts23.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts24
+{
+MeshFile=ts24.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts25
+{
+MeshFile=ts25.gmt CollTarget=True HATTarget=True ShadowReceiver=False 
+}
+Instance=ts26
+{
+MeshFile=ts26.gmt CollTarget=True HATTarget=True ShadowReceiver=False 
+}
+Instance=ts27
+{
+MeshFile=ts27.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts28
+{
+MeshFile=ts28.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts29
+{
+MeshFile=ts29.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts30
+{
+MeshFile=ts30.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts31
+{
+MeshFile=ts31.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=ts32
+{
+MeshFile=ts32.gmt CollTarget=True HATTarget=True ShadowReceiver=False
+}
+Instance=woodgstd
+{
+VisGroups=(38)
+MeshFile=woodgstd.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=woodgstd001
+{
+VisGroups=(38)
+MeshFile=woodgstd001.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+}
+Instance=tyres01
+{
+VisGroups=(32)
+MeshFile=tyres01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres02
+{
+VisGroups=(32)
+MeshFile=tyres02.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres03
+{
+VisGroups=(32)
+MeshFile=tyres03.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres04
+{
+VisGroups=(32)
+MeshFile=tyres04.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres05
+{
+VisGroups=(32)
+MeshFile=tyres05.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres06
+{
+VisGroups=(32)
+MeshFile=tyres06.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres07
+{
+VisGroups=(32)
+MeshFile=tyres07.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres08
+{
+VisGroups=(32)
+MeshFile=tyres08.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres09
+{
+VisGroups=(32)
+MeshFile=tyres09.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres10
+{
+VisGroups=(32)
+MeshFile=tyres10.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres11
+{
+VisGroups=(32)
+MeshFile=tyres11.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyres12
+{
+VisGroups=(32)
+MeshFile=tyres12.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyresa01
+{
+VisGroups=(32)
+MeshFile=tyresa01.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=tyresa
+{
+VisGroups=(32)
+MeshFile=tyresa.gmt CollTarget=True HATTarget=True ShadowReceiver=True
+}
+Instance=ptenta01
+{
+	VisGroups=(32)
+	MeshFile=ptenta01.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptenta02
+{
+	VisGroups=(32)
+	MeshFile=ptenta02.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptenta
+{
+	VisGroups=(32)
+	MeshFile=ptenta.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb01
+{
+	VisGroups=(32)
+	MeshFile=ptentb01.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb03
+{
+	VisGroups=(32)
+	MeshFile=ptentb03.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb05
+{
+	VisGroups=(32)
+	MeshFile=ptentb05.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb10
+{
+	VisGroups=(32)
+	MeshFile=ptentb10.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb11
+{
+	VisGroups=(32)
+	MeshFile=ptentb11.gmt CollTarget=False HATTarget=False 
+}
+Instance=ptentb12
+{
+	VisGroups=(32)
+	MeshFile=ptentb12.gmt CollTarget=False HATTarget=False 
+}
+Instance=crane
+{
+	VisGroups=(32)
+	MeshFile=crane.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranetop
+{
+	VisGroups=(32)
+	MeshFile=cranetop.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranetop001
+{
+	VisGroups=(32)
+	MeshFile=cranetop001.gmt CollTarget=False HATTarget=False 
+}
+Instance=crane02
+{
+	VisGroups=(32)
+	MeshFile=crane02.gmt CollTarget=False HATTarget=False 
+}
+Instance=crane03
+{
+	VisGroups=(32)
+	MeshFile=crane03.gmt CollTarget=False HATTarget=False 
+}
+Instance=crane04
+{
+	VisGroups=(32)
+	MeshFile=crane04.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranetop2
+{
+	VisGroups=(32)
+	MeshFile=cranetop2.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranetop3
+{
+	VisGroups=(32)
+	MeshFile=cranetop3.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranetop2001
+{
+	VisGroups=(32)
+	MeshFile=cranetop2001.gmt CollTarget=False HATTarget=False 
+}
+Instance=cranecam01
+{
+	VisGroups=(32)
+	MeshFile=cranecam01.gmt CollTarget=False HATTarget=False 
+}
+Instance=crane06
+{
+	VisGroups=(32)
+	MeshFile=crane06.gmt CollTarget=False HATTarget=False 
+}
+Instance=alphdeta07
+{
+	VisGroups=(32)
+	MeshFile=alphdeta07.gmt CollTarget=False HATTarget=False 
+}
+Instance=alphdeta08
+{
+	VisGroups=(32)
+	MeshFile=alphdeta08.gmt CollTarget=False HATTarget=False 
+}
+Instance=pelo_01
+{
+	VisGroups=(32)
+	MeshFile=pelo_01.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao03
+{
+	VisGroups=(32)
+	MeshFile=cao03.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao04
+{
+	VisGroups=(32)
+	MeshFile=cao04.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao01b
+{
+	VisGroups=(32)
+	MeshFile=cao01b.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao01c
+{
+	VisGroups=(32)
+	MeshFile=cao01c.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao10
+{
+	VisGroups=(32)
+	MeshFile=cao10.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao11
+{
+	VisGroups=(32)
+	MeshFile=cao11.gmt CollTarget=False HATTarget=False 
+}
+Instance=cao12
+{
+	VisGroups=(32)
+	MeshFile=cao12.gmt CollTarget=False HATTarget=False 
+}
+Instance=pelo_01001
+{
+	VisGroups=(32)
+	MeshFile=pelo_01001.gmt CollTarget=False HATTarget=False 
+}
+Instance=pelo_01002
+{
+	VisGroups=(32)
+	MeshFile=pelo_01002.gmt CollTarget=False HATTarget=False 
+}
+Instance=pelo_03
+{
+	VisGroups=(32)
+	MeshFile=pelo_03.gmt CollTarget=False HATTarget=False 
+}
+Instance=rvaa04
+{
+	VisGroups=(32)
+	MeshFile=rvaa04.gmt CollTarget=False HATTarget=False 
+}
+Instance=cars01
+{
+	VisGroups=(32)
+	MeshFile=cars01.gmt CollTarget=False HATTarget=False 
+}

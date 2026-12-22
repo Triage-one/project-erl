@@ -1,0 +1,336 @@
+// NOTE: Sound file names must be no more than 63 characters in length (including "." and extension).
+
+
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//  INTERNAL SOUND EFFECTS
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+
+// ENGINE SOUNDS  (INTERNAL)
+
+VS_INSIDE_ENGINE_1=INT_IDLE.wav
+VS_INSIDE_ENGINE_2=INT_LOW.wav
+VS_INSIDE_ENGINE_3=INT_MED.wav
+VS_INSIDE_ENGINE_4=INT_HIGH_4.wav
+VS_INSIDE_ENGINE_5=INT_MAX_4.wav
+
+
+//BACKFIRE, SHIFT SOUNDS and TRACTION CONTROL (INTERNAL)
+
+
+VS_INSIDE_SHIFT_UP_1=internal_shift_up_1.wav
+VS_INSIDE_SHIFT_UP_2=internal_shift_up_2.wav
+VS_INSIDE_SHIFT_UP_3=internal_shift_up_3.wav
+VS_INSIDE_SHIFT_DOWN_1=internal_shift_down_1.wav
+VS_INSIDE_SHIFT_DOWN_2=internal_shift_down_2.wav
+VS_INSIDE_SHIFT_DOWN_3=internal_shift_down_3.wav
+VS_INSIDE_BACKFIRE_1=internal_backfire_1.wav
+VS_INSIDE_BACKFIRE_2=internal_backfire_2.wav
+VS_INSIDE_BACKFIRE_3=internal_backfire_3.wav
+VS_INSIDE_TRACTION_CONTROL=internal_tc.wav
+VS_INSIDE_ENGINE_STARTER=internal_starter.wav
+VS_INSIDE_ENGINE_STARTING=internal_start_backfire.wav
+VS_INSIDE_SPEED_LIMITER_TOGGLE=internal_limiter_engage_disengage.wav
+VS_INSIDE_LAUNCH_CONTROL_TOGGLE=internal_launch_control.wav
+
+
+
+
+// ROAD & TIRE SOUNDS  (INTERNAL)
+
+
+//VS_INSIDE_ROADNOISE_DRY=road_dry.wav
+//VS_INSIDE_ROADNOISE_WET=road_wet.wav
+VS_INSIDE_ROADNOISE_GRASS=internal_grass.wav
+VS_INSIDE_ROADNOISE_DIRT=internal_dirt.wav
+VS_INSIDE_ROADNOISE_GRAVEL=internal_gravel.wav
+VS_INSIDE_ROADNOISE_RUMBLESTRIP=internal_rumble_strip.wav
+
+VS_INSIDE_SKID_DRY=internal_skid_road_dry.wav
+VS_INSIDE_SKID_WET=internal_skid_road_wet.wav
+VS_INSIDE_SKID_GRASS=internal_skid_grass.wav
+VS_INSIDE_SKID_DIRT=internal_skid_dirt.wav
+VS_INSIDE_SKID_GRAVEL=internal_skid_gravel.wav
+
+//VS_INSIDE_BRAKING=internal_brakedisc.wav		
+
+
+
+// CONTACT SOUNDS  (INTERNAL)
+
+
+VS_INSIDE_SCRAPING=internal_scrape.wav
+
+VS_INSIDE_HIT_WALL_1=hit_wall_1
+VS_INSIDE_HIT_WALL_2=hit_wall_2
+VS_INSIDE_HIT_WALL_3=hit_wall_3
+VS_INSIDE_HIT_WALL_4=hit_wall_4
+VS_INSIDE_HIT_WALL_5=hit_wall_5
+
+VS_INSIDE_HIT_OTHERCAR_1=hit_vehicle_1
+VS_INSIDE_HIT_OTHERCAR_2=hit_vehicle_2
+VS_INSIDE_HIT_OTHERCAR_3=hit_vehicle_3
+VS_INSIDE_HIT_OTHERCAR_4=hit_vehicle_4
+VS_INSIDE_HIT_OTHERCAR_5=hit_vehicle_5
+
+VS_INSIDE_HIT_CONE=hit__flex_post.wav
+VS_INSIDE_DETACHED_BODYWORK_HITS_VEHICLE=hit__bodywork.wav
+VS_INSIDE_DETACHED_WHEEL_HITS_VEHICLE=hit__wheel.wav
+
+
+
+
+// AMBIENT (INTERNAL)
+
+VS_INSIDE_WIND_NOISE=internal_windrush.wav
+//VS_INSIDE_AMBIENT=ambient.wav				
+//VS_INSIDE_LIGHT_RAIN=internal_rain_light.wav		
+//VS_INSIDE_MEDIUM_RAIN=internal_rain_medium.wav	
+//VS_INSIDE_HEAVY_RAIN=internal_rain_heavy.wav		
+
+
+
+
+// MISC (INTERNAL)
+
+
+VS_INSIDE_ON_FIRE=internal_fire.wav
+//VS_INSIDE_HORN=INT_horn.wav
+
+
+
+
+//UNUSED:
+//VS_INSIDE_HYDRAULIC_JACK=
+//VS_INSIDE_AIR_WRENCH=wheelguns_1.wav
+//VS_INSIDE_WHEELGUN_1=wheelguns_1.wav
+//VS_INSIDE_WHEELGUN_2=wheelguns_2.wav
+//VS_INSIDE_WHEELGUN_3=wheelguns_3.wav
+
+
+
+
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//  EXTERNAL SOUNDS EFFECTS
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+
+// ENGINE SOUNDS  (EXTERNAL)
+
+VS_OUTSIDE_ENGINE_1=X_IDLE.wav
+VS_OUTSIDE_ENGINE_2=X_LOW.wav
+VS_OUTSIDE_ENGINE_3=X_MED_1.wav
+VS_OUTSIDE_ENGINE_4=X_HIGH_1.wav
+VS_OUTSIDE_ENGINE_5=X_MAX_1.wav
+
+
+
+
+//BACKFIRE, SHIFT SOUNDS and TRACTION CONTROL (EXTERNAL)
+
+
+VS_OUTSIDE_SHIFT_UP_1=external_shift_up_5.wav
+VS_OUTSIDE_SHIFT_UP_2=external_shift_up_6.wav
+VS_OUTSIDE_SHIFT_UP_3=external_shift_up_9.wav
+VS_OUTSIDE_SHIFT_DOWN_1=external_shift_down_7.wav
+VS_OUTSIDE_SHIFT_DOWN_2=external_shift_down_8.wav
+VS_OUTSIDE_SHIFT_DOWN_3=external_shift_down_9.wav
+VS_OUTSIDE_BACKFIRE_1=external_backfire_1.wav
+VS_OUTSIDE_BACKFIRE_2=external_backfire_2.wav
+VS_OUTSIDE_BACKFIRE_3=external_backfire_4.wav
+
+VS_OUTSIDE_TRACTION_CONTROL=external_tc.wav
+VS_OUTSIDE_ENGINE_STARTER=external_starter.wav
+VS_OUTSIDE_ENGINE_STARTING=external_start_backfire.wav
+VS_OUTSIDE_SPEED_LIMITER_TOGGLE=external_limiter_engage_disengage.wav
+VS_OUTSIDE_LAUNCH_CONTROL_TOGGLE=external_launch_control.wav
+
+
+
+
+// ROAD & TIRE SOUNDS  (EXTERNAL)
+
+
+/VS_OUTSIDE_ROADNOISE_DRY=road_dry.wav
+/VS_OUTSIDE_ROADNOISE_WET=road_wet.wav
+VS_OUTSIDE_ROADNOISE_GRASS=external_grass.wav
+VS_OUTSIDE_ROADNOISE_DIRT=external_dirt.wav
+VS_OUTSIDE_ROADNOISE_GRAVEL=external_gravel.wav
+VS_OUTSIDE_ROADNOISE_RUMBLESTRIP=external_rumble_strip.wav
+
+VS_OUTSIDE_SKID_DRY=external_skid_road_dry.wav
+VS_OUTSIDE_SKID_WET=external_skid_road_wet.wav
+VS_OUTSIDE_SKID_GRASS=external_skid_grass.wav
+VS_OUTSIDE_SKID_DIRT=external_skid_dirt.wav
+VS_OUTSIDE_SKID_GRAVEL=external_skid_gravel.wav
+
+//VS_OUTSIDE_BRAKING=external_brakedisc.wav		
+
+
+
+
+// CONTACT SOUNDS  (EXTERNAL)
+
+
+VS_OUTSIDE_SCRAPING=external_scrape.wav
+
+VS_OUTSIDE_HIT_WALL_1=hit_wall_1
+VS_OUTSIDE_HIT_WALL_2=hit_wall_2
+VS_OUTSIDE_HIT_WALL_3=hit_wall_3
+VS_OUTSIDE_HIT_WALL_4=hit_wall_4
+VS_OUTSIDE_HIT_WALL_5=hit_wall_5
+
+VS_OUTSIDE_HIT_OTHERCAR_1=hit_vehicle_1
+VS_OUTSIDE_HIT_OTHERCAR_2=hit_vehicle_2
+VS_OUTSIDE_HIT_OTHERCAR_3=hit_vehicle_3
+VS_OUTSIDE_HIT_OTHERCAR_4=hit_vehicle_4
+VS_OUTSIDE_HIT_OTHERCAR_5=hit_vehicle_5
+
+VS_OUTSIDE_HIT_CONE=hit_cone_flexible_post_1.wav
+VS_OUTSIDE_DETACHED_BODYWORK_HITS_VEHICLE=free_bodywork_hits_vehicle.wav
+VS_OUTSIDE_DETACHED_WHEEL_HITS_VEHICLE=free_wheel_tyre_hits_vehicle.wav
+
+
+
+
+// AMBIENT (EXTERNAL)
+
+
+//VS_OUTSIDE_AMBIENT=external_ambient.wav		
+//VS_OUTSIDE_LIGHT_RAIN=external_rain_light.wav		
+//VS_OUTSIDE_MEDIUM_RAIN=external_rain_medium.wav	
+//VS_OUTSIDE_HEAVY_RAIN=external_rain_heavy.wav		
+
+
+
+
+//MISC (EXTERNAL)
+
+VS_OUTSIDE_ON_FIRE=external_fire.wav
+//VS_OUTSIDE_HORN=EXT_horn.wav
+
+
+
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//  ATTENUATION PARAMETERS
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+EngineRange=145.0
+EngineShape=0.960
+EngineAmbient=1.00
+
+ShiftRange=145.0
+ShiftShape=0.920
+ShiftAmbient=1.00
+
+OtherRange=25.0
+OtherShape=1.0
+OtherAmbient=1.00
+
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//  ENGINE VOLUME PARAMETERS
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+playerEngineVolumeMinimum=0.30
+playerEngineVolumeThrottleFraction=0.40
+playerEngineVolumeRevFraction=0.30
+
+non-playerEngineVolumeMinimum=0.2
+non-playerEngineVolumeThrottleFraction=0.5
+non-playerEngineVolumeRevFraction=0.3
+
+
+
+
+
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+//  ENGINE LAYER RPM TUNING
+//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+
+EngineRPMSoundInside=0
+{
+  MinimumRPM=250.00      // above zero, but low enough to hear engine stall
+  MaximumRPM=5900.40     // must overlap properly
+  NaturalRPM=3961.1013   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundInside=1
+{
+  MinimumRPM=3600.50     // must overlap properly
+  MaximumRPM=7000.50     // must overlap properly
+  NaturalRPM=7499.3096   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundInside=2
+{
+  MinimumRPM=6001.30      // must overlap properly
+  MaximumRPM=9500.00     // high enough that it is never hit, or sound will cut out
+  NaturalRPM=8313.2539   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundInside=3
+{
+  MinimumRPM=8050.00     // must overlap properly
+  MaximumRPM=15300.00     // high enough that it is never hit, or sound will cut out
+  NaturalRPM=11334.4541   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundInside=4
+{
+  MinimumRPM=13550.00     // must overlap properly
+  MaximumRPM=50000.00     // high enough that it is never hit, or sound will cut out
+  NaturalRPM=15601.1699   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundOutside=0
+{
+  MinimumRPM=250.00         // above zero, but low enough to hear engine stall
+  MaximumRPM=4090.00     // must overlap properly
+  NaturalRPM=3923.5562   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundOutside=1
+{
+  MinimumRPM=3250.00     // must overlap properly
+  MaximumRPM=7500.00     // must overlap properly
+  NaturalRPM=3918.2236   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundOutside=2
+{
+  MinimumRPM=6000.00     // must overlap properly
+  MaximumRPM=11990.00     // must overlap properly
+  NaturalRPM=6627.7139   // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundOutside=3
+{
+  MinimumRPM=10000.00     // must overlap properly
+  MaximumRPM=15000.00     // must overlap properly
+  NaturalRPM=10242.6182  // engine RPM at which sample was recorded
+}
+
+EngineRPMSoundOutside=4
+{
+  MinimumRPM=12000.00     // must overlap properly
+  MaximumRPM=50000.00     // must overlap properly
+  NaturalRPM=14019.9922   // engine RPM at which sample was recorded
+}

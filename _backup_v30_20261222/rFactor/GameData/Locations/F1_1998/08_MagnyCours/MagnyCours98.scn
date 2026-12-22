@@ -1,0 +1,1840 @@
+CUBEASF
+
+//-------------------------------------------------------
+
+SearchPath=.
+SearchPath=F1_1998
+SearchPath=F1_1998\08_MagnyCours
+
+//-------------------------------------------------------
+
+MASFile=COMMONMAPS.MAS
+MASFile=MagnyCours_1998.MAS
+MASFile=MagnyCours_1998maps.MAS
+
+//-------------------------------------------------------
+
+View=mainview
+{
+  Clear=False
+  Color=(164, 207, 255)
+  Size=(1.0, 1.0) Center=(0.5, 0.5)
+  FOV=(77.75, 62.50)
+  ClipPlanes=(1.00, 2500.00)
+  View=rearview
+  {
+    Clear=True
+    Color=(164, 207, 255)
+    Size=(128.0, 64.0) Center=(64.0, 32.0)
+    FOV=(62.5, 62.5)
+    ClipPlanes=(1.00, 2500.00)
+  }
+}
+
+//-----------------------------------------------------
+
+GroupMethod=Dynamic
+MaxShadowRange=(350.00)
+AmbientColor=(90, 100, 109)
+
+FogMode=LINEAR FogIn=(100.00) FogOut=(2000.00) FogDensity=(0.40) FogColor=(203, 220, 236)
+
+
+
+// ------------------------------------------------
+
+AmbientColor=(153, 153, 153)
+
+//-------------------------------------------------------
+
+Light=Direct00
+{
+  Type=Directional
+  Color=(220, 220, 220)
+  Dir=(0.5, -0.9, 0.5)
+Intensity=(1.05)
+}
+
+//Lights-------------------------------------------------------
+
+//Light=NightLight00
+//{
+// Type=Omni Pos=(264.0000, 5.0, -717.000) Range=(0.000000, 43.000000) Active=True Intensity=(1.000000) Color=(255, 255, 255)
+//}
+
+
+//Main---------------------------------------------------------
+
+Instance=bridge01
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=bridge02
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=bridge03
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=bridge04
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=bridge05
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=bridge06
+{
+	VisGroups=(36) ///bridge
+	MeshFile=bridge06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd01
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd02
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd03
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd04
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd05
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd06
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd07
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd08
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd09
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd10
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd11
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd12
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd13
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd13.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd15
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd15.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd16
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd16.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd17
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd17.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd18
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd18.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd19
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd19.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd20
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd20.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd21
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd21.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd22
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd22.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd23
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd23.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd24
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd24.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd25
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd25.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd26
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd26.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd27
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd27.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd28
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd28.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd29
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd29.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd30
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd30.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd31
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd31.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd32
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd32.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd33
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd33.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd34
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd34.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd35
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd35.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd36
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd36.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd37
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd37.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd38
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd38.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd39
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd39.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd40
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd40.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=crowd41
+{
+	VisGroups=(98) ///crowd
+	MeshFile=crowd41.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fbuild01
+{
+	VisGroups=(33) ///fbuild
+	MeshFile=fbuild01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fbuild02
+{
+	VisGroups=(33) ///fbuild
+	MeshFile=fbuild02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fbuild03
+{
+	VisGroups=(33) ///fbuild
+	MeshFile=fbuild03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fbuild04
+{
+	VisGroups=(33) ///fbuild
+	MeshFile=fbuild04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence01
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence02
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence03
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence04
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence05
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence06
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence07
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence08
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence09
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence10
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence11
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence12
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence13
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence13.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence14
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence14.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence15
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence15.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence16
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence16.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence17
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence17.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence18
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence18.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence19
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence19.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence20
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence20.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=fence21
+{
+	VisGroups=(32) ///fence
+	MeshFile=fence21.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign01
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign02
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign03
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign04
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign05
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign06
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign07
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign08
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign09
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=largesign10
+{
+	VisGroups=(32) ///largesign
+	MeshFile=largesign10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso01
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso02
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso03
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso04
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso05
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso06
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso07
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso08
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso09
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso10
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso11
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso12
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso13
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso13.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso14
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso14.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso15
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso15.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso16
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso16.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso17
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso17.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso18
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso18.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso19
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso19.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso20
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso20.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso21
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso21.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso22
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso22.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso23
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso23.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso24
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso24.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso25
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso25.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=misctso26
+{
+	VisGroups=(98) ///misctso
+	MeshFile=misctso26.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild01
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild02
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild03
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild04
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild05
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild06
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild07
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild08
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild09
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild10
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild11
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild12
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild13
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild13.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild14
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild14.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild15
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild15.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild16
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild16.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild17
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild17.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nbuild18
+{
+	VisGroups=(36) ///nbuild
+	MeshFile=nbuild18.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nland01
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland01.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland02
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland02.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland03
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland03.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland04
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland04.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland05
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland05.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland06
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland06.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland07
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland07.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland08
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland08.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland09
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland09.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland10
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland10.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland11
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland11.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland12
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland12.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland13
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland13.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland14
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland14.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland15
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland15.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland16
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland16.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland17
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland17.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland18
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland18.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland19
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland19.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland20
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland20.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland21
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland21.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland22
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland22.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland23
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland23.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland24
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland24.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland25
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland25.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland26
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland26.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland27
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland27.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland28
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland28.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland29
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland29.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland30
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland30.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland31
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland31.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland32
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland32.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland33
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland33.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland34
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland34.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland35
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland35.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland36
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland36.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland37
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland37.gmt CollTarget=True HATTarget=True 
+}
+Instance=nland38
+{
+	VisGroups=(32) ///nland
+	MeshFile=nland38.gmt CollTarget=True HATTarget=True 
+}
+Instance=nstand01
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand02
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand03
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand04
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand05
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand06
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand07
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand08
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand09
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand10
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand11
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand12
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand13
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand13.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand14
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand14.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand15
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand15.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=nstand16
+{
+	VisGroups=(36) ///nstand
+	MeshFile=nstand16.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree01
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree02
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree03
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree04
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree05
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree06
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree07
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree08
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree09
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree10
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree11
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree11.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=ntree12
+{
+	VisGroups=(36) ///ntree
+	MeshFile=ntree12.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=pitlane01
+{
+	///pits
+	MeshFile=pitlane01.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane02
+{
+	///pits
+	MeshFile=pitlane02.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane03
+{
+	///pits
+	MeshFile=pitlane03.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane04
+{
+	///pits
+	MeshFile=pitlane04.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane05
+{
+	///pits
+	MeshFile=pitlane05.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane06
+{
+	///pits
+	MeshFile=pitlane06.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane07
+{
+	///pits
+	MeshFile=pitlane07.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane08
+{
+	///pits
+	MeshFile=pitlane08.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=pitlane09
+{
+	///pits
+	MeshFile=pitlane09.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=platformcam01
+{
+	VisGroups=(33) ///platform
+	MeshFile=platformcam01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=platformcam02
+{
+	VisGroups=(33) ///platform
+	MeshFile=platformcam02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=platformcam03
+{
+	VisGroups=(33) ///platform
+	MeshFile=platformcam03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=platformcam04
+{
+	VisGroups=(33) ///platform
+	MeshFile=platformcam04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=platformcam05
+{
+	VisGroups=(33) ///platform
+	MeshFile=platformcam05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=required01
+{
+	///required
+	MeshFile=required01.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required02
+{
+	///required
+	MeshFile=required02.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required03
+{
+	///required
+	MeshFile=required03.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required04
+{
+	///required
+	MeshFile=required04.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required05
+{
+	///required
+	MeshFile=required05.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required06
+{
+	///required
+	MeshFile=required06.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=required07
+{
+	///required
+	MeshFile=required07.gmt CollTarget=True HATTarget=True LODOut=(2000.0) 
+}
+Instance=smallsign01
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign02
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign03
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign04
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign05
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign06
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign07
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign07.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign08
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign08.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign09
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign09.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=smallsign10
+{
+	VisGroups=(33) ///smallsign
+	MeshFile=smallsign10.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=track01
+{
+	///track
+	MeshFile=track01.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track02
+{
+	///track
+	MeshFile=track02.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track03
+{
+	///track
+	MeshFile=track03.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track04
+{
+	///track
+	MeshFile=track04.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track05
+{
+	///track
+	MeshFile=track05.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track06
+{
+	///track
+	MeshFile=track06.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track07
+{
+	///track
+	MeshFile=track07.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track08
+{
+	///track
+	MeshFile=track08.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track09
+{
+	///track
+	MeshFile=track09.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track10
+{
+	///track
+	MeshFile=track10.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track11
+{
+	///track
+	MeshFile=track11.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track12
+{
+	///track
+	MeshFile=track12.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track13
+{
+	///track
+	MeshFile=track13.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track14
+{
+	///track
+	MeshFile=track14.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track15
+{
+	///track
+	MeshFile=track15.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track16
+{
+	///track
+	MeshFile=track16.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track17
+{
+	///track
+	MeshFile=track17.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track18
+{
+	///track
+	MeshFile=track18.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track19
+{
+	///track
+	MeshFile=track19.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track20
+{
+	///track
+	MeshFile=track20.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track21
+{
+	///track
+	MeshFile=track21.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track22
+{
+	///track
+	MeshFile=track22.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track23
+{
+	///track
+	MeshFile=track23.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track24
+{
+	///track
+	MeshFile=track24.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track25
+{
+	///track
+	MeshFile=track25.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track26
+{
+	///track
+	MeshFile=track26.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track27
+{
+	///track
+	MeshFile=track27.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track28
+{
+	///track
+	MeshFile=track28.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track29
+{
+	///track
+	MeshFile=track29.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track30
+{
+	///track
+	MeshFile=track30.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track31
+{
+	///track
+	MeshFile=track31.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track32
+{
+	///track
+	MeshFile=track32.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track33
+{
+	///track
+	MeshFile=track33.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track34
+{
+	///track
+	MeshFile=track34.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track35
+{
+	///track
+	MeshFile=track35.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track36
+{
+	///track
+	MeshFile=track36.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track37
+{
+	///track
+	MeshFile=track37.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track38
+{
+	///track
+	MeshFile=track38.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track39
+{
+	///track
+	MeshFile=track39.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track40
+{
+	///track
+	MeshFile=track40.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track41
+{
+	///track
+	MeshFile=track41.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track42
+{
+	///track
+	MeshFile=track42.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track43
+{
+	///track
+	MeshFile=track43.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track44
+{
+	///track
+	MeshFile=track44.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track45
+{
+	///track
+	MeshFile=track45.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track46
+{
+	///track
+	MeshFile=track46.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track47
+{
+	///track
+	MeshFile=track47.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track48
+{
+	///track
+	MeshFile=track48.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track49
+{
+	///track
+	MeshFile=track49.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track50
+{
+	///track
+	MeshFile=track50.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=track51
+{
+	///track
+	MeshFile=track51.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=videoscreen01
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=videoscreen02
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=videoscreen03
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=videoscreen04
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=videoscreen05
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=videoscreen06
+{
+	VisGroups=(33) ///video
+	MeshFile=videoscreen06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) 
+}
+Instance=wall01
+{
+	///Wall
+	MeshFile=wall01.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=wall02
+{
+	///Wall
+	MeshFile=wall02.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=wall03
+{
+	///Wall
+	MeshFile=wall03.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+
+
+
+////Skids//////////////
+
+Instance=Skidmark01
+{
+	///Skids
+	MeshFile=Skidmark01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+Instance=Skidmark02
+{
+	///Skids
+	MeshFile=Skidmark02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+Instance=Skidmark03
+{
+	///Skids
+	MeshFile=Skidmark03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+Instance=Skidmark04
+{
+	///Skids
+	MeshFile=Skidmark04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+Instance=Skidmark05
+{
+	///Skids
+	MeshFile=Skidmark05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+Instance=Skidmark06
+{
+	///Skids
+	MeshFile=Skidmark06.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowReceiver=True 
+}
+
+
+
+
+//Shadows--------------------------------------------
+
+Instance=shadowbox01
+{
+  VisGroups=(36)
+  MeshFile=shadowbox01.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowObject=(Dynamic, Solid, 512, 512) 
+}
+Instance=shadowbox02
+{
+  VisGroups=(36)
+  MeshFile=shadowbox02.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowObject=(Dynamic, Solid, 512, 512) 
+}
+Instance=shadowbox03
+{
+  VisGroups=(36)
+  MeshFile=shadowbox03.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowObject=(Dynamic, Solid, 512, 512) 
+}
+Instance=shadowbox04
+{
+  VisGroups=(36)
+  MeshFile=shadowbox04.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowObject=(Dynamic, Solid, 512, 512) 
+}
+Instance=shadowbox05
+{
+  VisGroups=(36)
+  MeshFile=shadowbox05.gmt CollTarget=False HATTarget=False LODOut=(2000.0) ShadowObject=(Dynamic, Solid, 512, 512) 
+}
+
+
+
+
+
+
+
+////////////Sounds//////////////////////
+
+Instance=horn01
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn01.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn02
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn02.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn03
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn03.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn04
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn04.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn05
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn05.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn06
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn06.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn07
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn07.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn08
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn08.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn09
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn09.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn10
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn10.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn11
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn11.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn12
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn12.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn13
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn13.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn14
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn14.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn15
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn15.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn16
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn16.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=horn17
+{
+Render=False Special2=(2) VisGroups=(98)
+MeshFile=horn17.GMT CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound01
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound01.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound02
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound02.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound03
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound03.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound04
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound04.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound05
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound05.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound06
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound06.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound07
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound07.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound08
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound08.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound09
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound09.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound10
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound10.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound11
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound11.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound12
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound12.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound13
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound13.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound14
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound14.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound15
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound15.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound16
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound16.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=crowdsound17
+{
+Render=False Special2=(1) VisGroups=(98)
+MeshFile=crowdsound17.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+Instance=SpeakerA
+{
+Render=False Special2=(6) VisGroups=(98)
+MeshFile=SpeakerA.gmt CollTarget=False HATTarget=False LODOut=(2000.0)
+}
+
+/////////Sounds/////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Standards--------------------------------------------
+
+Instance=skyboxi
+{
+  Moveable=True 
+  MeshFile=skyboxi.gmt CollTarget=False HATTarget=False 
+  Instance=Sky
+  {
+    Moveable=True 
+    MeshFile=Sky.gmt CollTarget=False HATTarget=False 
+  }
+}
+Instance=xfinish
+{
+  Render=False Change=False 
+  MeshFile=xfinish.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xsector1
+{
+  Render=False Change=False 
+  MeshFile=xsector1.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xsector2
+{
+  Render=False Change=False 
+  MeshFile=xsector2.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=xpitin
+{
+  Render=False 
+  MeshFile=xpitin.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+Instance=xpitout
+{
+  Render=False 
+  MeshFile=xpitout.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+Instance=line01
+{
+	VisGroups=(32) ///lines
+	MeshFile=line01.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=startlight
+{
+VisGroups=(32)
+MeshFile=startlight.gmt CollTarget=False HATTarget=False
+}
+Instance=startglow
+{
+VisGroups=(32)
+MeshFile=startglow.gmt CollTarget=False HATTarget=False
+}
+Instance=pitlightout
+{
+VisGroups=(32)
+MeshFile=pitlightout.gmt CollTarget=False HATTarget=False
+}
+Instance=pitglowout
+{
+VisGroups=(32)
+MeshFile=pitglowout.gmt CollTarget=False HATTarget=False
+}
+Instance=pitlightin
+{
+VisGroups=(32)
+MeshFile=pitlightin.gmt CollTarget=False HATTarget=False
+}
+Instance=pitglowin
+{
+VisGroups=(32)
+MeshFile=pitglowin.gmt CollTarget=False HATTarget=False
+}
+Instance=linepitin
+{
+VisGroups=(32)
+MeshFile=linepitin.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=roadfinish
+{
+VisGroups=(32)
+MeshFile=roadfinish.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=roadfinish2
+{
+VisGroups=(32)
+MeshFile=roadfinish2.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=linepitout
+{
+VisGroups=(32)
+MeshFile=linepitout.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+//----------------------------------------------

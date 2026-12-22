@@ -1,0 +1,3190 @@
+CUBEASF
+
+//-------------------------------------------------------
+
+SearchPath=.
+SearchPath=F1_1998
+SearchPath=F1_1998\06_MonteCarlo
+
+//-------------------------------------------------------
+
+MASFile=commonmaps.mas
+MASFile=MonteCarlo_1998.MAS
+MASFile=MonteCarlomap_1998.MAS
+
+//-------------------------------------------------------
+
+View=mainview
+{
+  Clear=False
+  Color=(164, 218, 249)
+  Size=(1.0, 1.0) Center=(0.5, 0.5)
+  FOV=(77.75, 62.50)
+  ClipPlanes=(1.00, 2250.00)
+  View=rearview
+  {
+    Clear=True
+    Color=(164, 218, 249)
+    Size=(256.0, 128.0) Center=(128.0, 64.0)
+    FOV=(62.5, 62.5)
+    ClipPlanes=(1.00, 2500.00)
+  }
+}
+
+//-------------------------------------------------------
+
+GroupMethod=Dynamic
+AmbientColor=(98, 101, 107)
+
+FogMode=LINEAR FogIn=(800.00) FogOut=(3600.00) FogDensity=(0.0) FogColor=(190, 200, 210)
+
+//-------------------------------------------------------
+
+Light=FDirect01
+{
+ Type=Directional Dir=(0.500, -0.500, -0.500) Color=(255, 255, 255)
+}
+
+//-------------------------------------------------------
+
+Instance=skyboxi
+{
+  Moveable=True 
+  MeshFile=skyboxi.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+  Pos=(0.0,40.0,0.0)
+  Instance=Sky
+  {
+    Moveable=True 
+    MeshFile=Sky.gmt CollTarget=False HATTarget=False ShadowReceiver=False
+    Pos=(0.0,-110.0,0.0) Orient=(0.0,30.0,0.0)
+  }  
+}
+
+
+
+Instance=Xpitout
+{
+  Render=False 
+  MeshFile=Xpitout.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+Instance=Xpitin
+{
+  Render=False 
+  MeshFile=Xpitin.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,PITSTOP
+}
+Instance=Xfinish
+{
+  Render=False 
+  MeshFile=Xfinish.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=Xsector1
+{
+  Render=False 
+  MeshFile=Xsector1.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+Instance=Xsector2
+{
+  Render=False 
+  MeshFile=Xsector2.gmt CollTarget=True HATTarget=False 
+  Response=VEHICLE,TIMING
+}
+
+
+
+Instance=STARTLIGHT
+{
+  MeshFile=STARTLIGHT.gmt CollTarget=False HATTarget=False
+}
+Instance=STARTGLOW
+{
+  MeshFile=STARTGLOW.gmt CollTarget=False HATTarget=False
+}
+Instance=PITLIGHTIN
+{
+  MeshFile=PITLIGHTIN.gmt CollTarget=True HATTarget=False
+}
+Instance=PITGLOWIN
+{
+  MeshFile=PITGLOWIN.gmt CollTarget=False HATTarget=False
+}
+Instance=PITLIGHTOUT
+{
+  MeshFile=PITLIGHTOUT.gmt CollTarget=False HATTarget=False
+}
+Instance=PITGLOWOUT
+{
+  MeshFile=PITGLOWOUT.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=ST_POLE01
+{
+  MeshFile=ST_POLE01.gmt CollTarget=False HATTarget=False
+}
+
+Instance=BKA
+{
+  MeshFile=BKA.gmt CollTarget=False HATTarget=False
+}
+Instance=BKB
+{
+  MeshFile=BKB.gmt CollTarget=False HATTarget=False
+}
+Instance=BKC
+{
+  MeshFile=BKC.gmt CollTarget=False HATTarget=False
+}
+Instance=BKD
+{
+  MeshFile=BKD.gmt CollTarget=False HATTarget=False
+}
+Instance=BKA01
+{
+  MeshFile=BKA01.gmt CollTarget=False HATTarget=False
+}
+Instance=BKA02
+{
+  MeshFile=BKA02.gmt CollTarget=False HATTarget=False
+}
+Instance=BKA03
+{
+  MeshFile=BKA03.gmt CollTarget=False HATTarget=False
+}
+
+Instance=TRACK01
+{
+  MeshFile=TRACK01.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=TRACK02
+{
+  MeshFile=TRACK02.gmt CollTarget=False HATTarget=False
+}
+Instance=TRACK03
+{
+  MeshFile=TRACK03.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=TRACK04
+{
+  MeshFile=TRACK04.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=TRACK05
+{
+  MeshFile=TRACK05.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=TRACK06
+{
+  MeshFile=TRACK06.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=TRACK07
+{
+  MeshFile=TRACK07.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+
+Instance=TUNNEL
+{
+  MeshFile=TUNNEL.gmt CollTarget=False HATTarget=False
+}
+Instance=TUNNEL_SHAD
+{
+  MeshFile=TUNNEL_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Dynamic, Solid, 64, 64)
+}
+Instance=TUNNEL_POLE
+{
+  MeshFile=TUNNEL_POLE.gmt CollTarget=False HATTarget=False
+}
+Instance=LOEWS_SHAD
+{
+  MeshFile=LOEWS_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32)
+}
+
+Instance=PITBOUILD01
+{
+  MeshFile=PITBOUILD01.gmt CollTarget=True HATTarget=False
+}
+Instance=PITBOUILD01_FLOOR
+{
+  MeshFile=PITBOUILD01_FLOOR.gmt CollTarget=True HATTarget=True ShadowReceiver=True 
+}
+Instance=PITBOUILD01_SHAD
+{
+  MeshFile=PITBOUILD01_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 512, 512) 
+}
+
+
+Instance=PEOPLE_ST01
+{
+  MeshFile=PEOPLE_ST01.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST02
+{
+  MeshFile=PEOPLE_ST02.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST03
+{
+  MeshFile=PEOPLE_ST03.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST04
+{
+  MeshFile=PEOPLE_ST04.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST05
+{
+  MeshFile=PEOPLE_ST05.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST06
+{
+  MeshFile=PEOPLE_ST06.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST07
+{
+  MeshFile=PEOPLE_ST07.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST08
+{
+  MeshFile=PEOPLE_ST08.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST09
+{
+  MeshFile=PEOPLE_ST09.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST10
+{
+  MeshFile=PEOPLE_ST10.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST11
+{
+  MeshFile=PEOPLE_ST11.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST12
+{
+  MeshFile=PEOPLE_ST12.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST13
+{
+  MeshFile=PEOPLE_ST13.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST14
+{
+  MeshFile=PEOPLE_ST14.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST15
+{
+  MeshFile=PEOPLE_ST15.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST16
+{
+  MeshFile=PEOPLE_ST16.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST17
+{
+  MeshFile=PEOPLE_ST17.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST18
+{
+  MeshFile=PEOPLE_ST18.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST19
+{
+  MeshFile=PEOPLE_ST19.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE_ST20
+{
+  MeshFile=PEOPLE_ST20.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=BLDG10
+{
+  MeshFile=BLDG10.gmt CollTarget=False HATTarget=False
+}
+Instance=RASCASSE
+{
+  MeshFile=RASCASSE.gmt CollTarget=False HATTarget=False ShadowReceiver=True
+}
+Instance=REST_RASCASSE_SHAD
+{
+  MeshFile=REST_RASCASSE_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+
+Instance=BOUILD01
+{
+  MeshFile=BOUILD01.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD02
+{
+  MeshFile=BOUILD02.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD03
+{
+  MeshFile=BOUILD03.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD04
+{
+  MeshFile=BOUILD04.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD05
+{
+  MeshFile=BOUILD05.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD06
+{
+  MeshFile=BOUILD06.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD06_2
+{
+  MeshFile=BOUILD06_2.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD07
+{
+  MeshFile=BOUILD07.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD08
+{
+  MeshFile=BOUILD08.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD09
+{
+  MeshFile=BOUILD09.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD10
+{
+  MeshFile=BOUILD10.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD11
+{
+  MeshFile=BOUILD11.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD12
+{
+  MeshFile=BOUILD12.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD13
+{
+  MeshFile=BOUILD13.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD14
+{
+  MeshFile=BOUILD14.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD15
+{
+  MeshFile=BOUILD15.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD16
+{
+  MeshFile=BOUILD16.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD17
+{
+  MeshFile=BOUILD17.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD18
+{
+  MeshFile=BOUILD18.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD19
+{
+  MeshFile=BOUILD19.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD20
+{
+  MeshFile=BOUILD20.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD21
+{
+  MeshFile=BOUILD21.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD22
+{
+  MeshFile=BOUILD22.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD23
+{
+  MeshFile=BOUILD23.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD24
+{
+  MeshFile=BOUILD24.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD25
+{
+  MeshFile=BOUILD25.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD26
+{
+  MeshFile=BOUILD26.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD27
+{
+  MeshFile=BOUILD27.gmt CollTarget=False HATTarget=False
+}
+Instance=BOUILD28
+{
+  MeshFile=BOUILD28.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=BOUILD02_SHAD
+{
+  MeshFile=BOUILD02_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD01
+{
+  MeshFile=BOUILD_SHAD01.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD02
+{
+  MeshFile=BOUILD_SHAD02.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD03
+{
+  MeshFile=BOUILD_SHAD03.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD04
+{
+  MeshFile=BOUILD_SHAD04.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD05
+{
+  MeshFile=BOUILD_SHAD05.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD06
+{
+  MeshFile=BOUILD_SHAD06.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD07
+{
+  MeshFile=BOUILD_SHAD07.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD08
+{
+  MeshFile=BOUILD_SHAD08.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+Instance=BOUILD_SHAD12
+{
+  MeshFile=BOUILD_SHAD12.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+
+Instance=SDEVOTE
+{
+  MeshFile=SDEVOTE.gmt CollTarget=False HATTarget=False
+}
+
+Instance=BRIDGE01
+{
+  MeshFile=BRIDGE01.gmt CollTarget=False HATTarget=False
+}
+Instance=BRIDGE02
+{
+  MeshFile=BRIDGE02.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE03
+{
+  MeshFile=BRIDGE03.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE04
+{
+  MeshFile=BRIDGE04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 64, 64) 
+}
+Instance=BRIDGE05
+{
+  MeshFile=BRIDGE05.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE06
+{
+  MeshFile=BRIDGE06.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE07
+{
+  MeshFile=BRIDGE07.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE08
+{
+  MeshFile=BRIDGE08.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 64, 64)
+}
+Instance=BRIDGE09
+{
+  MeshFile=BRIDGE09.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE10
+{
+  MeshFile=BRIDGE10.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+Instance=BRIDGE11
+{
+  MeshFile=BRIDGE11.gmt CollTarget=False HATTarget=False ShadowCaster=(Dynamic, Solid, 32, 32)
+}
+
+Instance=TUNNEL02_SHAD
+{
+  MeshFile=TUNNEL02_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 64, 64) 
+}
+Instance=SHADOW03
+{
+  MeshFile=SHADOW03.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+
+Instance=BOAT01
+{
+  MeshFile=BOAT01.gmt CollTarget=False HATTarget=False
+}
+Instance=BOAT02
+{
+  MeshFile=BOAT02.gmt CollTarget=False HATTarget=False
+}
+Instance=BOAT03
+{
+  MeshFile=BOAT03.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=TREEWALL01
+{
+  MeshFile=TREEWALL01.gmt CollTarget=False HATTarget=False
+}
+
+Instance=TREE01
+{
+  MeshFile=TREE01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE02
+{
+  MeshFile=TREE02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE03
+{
+  MeshFile=TREE03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE04
+{
+  MeshFile=TREE04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE05
+{
+  MeshFile=TREE05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE06
+{
+  MeshFile=TREE06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE07
+{
+  MeshFile=TREE07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE08
+{
+  MeshFile=TREE08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE09
+{
+  MeshFile=TREE09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE10
+{
+  MeshFile=TREE10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE11
+{
+  MeshFile=TREE11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE12
+{
+  MeshFile=TREE12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE13
+{
+  MeshFile=TREE13.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE14
+{
+  MeshFile=TREE14.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE15
+{
+  MeshFile=TREE15.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE16
+{
+  MeshFile=TREE16.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE17
+{
+  MeshFile=TREE17.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE18
+{
+  MeshFile=TREE18.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE19
+{
+  MeshFile=TREE19.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE20
+{
+  MeshFile=TREE20.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE21
+{
+  MeshFile=TREE21.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE22
+{
+  MeshFile=TREE22.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE23
+{
+  MeshFile=TREE23.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE24
+{
+  MeshFile=TREE24.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE25
+{
+  MeshFile=TREE25.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE26
+{
+  MeshFile=TREE26.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE27
+{
+  MeshFile=TREE27.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE28
+{
+  MeshFile=TREE28.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE29
+{
+  MeshFile=TREE29.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE30
+{
+  MeshFile=TREE30.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE31
+{
+  MeshFile=TREE31.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE32
+{
+  MeshFile=TREE32.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE33
+{
+  MeshFile=TREE33.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE34
+{
+  MeshFile=TREE34.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE35
+{
+  MeshFile=TREE35.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE36
+{
+  MeshFile=TREE36.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE37
+{
+  MeshFile=TREE37.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE38
+{
+  MeshFile=TREE38.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE39
+{
+  MeshFile=TREE39.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE40
+{
+  MeshFile=TREE40.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE41
+{
+  MeshFile=TREE41.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE42
+{
+  MeshFile=TREE42.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE43
+{
+  MeshFile=TREE43.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE44
+{
+  MeshFile=TREE44.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE45
+{
+  MeshFile=TREE45.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE46
+{
+  MeshFile=TREE46.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE47
+{
+  MeshFile=TREE47.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE48
+{
+  MeshFile=TREE48.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE49
+{
+  MeshFile=TREE49.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE50
+{
+  MeshFile=TREE50.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE51
+{
+  MeshFile=TREE51.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE52
+{
+  MeshFile=TREE52.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE53
+{
+  MeshFile=TREE53.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE54
+{
+  MeshFile=TREE54.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE55
+{
+  MeshFile=TREE55.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE56
+{
+  MeshFile=TREE56.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=TREE57
+{
+  MeshFile=TREE57.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+
+Instance=BUSH01
+{
+  MeshFile=BUSH01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=BUSH02
+{
+  MeshFile=BUSH02.gmt CollTarget=True HATTarget=True ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=BUSH03
+{
+  MeshFile=BUSH03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+
+Instance=PALM01
+{
+  MeshFile=PALM01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM02
+{
+  MeshFile=PALM02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM03
+{
+  MeshFile=PALM03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM04
+{
+  MeshFile=PALM04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM05
+{
+  MeshFile=PALM05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM06
+{
+  MeshFile=PALM06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM07
+{
+  MeshFile=PALM07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM08
+{
+  MeshFile=PALM08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM09
+{
+  MeshFile=PALM09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM10
+{
+  MeshFile=PALM10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM11
+{
+  MeshFile=PALM11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM12
+{
+  MeshFile=PALM12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+Instance=PALM13
+{
+  MeshFile=PALM13.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 16, 16) 
+}
+
+Instance=PALM01_CR
+{
+  MeshFile=PALM01_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM02_CR
+{
+  MeshFile=PALM02_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM03_CR
+{
+  MeshFile=PALM03_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM04_CR
+{
+  MeshFile=PALM04_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM05_CR
+{
+  MeshFile=PALM05_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM06_CR
+{
+  MeshFile=PALM06_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM07_CR
+{
+  MeshFile=PALM07_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM08_CR
+{
+  MeshFile=PALM08_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM09_CR
+{
+  MeshFile=PALM09_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM10_CR
+{
+  MeshFile=PALM10_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM11_CR
+{
+  MeshFile=PALM11_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM12_CR
+{
+  MeshFile=PALM12_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=PALM13_CR
+{
+  MeshFile=PALM13_CR.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+
+Instance=STAND01
+{
+  MeshFile=STAND01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND02
+{
+  MeshFile=STAND02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND03
+{
+  MeshFile=STAND03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND04
+{
+  MeshFile=STAND04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND05
+{
+  MeshFile=STAND05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND06
+{
+  MeshFile=STAND06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND07
+{
+  MeshFile=STAND07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND08
+{
+  MeshFile=STAND08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND09
+{
+  MeshFile=STAND09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND10
+{
+  MeshFile=STAND10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND11
+{
+  MeshFile=STAND11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND12
+{
+  MeshFile=STAND12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND13
+{
+  MeshFile=STAND13.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND14
+{
+  MeshFile=STAND14.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND15
+{
+  MeshFile=STAND15.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND16
+{
+  MeshFile=STAND16.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND17
+{
+  MeshFile=STAND17.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND19
+{
+  MeshFile=STAND19.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND20
+{
+  MeshFile=STAND20.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND21
+{
+  MeshFile=STAND21.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND22
+{
+  MeshFile=STAND22.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND23
+{
+  MeshFile=STAND23.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STAND24
+{
+  MeshFile=STAND24.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+Instance=STAND08_SHAD
+{
+  MeshFile=STAND08_SHAD.gmt CollTarget=False HATTarget=False ShadowObject=(Static, Solid, 32, 32) 
+}
+
+Instance=PEOPLE01
+{
+  MeshFile=PEOPLE01.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE02
+{
+  MeshFile=PEOPLE02.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE03
+{
+  MeshFile=PEOPLE03.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE04
+{
+  MeshFile=PEOPLE04.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE05
+{
+  MeshFile=PEOPLE05.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE06
+{
+  MeshFile=PEOPLE06.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE07
+{
+  MeshFile=PEOPLE07.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE08
+{
+  MeshFile=PEOPLE08.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE09
+{
+  MeshFile=PEOPLE09.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE10
+{
+  MeshFile=PEOPLE10.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE11
+{
+  MeshFile=PEOPLE11.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE12
+{
+  MeshFile=PEOPLE12.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE13
+{
+  MeshFile=PEOPLE13.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE14
+{
+  MeshFile=PEOPLE14.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE15
+{
+  MeshFile=PEOPLE15.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE16
+{
+  MeshFile=PEOPLE16.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE17
+{
+  MeshFile=PEOPLE17.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE19
+{
+  MeshFile=PEOPLE19.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE20
+{
+  MeshFile=PEOPLE20.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE21
+{
+  MeshFile=PEOPLE21.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE22
+{
+  MeshFile=PEOPLE22.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE23
+{
+  MeshFile=PEOPLE23.gmt CollTarget=False HATTarget=False
+}
+Instance=PEOPLE24
+{
+  MeshFile=PEOPLE24.gmt CollTarget=False HATTarget=False
+}
+
+Instance=PITWALL01
+{
+  MeshFile=PITWALL01.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL03
+{
+  MeshFile=PITWALL03.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL04
+{
+  MeshFile=PITWALL04.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL05
+{
+  MeshFile=PITWALL05.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL06
+{
+  MeshFile=PITWALL06.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL07
+{
+  MeshFile=PITWALL07.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL08
+{
+  MeshFile=PITWALL08.gmt CollTarget=True HATTarget=False
+}
+Instance=PITWALL10
+{
+  MeshFile=PITWALL10.gmt CollTarget=True HATTarget=False
+}
+
+Instance=PSROAD
+{
+  MeshFile=PSROAD.gmt CollTarget=False HATTarget=False
+}
+
+Instance=PTENT00
+{
+  MeshFile=PTENT00.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT01
+{
+  MeshFile=PTENT01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT02
+{
+  MeshFile=PTENT02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT03
+{
+  MeshFile=PTENT03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT04
+{
+  MeshFile=PTENT04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT05
+{
+  MeshFile=PTENT05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT06
+{
+  MeshFile=PTENT06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT07
+{
+  MeshFile=PTENT07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT08
+{
+  MeshFile=PTENT08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT09
+{
+  MeshFile=PTENT09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT10
+{
+  MeshFile=PTENT10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT11
+{
+  MeshFile=PTENT11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT12
+{
+  MeshFile=PTENT12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT13
+{
+  MeshFile=PTENT13.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT14
+{
+  MeshFile=PTENT14.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+Instance=PTENT15
+{
+  MeshFile=PTENT15.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) ShadowReceiver=True 
+}
+
+Instance=FENCE01
+{
+  MeshFile=FENCE01.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE02
+{
+  MeshFile=FENCE02.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE03
+{
+  MeshFile=FENCE03.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE04
+{
+  MeshFile=FENCE04.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE05
+{
+  MeshFile=FENCE05.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE06
+{
+  MeshFile=FENCE06.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE07
+{
+  MeshFile=FENCE07.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE08
+{
+  MeshFile=FENCE08.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE09
+{
+  MeshFile=FENCE09.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE10
+{
+  MeshFile=FENCE10.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE12
+{
+  MeshFile=FENCE12.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE13
+{
+  MeshFile=FENCE13.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE14
+{
+  MeshFile=FENCE14.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE15
+{
+  MeshFile=FENCE15.gmt CollTarget=True HATTarget=False
+}
+Instance=FENCE16
+{
+  MeshFile=FENCE16.gmt CollTarget=True HATTarget=False
+}
+
+Instance=MARSCHBOX01
+{
+  MeshFile=MARSCHBOX01.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX02
+{
+  MeshFile=MARSCHBOX02.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX03
+{
+  MeshFile=MARSCHBOX03.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX04
+{
+  MeshFile=MARSCHBOX04.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX05
+{
+  MeshFile=MARSCHBOX05.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX06
+{
+  MeshFile=MARSCHBOX06.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX07
+{
+  MeshFile=MARSCHBOX07.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX08
+{
+  MeshFile=MARSCHBOX08.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX09
+{
+  MeshFile=MARSCHBOX09.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX10
+{
+  MeshFile=MARSCHBOX10.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSCHBOX11
+{
+  MeshFile=MARSCHBOX11.gmt CollTarget=False HATTarget=False
+}
+
+Instance=MARSH_ORA01
+{
+  MeshFile=MARSH_ORA01.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA02
+{
+  MeshFile=MARSH_ORA02.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA03
+{
+  MeshFile=MARSH_ORA03.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA04
+{
+  MeshFile=MARSH_ORA04.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA05
+{
+  MeshFile=MARSH_ORA05.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA06
+{
+  MeshFile=MARSH_ORA06.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA07
+{
+  MeshFile=MARSH_ORA07.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA08
+{
+  MeshFile=MARSH_ORA08.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA09
+{
+  MeshFile=MARSH_ORA09.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA10
+{
+  MeshFile=MARSH_ORA10.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA11
+{
+  MeshFile=MARSH_ORA11.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA12
+{
+  MeshFile=MARSH_ORA12.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA13
+{
+  MeshFile=MARSH_ORA13.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA14
+{
+  MeshFile=MARSH_ORA14.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA15
+{
+  MeshFile=MARSH_ORA15.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA16
+{
+  MeshFile=MARSH_ORA16.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA17
+{
+  MeshFile=MARSH_ORA17.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA18
+{
+  MeshFile=MARSH_ORA18.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA19
+{
+  MeshFile=MARSH_ORA19.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA20
+{
+  MeshFile=MARSH_ORA20.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA21
+{
+  MeshFile=MARSH_ORA21.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA22
+{
+  MeshFile=MARSH_ORA22.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA23
+{
+  MeshFile=MARSH_ORA23.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA24
+{
+  MeshFile=MARSH_ORA24.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA25
+{
+  MeshFile=MARSH_ORA25.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA26
+{
+  MeshFile=MARSH_ORA26.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA27
+{
+  MeshFile=MARSH_ORA27.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA28
+{
+  MeshFile=MARSH_ORA28.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA29
+{
+  MeshFile=MARSH_ORA29.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA30
+{
+  MeshFile=MARSH_ORA30.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA31
+{
+  MeshFile=MARSH_ORA31.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA32
+{
+  MeshFile=MARSH_ORA32.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA33
+{
+  MeshFile=MARSH_ORA33.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA34
+{
+  MeshFile=MARSH_ORA34.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA35
+{
+  MeshFile=MARSH_ORA35.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA36
+{
+  MeshFile=MARSH_ORA36.gmt CollTarget=False HATTarget=False
+}
+Instance=MARSH_ORA37
+{
+  MeshFile=MARSH_ORA37.gmt CollTarget=False HATTarget=False
+}
+
+Instance=TREEBOX01
+{
+  MeshFile=TREEBOX01.gmt CollTarget=False HATTarget=False
+}
+Instance=TREEBOX02
+{
+  MeshFile=TREEBOX02.gmt CollTarget=False HATTarget=False
+}
+Instance=TREEBOX03
+{
+  MeshFile=TREEBOX03.gmt CollTarget=True HATTarget=True
+}
+Instance=TREEBOX04
+{
+  MeshFile=TREEBOX04.gmt CollTarget=False HATTarget=False
+}
+
+Instance=PEDE01
+{
+  MeshFile=PEDE01.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE02
+{
+  MeshFile=PEDE02.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE03
+{
+  MeshFile=PEDE03.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE04
+{
+  MeshFile=PEDE04.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE05
+{
+  MeshFile=PEDE05.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE06
+{
+  MeshFile=PEDE06.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE07
+{
+  MeshFile=PEDE07.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE08
+{
+  MeshFile=PEDE08.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE09
+{
+  MeshFile=PEDE09.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE10
+{
+  MeshFile=PEDE10.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE11
+{
+  MeshFile=PEDE11.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE12
+{
+  MeshFile=PEDE12.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE13
+{
+  MeshFile=PEDE13.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE14
+{
+  MeshFile=PEDE14.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE15
+{
+  MeshFile=PEDE15.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE16
+{
+  MeshFile=PEDE16.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE17
+{
+  MeshFile=PEDE17.gmt CollTarget=False HATTarget=False
+}
+Instance=PEDE18
+{
+  MeshFile=PEDE18.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=TWALL04
+{
+  MeshFile=TWALL04.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL05
+{
+  MeshFile=TWALL05.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL06
+{
+  MeshFile=TWALL06.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL08
+{
+  MeshFile=TWALL08.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL11
+{
+  MeshFile=TWALL11.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL12
+{
+  MeshFile=TWALL12.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL13
+{
+  MeshFile=TWALL13.gmt CollTarget=True HATTarget=False
+}
+Instance=TWALL17
+{
+  MeshFile=TWALL17.gmt CollTarget=True HATTarget=False
+}
+
+Instance=PANN01
+{
+  MeshFile=PANN01.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN02
+{
+  MeshFile=PANN02.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN03
+{
+  MeshFile=PANN03.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN04
+{
+  MeshFile=PANN04.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN05
+{
+  MeshFile=PANN05.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN06
+{
+  MeshFile=PANN06.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN07
+{
+  MeshFile=PANN07.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN08
+{
+  MeshFile=PANN08.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN09
+{
+  MeshFile=PANN09.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN10
+{
+  MeshFile=PANN10.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN11
+{
+  MeshFile=PANN11.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN12
+{
+  MeshFile=PANN12.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN13
+{
+  MeshFile=PANN13.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN14
+{
+  MeshFile=PANN14.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN15
+{
+  MeshFile=PANN15.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN16
+{
+  MeshFile=PANN16.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN17
+{
+  MeshFile=PANN17.gmt CollTarget=False HATTarget=False
+}
+
+Instance=PANN_NICE01
+{
+  MeshFile=PANN_NICE01.gmt CollTarget=False HATTarget=False
+}
+Instance=PANN_NICE02
+{
+  MeshFile=PANN_NICE02.gmt CollTarget=False HATTarget=False
+}
+
+Instance=MARSH_START
+{
+  MeshFile=MARSH_START.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+
+Instance=PISCINE
+{
+  MeshFile=PISCINE.gmt CollTarget=False HATTarget=False ShadowReceiver=True 
+}
+Instance=TOWE01
+{
+  MeshFile=TOWE01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+Instance=POLE_POOL
+{
+  MeshFile=POLE_POOL.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=CAR01
+{
+  MeshFile=CAR01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR02
+{
+  MeshFile=CAR02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR03
+{
+  MeshFile=CAR03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR04
+{
+  MeshFile=CAR04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR05
+{
+  MeshFile=CAR05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR06
+{
+  MeshFile=CAR06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR07
+{
+  MeshFile=CAR07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR08
+{
+  MeshFile=CAR08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR09
+{
+  MeshFile=CAR09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR10
+{
+  MeshFile=CAR10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR11
+{
+  MeshFile=CAR11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR12
+{
+  MeshFile=CAR12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR13
+{
+  MeshFile=CAR13.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR14
+{
+  MeshFile=CAR14.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR15
+{
+  MeshFile=CAR15.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR16
+{
+  MeshFile=CAR16.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR17
+{
+  MeshFile=CAR17.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR18
+{
+  MeshFile=CAR18.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR19
+{
+  MeshFile=CAR19.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+Instance=CAR_SEMI01
+{
+  MeshFile=CAR_SEMI01.gmt CollTarget=False HATTarget=False
+}
+Instance=CAR_SEMI02
+{
+  MeshFile=CAR_SEMI02.gmt CollTarget=False HATTarget=False
+}
+Instance=CAR_SEMI03
+{
+  MeshFile=CAR_SEMI03.gmt CollTarget=False HATTarget=False
+}
+Instance=CAR_SEMI04
+{
+  MeshFile=CAR_SEMI04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI05
+{
+  MeshFile=CAR_SEMI05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI06
+{
+  MeshFile=CAR_SEMI06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI07
+{
+  MeshFile=CAR_SEMI07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI08
+{
+  MeshFile=CAR_SEMI08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI09
+{
+  MeshFile=CAR_SEMI09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI10
+{
+  MeshFile=CAR_SEMI10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_SEMI11
+{
+  MeshFile=CAR_SEMI11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+
+Instance=CAR_TRANSIT01
+{
+  MeshFile=CAR_TRANSIT01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT02
+{
+  MeshFile=CAR_TRANSIT02.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT03
+{
+  MeshFile=CAR_TRANSIT03.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT04
+{
+  MeshFile=CAR_TRANSIT04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT05
+{
+  MeshFile=CAR_TRANSIT05.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT06
+{
+  MeshFile=CAR_TRANSIT06.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT07
+{
+  MeshFile=CAR_TRANSIT07.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT08
+{
+  MeshFile=CAR_TRANSIT08.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT09
+{
+  MeshFile=CAR_TRANSIT09.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT10
+{
+  MeshFile=CAR_TRANSIT10.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT11
+{
+  MeshFile=CAR_TRANSIT11.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CAR_TRANSIT12
+{
+  MeshFile=CAR_TRANSIT12.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+Instance=AMBULANCE01
+{
+  MeshFile=AMBULANCE01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+
+
+Instance=CRANE01
+{
+  MeshFile=CRANE01.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CRANE04
+{
+  MeshFile=CRANE04.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+
+
+Instance=CONTAINER01
+{
+  MeshFile=CONTAINER01.gmt CollTarget=False HATTarget=False
+}
+Instance=CONTAINER02
+{
+  MeshFile=CONTAINER02.gmt CollTarget=False HATTarget=False
+}
+Instance=CONTAINER03
+{
+  MeshFile=CONTAINER03.gmt CollTarget=False HATTarget=False
+}
+Instance=CONTAINER04
+{
+  MeshFile=CONTAINER04.gmt CollTarget=False HATTarget=False
+}
+Instance=CONTAINER05
+{
+  MeshFile=CONTAINER05.gmt CollTarget=False HATTarget=False
+}
+Instance=CONTAINER06
+{
+  MeshFile=CONTAINER06.gmt CollTarget=False HATTarget=False
+}
+
+Instance=TENT01
+{
+  MeshFile=TENT01.gmt CollTarget=False HATTarget=False
+}
+Instance=TENT02
+{
+  MeshFile=TENT02.gmt CollTarget=False HATTarget=False
+}
+Instance=TENT03
+{
+  MeshFile=TENT03.gmt CollTarget=False HATTarget=False
+}
+Instance=TENT04
+{
+  MeshFile=TENT04.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=BBOARD01
+{
+  MeshFile=BBOARD01.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD02
+{
+  MeshFile=BBOARD02.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD03
+{
+  MeshFile=BBOARD03.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD04
+{
+  MeshFile=BBOARD04.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD05
+{
+  MeshFile=BBOARD05.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD06
+{
+  MeshFile=BBOARD06.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD07
+{
+  MeshFile=BBOARD07.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD08
+{
+  MeshFile=BBOARD08.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD09
+{
+  MeshFile=BBOARD09.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD10
+{
+  MeshFile=BBOARD10.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD11
+{
+  MeshFile=BBOARD11.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD12
+{
+  MeshFile=BBOARD12.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD13
+{
+  MeshFile=BBOARD13.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD14
+{
+  MeshFile=BBOARD14.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD15
+{
+  MeshFile=BBOARD15.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD16
+{
+  MeshFile=BBOARD16.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD17
+{
+  MeshFile=BBOARD17.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD18
+{
+  MeshFile=BBOARD18.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD19
+{
+  MeshFile=BBOARD19.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD20
+{
+  MeshFile=BBOARD20.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD21
+{
+  MeshFile=BBOARD21.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD22
+{
+  MeshFile=BBOARD22.gmt CollTarget=False HATTarget=False
+}
+Instance=BBOARD23
+{
+  MeshFile=BBOARD23.gmt CollTarget=False HATTarget=False
+}
+
+Instance=LAMP01
+{
+  MeshFile=LAMP01.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP02
+{
+  MeshFile=LAMP02.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP03
+{
+  MeshFile=LAMP03.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP04
+{
+  MeshFile=LAMP04.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP05
+{
+  MeshFile=LAMP05.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP06
+{
+  MeshFile=LAMP06.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP07
+{
+  MeshFile=LAMP07.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP08
+{
+  MeshFile=LAMP08.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP09
+{
+  MeshFile=LAMP09.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP10
+{
+  MeshFile=LAMP10.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP11
+{
+  MeshFile=LAMP11.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP12
+{
+  MeshFile=LAMP12.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP13
+{
+  MeshFile=LAMP13.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP14
+{
+  MeshFile=LAMP14.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP15
+{
+  MeshFile=LAMP15.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP16
+{
+  MeshFile=LAMP16.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP17
+{
+  MeshFile=LAMP17.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP18
+{
+  MeshFile=LAMP18.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP19
+{
+  MeshFile=LAMP19.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP20
+{
+  MeshFile=LAMP20.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP21
+{
+  MeshFile=LAMP21.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP22
+{
+  MeshFile=LAMP22.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP23
+{
+  MeshFile=LAMP23.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP24
+{
+  MeshFile=LAMP24.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP25
+{
+  MeshFile=LAMP25.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP26
+{
+  MeshFile=LAMP26.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP27
+{
+  MeshFile=LAMP27.gmt CollTarget=False HATTarget=False 
+}
+Instance=LAMP28
+{
+  MeshFile=LAMP28.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP29
+{
+  MeshFile=LAMP29.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP30
+{
+  MeshFile=LAMP30.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP31
+{
+  MeshFile=LAMP31.gmt CollTarget=False HATTarget=False 
+}
+Instance=LAMP32
+{
+  MeshFile=LAMP32.gmt CollTarget=False HATTarget=False 
+}
+Instance=LAMP33
+{
+  MeshFile=LAMP33.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP34
+{
+  MeshFile=LAMP34.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP35
+{
+  MeshFile=LAMP35.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP36
+{
+  MeshFile=LAMP36.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP37
+{
+  MeshFile=LAMP37.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP38
+{
+  MeshFile=LAMP38.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP39
+{
+  MeshFile=LAMP39.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP40
+{
+  MeshFile=LAMP40.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP41
+{
+  MeshFile=LAMP41.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP42
+{
+  MeshFile=LAMP42.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP43
+{
+  MeshFile=LAMP43.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP44
+{
+  MeshFile=LAMP44.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP45
+{
+  MeshFile=LAMP45.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP46
+{
+  MeshFile=LAMP46.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP47
+{
+  MeshFile=LAMP47.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP48
+{
+  MeshFile=LAMP48.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP49
+{
+  MeshFile=LAMP49.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP50
+{
+  MeshFile=LAMP50.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP51
+{
+  MeshFile=LAMP51.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP52
+{
+  MeshFile=LAMP52.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP53
+{
+  MeshFile=LAMP53.gmt CollTarget=False HATTarget=False
+}
+Instance=LAMP54
+{
+  MeshFile=LAMP54.gmt CollTarget=False HATTarget=False
+}
+
+Instance=HA_LAMP01
+{
+  MeshFile=HA_LAMP01.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=PODIUM
+{
+  MeshFile=PODIUM.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=BOUTI_01
+{
+  MeshFile=BOUTI_01.gmt CollTarget=False HATTarget=False
+}
+
+Instance=FELS01
+{
+  MeshFile=FELS01.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=GRD01
+{
+  MeshFile=GRD01.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=PIANT01
+{
+  MeshFile=PIANT01.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=POLSTAT
+{
+  MeshFile=POLSTAT.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=HOTELDP
+{
+  MeshFile=HOTELDP.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 128, 128) 
+}
+Instance=HOTELDP02
+{
+  MeshFile=HOTELDP02.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=STATUE01
+{
+  MeshFile=STATUE01.gmt CollTarget=False HATTarget=False
+}
+
+Instance=CASINO
+{
+  MeshFile=CASINO.gmt CollTarget=False HATTarget=False
+}
+
+
+Instance=GRDR02
+{
+  MeshFile=GRDR02.gmt CollTarget=True HATTarget=True
+}
+
+
+Instance=PDOOR00
+{
+  MeshFile=PDOOR00.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR01
+{
+  MeshFile=PDOOR01.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR02
+{
+  MeshFile=PDOOR02.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR03
+{
+  MeshFile=PDOOR03.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR04
+{
+  MeshFile=PDOOR04.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR05
+{
+  MeshFile=PDOOR05.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR06
+{
+  MeshFile=PDOOR06.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR07
+{
+  MeshFile=PDOOR07.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR08
+{
+  MeshFile=PDOOR08.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR09
+{
+  MeshFile=PDOOR09.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR10
+{
+  MeshFile=PDOOR10.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR11
+{
+  MeshFile=PDOOR11.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR12
+{
+  MeshFile=PDOOR12.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR13
+{
+  MeshFile=PDOOR13.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR14
+{
+  MeshFile=PDOOR14.gmt CollTarget=True HATTarget=False
+}
+Instance=PDOOR15
+{
+  MeshFile=PDOOR15.gmt CollTarget=True HATTarget=False
+}
+Instance=TREE01
+{
+  MeshFile=TREENEW1.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=TREE01
+{
+  MeshFile=TREENEW2.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=CRANE01
+{
+  MeshFile=CRANENEW.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=TREE01
+{
+  MeshFile=TREENEW3.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32) 
+}
+Instance=CRANE01
+{
+  MeshFile=CRANENEW2.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CRANE01
+{
+  MeshFile=CRANENEW3.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CRANE01
+{
+  MeshFile=CRANENEW4.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=CRANE01
+{
+  MeshFile=CRANENEW5.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=BRIDGE01
+{
+  MeshFile=BRIDGENEW.gmt CollTarget=False HATTarget=False
+}
+Instance=SPEAKERS
+{
+  MeshFile=pole_speakers.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+Instance=STPOLES
+{
+  MeshFile=STPOLES.gmt CollTarget=False HATTarget=False
+}
+Instance=sign_1
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=1.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_2
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=2.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_3
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=3.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_4
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=4.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_5
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=5.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_6
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=6.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_7
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=7.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_8
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=8.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_9
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=9.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_10
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=10.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_11
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=11.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_12
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=12.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_13
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=13.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_14
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=14.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_15
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=15.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_16
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=16.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_17
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=17.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_18
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=18.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_19
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=19.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_20
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=20.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_21
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=21.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_1
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=22NEW.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_23
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=23.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_24
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=24.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_25
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=25.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_26
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=26.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_27
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=27.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_28
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=28.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_29
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=29.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_30
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=30.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_31
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=31.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_32
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=32.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_33
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=33.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_34
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=34.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_1
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=35NEW.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_36
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=36.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_37
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=37.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_38
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=38.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_39
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=39.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_40
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=40.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_41
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=41.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_42
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=42.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_43
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=43.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_44
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=44.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_45
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=45.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_46
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=46.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_47
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=47.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_48
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=48.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_49
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=49.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_50
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=50.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_51
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=51.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_52
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=52.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_53
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=53.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_54
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=54.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_55
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=55.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_56
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=56.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_57
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=57.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_58
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=58.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_59
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=59.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_60
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=60.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_61
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=61.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_62
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=62.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_63
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=63.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_64
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=64.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_65
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=65.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_66
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=66.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_67
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=67.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_68
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=68.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_69
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=69.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_70
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=70.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_71
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=71.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_72
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=72.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_73
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=73.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_74
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=74.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_75
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=75.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_76
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=76.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_77
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=77.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_78
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=78.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_79
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=79.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_80
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=80.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_81
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=81.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_82
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=82.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_83
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=83.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_84
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=84.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_85
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=85.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_86
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=86.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_87
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=87.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_88
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=88.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_89
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=89.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_90
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=90.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_91
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=91.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_92
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=92.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_93
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=93.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_94
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=94.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_95
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=95.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_96
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=96.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_97
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=97.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_98
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=98.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_99
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=99.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_100
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=100.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_101
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=101.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_102
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=102.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_103
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=103.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_104
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=104.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_105
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=105.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_106
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=106.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_107
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=107.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_108
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=108.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_109
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=109.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_110
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=110.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_111
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=111.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_112
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=112.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_113
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=113.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_114
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=114.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_115
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=115.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_116
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=116.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_117
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=117.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_118
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=118.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_119
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=119.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_120
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=120.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_121
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=121.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_122
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=122.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_123
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=123.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_124
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=124.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_125
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=125.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_126
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=126.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_127
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=127.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_128
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=128.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_129
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=129.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_130
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=130.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_131
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=131.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_132
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=132.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_133
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=133.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_134
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=134.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_135
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=135.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_136
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=136.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_137
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=137.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_138
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=138.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_139
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=139.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_140
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=140.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_141
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=141.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_142
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=142.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_143
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=143.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_144
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=144.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_145
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=145.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_146
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=146.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_147
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=147.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_148
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=148.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_149
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=149.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_150
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=150.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_151
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=151.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_152
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=152.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=sign_153
+{
+  Moveable=True VisGroups=(32)
+  MeshFile=153.gmt CollTarget=true HATTarget=false ShadowCaster=(Dynamic, Solid, 64, 64) 
+}
+Instance=barriere
+{
+  MeshFile=barriera.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere2
+{
+  MeshFile=barriera2.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere3
+{
+  MeshFile=barriera3.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere4
+{
+  MeshFile=barriera4.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere5
+{
+  MeshFile=barriera5.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere6
+{
+  MeshFile=barriera6.gmt CollTarget=false HATTarget=False
+}
+Instance=barriere7
+{
+  MeshFile=barriera7.gmt CollTarget=false HATTarget=False
+}
+Instance=CAR07
+{
+  MeshFile=CARPISCINE.gmt CollTarget=False HATTarget=False ShadowCaster=(Static, Solid, 32, 32)
+}
+//-------------------------------------------------------
+
+
+
+
+
