@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
-    [string]$Version = "2.1.0",
-    [string]$OutputDir = "_release"
+    [string]$Version = "2.1.0.2",
+    [string]$OutputDir = "_release",
+    [string]$GameDir = ""
 )
 
 Set-StrictMode -Version Latest
@@ -9,6 +10,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $v2Root = Join-Path $repoRoot "rFChallenge99-02_v2"
+$sourceGameDir = if ([string]::IsNullOrWhiteSpace($GameDir)) { Join-Path $v2Root "rFactor" } else { (Resolve-Path $GameDir).Path }
 $releaseRoot = Join-Path $repoRoot $OutputDir
 $stageRoot = Join-Path $releaseRoot "rFChallenge99-02"
 $stageV2 = Join-Path $stageRoot "rFChallenge99-02_v2"
@@ -85,7 +87,7 @@ if ($publishedFiles.Count -eq 1) {
 }
 
 Write-Host "=== 3. Staging clean rFactor directory (excluding personal profiles, replays, logs, caches) ==="
-$srcGame = Join-Path $v2Root "rFactor"
+$srcGame = $sourceGameDir
 $dstGame = Join-Path $stageV2 "rFactor"
 Invoke-Robocopy -Source $srcGame -Destination $dstGame `
     -ExcludeDirs @(
@@ -239,6 +241,41 @@ if (Test-Path $stagedVaultMeta) {
     }
 }
 Write-Host "Security/privacy audit passed: 0 private keys, 0 personal files."
+
+Write-Host "=== 9b. Verification Gate 4: Rain/Sky/Wet-Physics asset completeness check ==="
+$dstLocations = Join-Path $dstGame "GameData\Locations"
+$requiredSharedWetAssets = @(
+    "F1C_RAINSPRAY.TGA",
+    "F1C_SKIDWET.TGA",
+    "RFEWETGROOVE.tga",
+    "RFE_RACEGROOVE.TGA",
+    "RAINDROP.DDS",
+    "RSKY.GMT",
+    "RSKY.DDS",
+    "SSKY.GMT",
+    "SSKY.DDS"
+)
+foreach ($asset in $requiredSharedWetAssets) {
+    $assetPath = Join-Path $dstLocations $asset
+    if (-not (Test-Path $assetPath)) {
+        throw "Missing required wet/sky shared asset in staged GameData\Locations\: '$asset' (check you are building from the patched rFactor directory!)"
+    }
+}
+$stagedScns = Get-ChildItem -Path $dstLocations -Filter "*.scn" -Recurse -File
+$missingCloudRny = @($stagedScns | Where-Object { -not ((Get-Content -Path $_.FullName -Raw) -match "(?i)Instance\s*=\s*CLOUDRNY") })
+if ($missingCloudRny.Count -gt 0) {
+    throw "Staged release has $($missingCloudRny.Count) .scn file(s) missing CLOUDRNY (e.g. $($missingCloudRny[0].Name)). Wrong/unpatched sourceGameDir?"
+}
+$stagedTdfs = Get-ChildItem -Path $dstLocations -Filter "*.tdf" -Recurse -File
+$unpatchedTdfs = @($stagedTdfs | Where-Object { -not ((Get-Content -Path $_.FullName -Raw) -match "Tex=F1C_RAINSPRAY\.TGA") })
+if ($unpatchedTdfs.Count -gt 0) {
+    throw "Staged release has $($unpatchedTdfs.Count) .tdf file(s) missing F1C_RAINSPRAY.TGA (e.g. $($unpatchedTdfs[0].Name)). Wrong/unpatched sourceGameDir?"
+}
+$staged2001Bs = Join-Path $dstGame "ModData\F1_Challenge\Vehicles\Teams\2001\2001_Bridgestone.tbc"
+if (-not ((Get-Content -Path $staged2001Bs -Raw) -match "Temperatures=\(88\.0,\s*62\.0\)")) {
+    throw "Staged 2001_Bridgestone.tbc does not contain calibrated v2 Temperatures=(88.0, 62.0). Wrong/unpatched sourceGameDir?"
+}
+Write-Host "Rain/Sky/Wet-Physics completeness gate passed (9/9 shared assets, $($stagedScns.Count) SCNs, $($stagedTdfs.Count) TDFs, calibrated TBCs)."
 
 Write-Host "=== 10. Compressing ZIP archive ==="
 Add-Type -AssemblyName System.IO.Compression.FileSystem

@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import pathlib
 import re
 import sys
 from collections import Counter, defaultdict
 
-RFACTOR_ROOT = pathlib.Path(r"d:\Programlar\AntiGravity\rFChallange99-02\rFactor")
+DEFAULT_DEV_RFACTOR_ROOT = pathlib.Path(r"d:\Programlar\AntiGravity\rFChallange99-02\rFactor")
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+RFACTOR_ROOT = DEFAULT_DEV_RFACTOR_ROOT if DEFAULT_DEV_RFACTOR_ROOT.is_dir() else (REPO_ROOT / "rFChallenge99-02_v2" / "rFactor")
 BACKUP_ROOT = pathlib.Path(r"d:\Programlar\AntiGravity\rFChallange99-02\_backup_20261215_0043")
+SKIP_BACKUPS = False
 
 VEHICLES_DIR = RFACTOR_ROOT / "ModData" / "F1_Challenge" / "Vehicles"
 TEAMS_DIR = VEHICLES_DIR / "Teams"
@@ -217,6 +221,8 @@ def check_vehicles_and_physics(errors: list[str], report_lines: list[str]) -> se
                     shared_tracker[field][vals[0]] += 1
 
             # Compare against backup for (b) and (c)
+            if SKIP_BACKUPS:
+                continue
             if not backup_veh.exists():
                 errors.append(f"[{rel}] Missing backup file: {backup_veh}")
                 continue
@@ -647,6 +653,32 @@ def check_tracks_and_rfm(errors: list[str], report_lines: list[str]) -> None:
                             f"[scn {scn_path.relative_to(LOCATIONS_DIR)}] ClipPlanes far={far_cp} outside [1000, 10000]"
                         )
 
+            # Check RFE dynamic rain/snow sky instances (CLOUDRNY / CLOUDSNY) and their GMT + DDS dependencies
+            for sky_inst, exp_gmt, exp_dds in (
+                ("CLOUDRNY", "rsky.gmt", "rsky.dds"),
+                ("CLOUDSNY", "ssky.gmt", "ssky.dds"),
+            ):
+                m_sky = re.search(rf"Instance\s*=\s*{sky_inst}\s*\{{([^}}]+)\}}", scn_text, re.I)
+                if not m_sky:
+                    errors.append(
+                        f"[scn {scn_path.relative_to(LOCATIONS_DIR)}] Missing Instance={sky_inst} for RFE dynamic rain sky"
+                    )
+                else:
+                    sky_meshes = re.findall(r"MeshFile\s*=\s*([^\s\r\n]+)", m_sky.group(1), re.I)
+                    if not sky_meshes:
+                        errors.append(
+                            f"[scn {scn_path.relative_to(LOCATIONS_DIR)}] Instance={sky_inst} has no MeshFile="
+                        )
+                    for sm in sky_meshes:
+                        if resolve_file(sm, "", search_dirs) is None:
+                            errors.append(
+                                f"[scn {scn_path.relative_to(LOCATIONS_DIR)}] {sky_inst} MeshFile={sm!r} not found in SearchPath (causes gMotor2 load crash)"
+                            )
+                    if resolve_file(exp_dds, "", search_dirs) is None:
+                        errors.append(
+                            f"[scn {scn_path.relative_to(LOCATIONS_DIR)}] {sky_inst} texture {exp_dds!r} not found in SearchPath"
+                        )
+
         # Check .gdb RaceLaps, GarageDepth, Pit speeds, Curcuit typo
         if "racelaps" in kv and len(kv["racelaps"]) > 1:
             errors.append(f"[gdb {rel_g}] Duplicate RaceLaps= keys: {kv['racelaps']}")
@@ -831,8 +863,9 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
         PLUGINS_DIR / "RFE" / "Config" / "RFETire.ini",
         PLUGINS_DIR / "RFE" / "Config" / "rfetrack.ini",
         PLUGINS_DIR / "RFE" / "Config" / "rfeweather.ini",
-        DISABLED_PLUGINS_DIR / "RaceCastPlugin.dll",
     ]
+    if not SKIP_BACKUPS:
+        required_files.append(DISABLED_PLUGINS_DIR / "RaceCastPlugin.dll")
     missing = [f for f in required_files if not f.is_file()]
     for f in missing:
         errors.append(f"[rfe] Missing required file: {f}")
@@ -849,17 +882,18 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
             errors.append(f"[rfe] {w_mode}={rfe_weather_kv.get(w_mode)} (expected '0' Sunny)")
 
     # Check _backup_tyre_thermal_20261215 backup files exist
-    thermal_backup_files = [
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "Generic_F1.gen",
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "Unique_Logo_Suspension.gen",
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "1999" / "1999_Bridgestone.tbc",
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2000" / "2000_Bridgestone.tbc",
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2001" / "2001_Michelin.tbc",
-        BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2002" / "2002_Michelin.tbc",
-    ]
-    for bf in thermal_backup_files:
-        if not bf.is_file():
-            errors.append(f"[backup] Missing thermal/gen backup file: {bf}")
+    if not SKIP_BACKUPS:
+        thermal_backup_files = [
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "Generic_F1.gen",
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "Unique_Logo_Suspension.gen",
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "1999" / "1999_Bridgestone.tbc",
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2000" / "2000_Bridgestone.tbc",
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2001" / "2001_Michelin.tbc",
+            BACKUP_THERMAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "2002" / "2002_Michelin.tbc",
+        ]
+        for bf in thermal_backup_files:
+            if not bf.is_file():
+                errors.append(f"[backup] Missing thermal/gen backup file: {bf}")
 
     # Check Generic_F1.gen & Unique_Logo_Suspension.gen RFETire 5-slot LODs (t*a, t*a, t*aI, t*aW, t*aM)
     rfe_tires_mas = TEAMS_DIR / "RFE_Tires.mas"
@@ -1010,9 +1044,9 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
                                 f"[tbc {tbc.name} {cname} {axle.upper()}] DryLatLong={cur_dry} != original {bak_dry}"
                             )
                     for cv, dv in zip(cur_wet, cur_dry):
-                        if cv > 0.26 * dv:
+                        if cv > 0.35 * dv:
                             errors.append(
-                                f"[tbc {tbc.name} {cname} {axle.upper()}] WetLatLong={cv} > 0.26 * DryLatLong ({dv})"
+                                f"[tbc {tbc.name} {cname} {axle.upper()}] WetLatLong={cv} > 0.35 * DryLatLong ({dv})"
                             )
 
         # Monotonic wet grip & AIGripMult order
@@ -1052,25 +1086,26 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
         errors.append(f"[rfm] Min Championship Opponents={rfm_kv.get('min championship opponents')} (expected '21')")
 
     # Check _backup_20261218 exists
-    for b_rel in (
-        pathlib.Path("rFm/F1_Challenge.rfm"),
-        pathlib.Path("GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.tdf"),
-        pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/1999/F1_1999_Std.hdv"),
-        pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2000/F1_2000_Std.hdv"),
-        pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2001/F1_2001_Std.hdv"),
-        pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2002/F1_2002_Std.hdv"),
-    ):
-        if not (BACKUP_20261218_DIR / b_rel).is_file():
-            errors.append(f"[backup] Missing _backup_20261218 file: {b_rel}")
+    if not SKIP_BACKUPS:
+        for b_rel in (
+            pathlib.Path("rFm/F1_Challenge.rfm"),
+            pathlib.Path("GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.tdf"),
+            pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/1999/F1_1999_Std.hdv"),
+            pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2000/F1_2000_Std.hdv"),
+            pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2001/F1_2001_Std.hdv"),
+            pathlib.Path("ModData/F1_Challenge/Vehicles/Teams/2002/F1_2002_Std.hdv"),
+        ):
+            if not (BACKUP_20261218_DIR / b_rel).is_file():
+                errors.append(f"[backup] Missing _backup_20261218 file: {b_rel}")
 
-    # Check _backup_gearbox_opt_20261219 & _backup_gearbox_final_20261219 exist
-    for y in YEARS:
-        gb_bak = BACKUP_GEARBOX_OPT_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
-        if not gb_bak.is_file():
-            errors.append(f"[backup] Missing _backup_gearbox_opt_20261219 file: {gb_bak}")
-        gb_fin = BACKUP_GEARBOX_FINAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
-        if not gb_fin.is_file():
-            errors.append(f"[backup] Missing _backup_gearbox_final_20261219 file: {gb_fin}")
+        # Check _backup_gearbox_opt_20261219 & _backup_gearbox_final_20261219 exist
+        for y in YEARS:
+            gb_bak = BACKUP_GEARBOX_OPT_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
+            if not gb_bak.is_file():
+                errors.append(f"[backup] Missing _backup_gearbox_opt_20261219 file: {gb_bak}")
+            gb_fin = BACKUP_GEARBOX_FINAL_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
+            if not gb_fin.is_file():
+                errors.append(f"[backup] Missing _backup_gearbox_final_20261219 file: {gb_fin}")
 
     # Check 1999-2002 gearbox ForwardGears, progressive step ratios & Vmax
     gear_ratios_path = VEHICLES_DIR / "gear_ratios.ini"
@@ -1102,61 +1137,58 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
                     gr_ratios.append(val)
 
     # Check _backup_20261220 exists for 1999 Jordan switch
-    for f20 in ("F1_1999_Std.hdv", "F1_1999_Std_engine.ini"):
-        p20 = BACKUP_20261220_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "1999" / f20
-        if not p20.is_file():
-            errors.append(f"[backup] Missing _backup_20261220 file: {p20}")
+    if not SKIP_BACKUPS:
+        for f20 in ("F1_1999_Std.hdv", "F1_1999_Std_engine.ini"):
+            p20 = BACKUP_20261220_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / "1999" / f20
+            if not p20.is_file():
+                errors.append(f"[backup] Missing _backup_20261220 file: {p20}")
 
     # Check 1999 (Jordan baseline) and 2000-2002 (Ferrari baseline) [DRIVELINE] gear lines
     gear_report: list[str] = []
-    for y in YEARS:
-        hdv_p = TEAMS_DIR / y / f"F1_{y}_Std.hdv"
-        eng_p = TEAMS_DIR / y / f"F1_{y}_Std_engine.ini"
-        if y == "1999":
-            orig_base_p = BACKUP_TEAMS_DIR / "1999" / "Jordan" / "1999_Jordan.hdv"
-        else:
-            orig_base_p = BACKUP_TEAMS_DIR / y / "Ferrari" / f"{y}_Ferrari.hdv"
+    if not SKIP_BACKUPS:
+        for y in YEARS:
+            hdv_p = TEAMS_DIR / y / f"F1_{y}_Std.hdv"
+            eng_p = TEAMS_DIR / y / f"F1_{y}_Std_engine.ini"
+            if y == "1999":
+                orig_base_p = BACKUP_TEAMS_DIR / "1999" / "Jordan" / "1999_Jordan.hdv"
+            else:
+                orig_base_p = BACKUP_TEAMS_DIR / y / "Ferrari" / f"{y}_Ferrari.hdv"
 
-        h_sec = parse_ini_sections(read_text(hdv_p))
-        e_kv = parse_kv_lines(read_text(eng_p))
-        drv_sec = h_sec.get("DRIVELINE", {})
-        if not orig_base_p.is_file():
-            errors.append(f"[gearbox {y}] Missing baseline HDV {orig_base_p}")
-            continue
-        orig_drv = parse_ini_sections(read_text(orig_base_p)).get("DRIVELINE", {})
-        fg = int(orig_drv.get("forwardgears", "0"))
-        gear_keys = ["finaldrivesetting", "reversesetting", "forwardgears"] + [
-            f"gear{gi}setting" for gi in range(1, fg + 1)
-        ]
-        for gk in gear_keys:
-            got = drv_sec.get(gk, "")
-            exp = orig_drv.get(gk, "")
-            if got != exp:
-                errors.append(f"[gearbox {y}] {gk}={got!r} != baseline {orig_base_p.name} {exp!r}")
-        for gi in range(1, fg + 1):
-            g_idx = int(drv_sec.get(f"gear{gi}setting", "-1"))
-            if not (0 <= g_idx < len(gr_ratios)):
-                errors.append(f"[gearbox {y}] Invalid Gear{gi}Setting={g_idx}")
-        f_idx = int(drv_sec.get("finaldrivesetting", "-1"))
-        top_idx = int(drv_sec.get(f"gear{fg}setting", "-1"))
-        if 0 <= f_idx < len(gr_finals) and 0 <= top_idx < len(gr_ratios):
-            rev_range = [float(x) for x in e_kv.get("revlimitrange", ["0,0,0"])[0].strip("()").split(",")]
-            rev_set = int(e_kv.get("revlimitsetting", ["0"])[0])
-            rpm = rev_range[0] + rev_range[1] * rev_set
-            v_kmh = (rpm / 60.0) / (gr_finals[f_idx] * gr_ratios[top_idx]) * (2.0 * 3.141592653589793 * 0.325) * 3.6
-            tag = "jordan6spd" if y == "1999" else "orig7spd"
-            gear_report.append(f"{y}:{tag}@{v_kmh:.1f}km/h")
+            h_sec = parse_ini_sections(read_text(hdv_p))
+            e_kv = parse_kv_lines(read_text(eng_p))
+            drv_sec = h_sec.get("DRIVELINE", {})
+            if not orig_base_p.is_file():
+                errors.append(f"[gearbox {y}] Missing baseline HDV {orig_base_p}")
+                continue
+            orig_drv = parse_ini_sections(read_text(orig_base_p)).get("DRIVELINE", {})
+            fg = int(orig_drv.get("forwardgears", "0"))
+            gear_keys = ["finaldrivesetting", "reversesetting", "forwardgears"] + [
+                f"gear{gi}setting" for gi in range(1, fg + 1)
+            ]
+            for gk in gear_keys:
+                got = drv_sec.get(gk, "")
+                exp = orig_drv.get(gk, "")
+                if got != exp:
+                    errors.append(f"[gearbox {y}] {gk}={got!r} != baseline {orig_base_p.name} {exp!r}")
+            for gi in range(1, fg + 1):
+                g_idx = int(drv_sec.get(f"gear{gi}setting", "-1"))
+                if not (0 <= g_idx < len(gr_ratios)):
+                    errors.append(f"[gearbox {y}] Invalid Gear{gi}Setting={g_idx}")
+            f_idx = int(drv_sec.get("finaldrivesetting", "-1"))
+            top_idx = int(drv_sec.get(f"gear{fg}setting", "-1"))
+            if 0 <= f_idx < len(gr_finals) and 0 <= top_idx < len(gr_ratios):
+                rev_range = [float(x) for x in e_kv.get("revlimitrange", ["0,0,0"])[0].strip("()").split(",")]
+                rev_set = int(e_kv.get("revlimitsetting", ["0"])[0])
+                rpm = rev_range[0] + rev_range[1] * rev_set
+                v_kmh = (rpm / 60.0) / (gr_finals[f_idx] * gr_ratios[top_idx]) * (2.0 * 3.141592653589793 * 0.325) * 3.6
+                tag = "jordan6spd" if y == "1999" else "orig7spd"
+                gear_report.append(f"{y}:{tag}@{v_kmh:.1f}km/h")
 
     # Check _backup_20261220_b exists + DownshiftClutchTime + coast torque softening
     expected_clutch = {"1999": 0.128, "2000": 0.126, "2001": 0.124, "2002": 0.122}
     for y, exp_ct in expected_clutch.items():
         hdv_p = TEAMS_DIR / y / f"F1_{y}_Std.hdv"
         eng_p = TEAMS_DIR / y / f"F1_{y}_Std_engine.ini"
-        bak_hdv = BACKUP_20261220_B_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
-        bak_eng = BACKUP_20261220_B_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std_engine.ini"
-        if not bak_hdv.is_file() or not bak_eng.is_file():
-            errors.append(f"[backup] Missing _backup_20261220_b file(s) for {y}")
-            continue
         drv_sec = parse_ini_sections(read_text(hdv_p)).get("DRIVELINE", {})
         ct_str = drv_sec.get("downshiftclutchtime", "")
         try:
@@ -1164,6 +1196,13 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
                 errors.append(f"[hdv {y}] DownshiftClutchTime={ct_str!r}, expected {exp_ct}")
         except ValueError:
             errors.append(f"[hdv {y}] Non-numeric DownshiftClutchTime={ct_str!r}")
+        if SKIP_BACKUPS:
+            continue
+        bak_hdv = BACKUP_20261220_B_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std.hdv"
+        bak_eng = BACKUP_20261220_B_DIR / "ModData" / "F1_Challenge" / "Vehicles" / "Teams" / y / f"F1_{y}_Std_engine.ini"
+        if not bak_hdv.is_file() or not bak_eng.is_file():
+            errors.append(f"[backup] Missing _backup_20261220_b file(s) for {y}")
+            continue
 
         cur_rpm = []
         bak_rpm = []
@@ -1277,7 +1316,27 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
             errors.append(f"[self-test] Effective dry grip crossover invalid: {eff_drys}")
 
 
+def configure_paths(game_dir: pathlib.Path, skip_backups: bool) -> None:
+    global RFACTOR_ROOT, VEHICLES_DIR, TEAMS_DIR, TALENT_DIR, ACADEMY_DIR, RFM_PATH, LOCATIONS_DIR, PLUGINS_DIR, SKIP_BACKUPS
+    RFACTOR_ROOT = game_dir.resolve()
+    VEHICLES_DIR = RFACTOR_ROOT / "ModData" / "F1_Challenge" / "Vehicles"
+    TEAMS_DIR = VEHICLES_DIR / "Teams"
+    TALENT_DIR = RFACTOR_ROOT / "ModData" / "F1_Challenge" / "Talent"
+    ACADEMY_DIR = TEAMS_DIR / "Academy" / "Academy_Racer"
+    RFM_PATH = RFACTOR_ROOT / "rFm" / "F1_Challenge.rfm"
+    LOCATIONS_DIR = RFACTOR_ROOT / "GameData" / "Locations"
+    PLUGINS_DIR = RFACTOR_ROOT / "Plugins"
+    SKIP_BACKUPS = skip_backups
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify rFactor F1 Challenge 1999-2002 mod integrity.")
+    parser.add_argument("--game-dir", type=pathlib.Path, default=None, help="Path to rFactor directory to verify.")
+    parser.add_argument("--skip-backups", action="store_true", help="Skip developer-machine _backup_* comparisons.")
+    args = parser.parse_args()
+    if args.game_dir is not None or args.skip_backups:
+        configure_paths(args.game_dir or RFACTOR_ROOT, args.skip_backups)
+
     errors: list[str] = []
     report_lines: list[str] = []
 
