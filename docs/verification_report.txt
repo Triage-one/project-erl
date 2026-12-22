@@ -1,0 +1,38 @@
+﻿=== CHECK (a)-(c): Vehicles, HDV, Engine, Tires, Sounds, Backup Diffs ===
+  1999: 22 .veh OK | HDV=F1_1999_Std.hdv | TireBrand=1999_Bridgestone | HeadPhysics=headphysics.ini | Upgrades=default_upgrades.ini
+  2000: 22 .veh OK | HDV=F1_2000_Std.hdv | TireBrand=2000_Bridgestone | HeadPhysics=headphysics.ini | Upgrades=default_upgrades.ini
+  2001: 22 .veh OK | HDV=F1_2001_Std.hdv | TireBrand=2001_Michelin | HeadPhysics=headphysics.ini | Upgrades=default_upgrades.ini
+  2002: 22 .veh OK | HDV=F1_2002_Std.hdv | TireBrand=2002_Michelin | HeadPhysics=headphysics.ini | Upgrades=default_upgrades.ini
+
+=== CHECK (b) Shared-by-Design Asset Summary ===
+  graphics: 2 distinct values (0 unique per-car, shared={'Generic_F1.gen': 84, 'Unique_Logo_Suspension.gen': 4})
+  sounds: 44 distinct values (0 unique per-car, shared={'1999_Arrows_sounds.sfx': 2, '1999_BAR_sounds.sfx': 2, '1999_Benetton_sounds.sfx': 2, '1999_Ferrari_sounds.sfx': 2, '1999_Jordan_sounds.sfx': 2, '1999_McLaren_sounds.sfx': 2, '1999_Minardi_sounds.sfx': 2, '1999_Prost_sounds.sfx': 2, '1999_Sauber_sounds.sfx': 2, '1999_Stewart_sounds.sfx': 2, '1999_Williams_sounds.sfx': 2, '2000_Arrows_sounds.sfx': 2, '2000_BAR_sounds.sfx': 2, '2000_Benetton_sounds.sfx': 2, '2000_Ferrari_sounds.sfx': 2, '2000_Jaguar_sounds.sfx': 2, '2000_Jordan_sounds.sfx': 2, '2000_McLaren_sounds.sfx': 2, '2000_Minardi_sounds.sfx': 2, '2000_Prost_sounds.sfx': 2, '2000_Sauber_sounds.sfx': 2, '2000_Williams_sounds.sfx': 2, '2001_Arrows_sounds.sfx': 2, '2001_BAR_sounds.sfx': 2, '2001_Benetton_sounds.sfx': 2, '2001_Ferrari_sounds.sfx': 2, '2001_Jaguar_sounds.sfx': 2, '2001_Jordan_sounds.sfx': 2, '2001_McLaren_sounds.sfx': 2, '2001_Minardi_sounds.sfx': 2, '2001_Prost_sounds.sfx': 2, '2001_Sauber_sounds.sfx': 2, '2001_Williams_sounds.sfx': 2, '2002_Arrows_sounds.sfx': 2, '2002_BAR_sounds.sfx': 2, '2002_Ferrari_sounds.sfx': 2, '2002_Jaguar_sounds.sfx': 2, '2002_Jordan_sounds.sfx': 2, '2002_McLaren_sounds.sfx': 2, '2002_Minardi_sounds.sfx': 2, '2002_Renault_sounds.sfx': 2, '2002_Sauber_sounds.sfx': 2, '2002_Toyota_sounds.sfx': 2, '2002_Williams_sounds.sfx': 2})
+  defaultlivery: 45 distinct values (23 unique per-car, shared={'ARR\\Arrows.BMP': 8, 'BEN\\Fisichella.BMP': 2, 'FER\\Ferrari.bmp': 4, 'JOR\\Frentzen.BMP': 3, 'MCL\\Coulthard.bmp': 2, 'MIN\\Gene.BMP': 2, 'PRO\\Prost.BMP': 2, 'WIL\\Schumacher.BMP': 2, 'BAR\\BAR.BMP': 4, 'BEN\\Benetton.BMP': 2, 'FER\\Ferrari.BMP': 4, 'JOR\\Trulli.BMP': 2, 'MCL\\Hakkinen.BMP': 2, 'MCL\\Coulthard.BMP': 2, 'PRO\\Alesi.BMP': 2, 'SAU\\Sauber.BMP': 6, 'JAG\\Jaguar.BMP': 4, 'WIL\\Williams.BMP': 4, 'BAR\\bar.bmp': 2, 'JOR\\Jordan.BMP': 2, 'REN\\Renault.BMP': 2, 'TOY\\Toyota.BMP': 2})
+  cockpit: none present
+
+=== CHECK (d): Engine LifetimeVar ===
+  1999\F1_1999_Std_engine.ini: LifetimeVar=0, LifetimeAvg=100000
+  2000\F1_2000_Std_engine.ini: LifetimeVar=0, LifetimeAvg=100000
+  2001\F1_2001_Std_engine.ini: LifetimeVar=0, LifetimeAvg=100000
+  2002\F1_2002_Std_engine.ini: LifetimeVar=0, LifetimeAvg=100000
+
+=== CHECK (e): RFM SceneOrder, Curated Tracks, SCN/MAS/AIW/TDF, GDB Filter Properties ===
+  Season:Academy Challenge: 7 entries (0 missing)
+  Season:F1 1999: 16 entries (0 missing)
+  Season:F1 2000: 17 entries (0 missing)
+  Season:F1 2001: 17 entries (0 missing)
+  Season:F1 2002: 17 entries (0 missing)
+  Global: 42 entries (0 missing)
+  Curated GDBs: 42/42 (21 Smooth + 21 Bumpy, max stem len=18) | MASFiles checked: 140 | TDF Tex checked: 2046 | Icons missing: 0 | Filter Properties duplicates: 0
+
+=== CHECK (f): RFE, GEN LODs, TBCs, RFM Rules, Academy ===
+  RFE & Legacy DLLs/INIs: 8/8 | WET scripts=12 | GENs=2 (110/110 .veh *I/*W/*M.GMT OK) | SFX=45 (3113 wavs OK) | Academy=22 | TBCs=4 | RFM QualifyDuration=6x10 | Gearbox=1999:jordan6spd@334.2km/h 2000:orig7spd@348.1km/h 2001:orig7spd@352.1km/h 2002:orig7spd@360.0km/h
+
+=== SELF-TEST: Wet Thermal Scaling & Grip Crossover (2002_Michelin) ===
+  Soft Compound         : H/T= 78.8 | eff_dry=1.936 | eff_wet=0.339 (wet/dry=17.5%)
+  Hard Compound         : H/T= 70.9 | eff_dry=1.913 | eff_wet=0.335 (wet/dry=17.5%)
+  Intermediate Compound : H/T= 83.1 | linear_est_wet=74.2C (opt=88.0C) | eff_dry=1.772 | eff_wet=1.132
+  Wet Compound          : H/T= 80.0 | linear_est_wet=72.4C (opt=78.0C) | eff_dry=1.559 | eff_wet=1.335
+  Monsoon Compound      : H/T= 78.8 | linear_est_wet=71.7C (opt=68.0C) | eff_dry=1.336 | eff_wet=1.437
+
+RESULT: PASS (0 errors)

@@ -1,0 +1,19 @@
+<Application x:Class="Rf1Launcher.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Rf1Launcher.UI.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Rf2Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <conv:IntEqualsConverter x:Key="IntEqualsConverter" />
+            <conv:BadgeStateToBrushConverter x:Key="BadgeStateToBrushConverter" />
+            <conv:BadgeStateToTextConverter x:Key="BadgeStateToTextConverter" />
+            <conv:BoolToStatusBrushConverter x:Key="BoolToStatusBrushConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

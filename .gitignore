@@ -1,0 +1,16 @@
+.tools/
+bin/
+obj/
+.vs/
+rFactor/
+rFChallenge99-02_v2/
+_backup_*/
+_disabled_plugins/
+_removed_tracks/
+*.key
+*.pem
+*.priv*
+*private*.json
+admin-keys/
+AuditLogs/
+_release/
