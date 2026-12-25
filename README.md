@@ -5,7 +5,7 @@ rFactor tabanlı **rFChallenge 1999-2002** arkadaş paketi, özel HUD ve Launche
 ## Kurulum (İlk Sefer)
 
 ```bash
-git clone --depth 1 <REPO_URL>
+git clone --depth 1 https://github.com/OmerFaruk15356/rFChallenge99-02-Friends.git
 ```
 
 > Not: `--depth 1` yalnızca güncel sürümü indirir ve ilk indirmeyi hızlandırır.
