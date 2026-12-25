@@ -1,0 +1,3 @@
+Description="2006 Style Skin (Original)"
+Painter="F1RFT"
+

@@ -1,0 +1,26 @@
+Clark Jefferson
+{
+ //Driver Info
+ Nationality=International
+ DateofBirth=01-01-78
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.4
+ StartStalls=2.0
+ QualifyingAbility=12.6
+ RaceAbility=11.2
+ RainAbility=11.8
+ Passing=70
+ Crash=4.5
+ Recovery=10.0
+ CompletedLaps%=75
+ Script=default.scp
+
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

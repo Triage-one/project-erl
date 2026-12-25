@@ -1,0 +1,329 @@
+
+
+
+<TITEL>
+rFACTOR F1 CHALLENGE
+
+<UNTERTITEL>
+Converted and reworked by Whills
+
+This addon may not be distributed for any commercial purposes.
+
+
+
+
+<TITEL>
+ORIGINAL F1 CHALLENGE '99-'02 CREDITS
+
+
+
+<GRAPHIK>
+IMAGESPACE.bmp
+<TITEL>
+IMAGE SPACE INCORPORATED
+
+<UNTERTITEL>
+PRODUCTION
+Gjon Camaj
+Chris Wynn
+
+<UNTERTITEL>
+ART
+Charles Adcock
+Mark Benko
+Doug Champine
+Mike DiPonio
+Hudson Kerr
+John Lucas
+Dan Peal
+Brad Shuber
+
+<UNTERTITEL>
+PROGRAMMING
+Joe Campana
+Terence Groening
+Prashant Patel
+Brad Porter
+Brad Searles
+Dan Searles
+Michael Zielinski
+
+<UNTERTITEL>
+ADDITIONAL THANKS
+Racing Sim Developers Group (RSDG)
+Greg Hill - Soundwave Concepts
+Simon Phillips
+John Heppenstall
+Ian Bell
+Doug Arnao
+Jeff Murchison
+Itay Rousso
+
+<UNTERTITEL>
+SPECIAL THANKS
+Emily and Noah Camaj
+Pashko Marku Camaj
+Janet, Joe L., and Nick Campana
+Sarah Wynn
+Jennifer Filipovich
+Sue and Joe Shuber
+Jennifer Luoto-Lucas
+Olivia and Charlie Rebmann
+Carol Chan-Groening
+Mindy Shaver
+Mario, Carol and Mark DiPonio
+Isabella Carolynn Shafto-Searles
+Jim, Lynn and Ann Searles
+Andrea Adams
+Douglas, Maureen and Darrin Porter
+Mike Benko
+Stacy Shafto
+Darcy Lake
+
+
+<GRAPHIK>
+EASPORTS.tga
+<UNTERTITEL>
+ELECTRONIC ARTS INC.
+
+<UNTERTITEL>
+PRODUCTION
+<UNTERTITEL>
+STUDIO MANAGER
+David Byrne
+<UNTERTITEL>
+EXECUTIVE PRODUCER
+Matt Webster
+<UNTERTITEL>
+SENIOR PRODUCER
+James Hawkins
+<UNTERTITEL>
+STUDIO MARKETING MANAGER - RACING
+Michaela Riches
+<UNTERTITEL>
+PRODUCTION COORDINATOR
+Fiona Thompson
+<UNTERTITEL>
+CHIEF TECHNOLOGY OFFICER
+Ian Shaw
+
+<UNTERTITEL>
+ART
+<UNTERTITEL>
+FMV ARTISTS
+Jason Lord
+<UNTERTITEL>
+VEHICLE MODELLERS
+Ralph Hummerich
+Bjorn Plutka
+Matthias Marquardt
+Ivo Franic
+Jasmink Grdic
+
+<UNTERTITEL>
+AUDIO
+<UNTERTITEL>
+SOUND ENGINEER
+Bill Lusty
+
+<UNTERTITEL>
+MUSIC
+'Celebrity Science' and 'Gravastar'
+Performed by: HYBRID
+(P) 2002
+Recording courtesy of Distinctive Records
+
+Toba
+Performed by: Meat Katie/Elite Force
+(P) 2003
+Written by Mark Pember and Simon Shackleton
+Published by Bug Music Ltd (50%) and Universal Music
+Publishing Ltd (50%)
+Recording courtesy of Kingsize Records
+
+'Weekend Warriors (instrumental version)'
+Performed by: Terminalhead
+Written by: Grooves/Graham/Hannan/Marrett
+Published by: (C) Big Life Music Ltd
+(p) 2003 Kilowatt Recordings
+Licensed courtesy of Sanctuary Records Group Limited Taken
+from the album titled 'Weekend Warriors' (KWTCD008)
+
+<UNTERTITEL>
+MARKETING AND PUBLIC RELATIONS
+<UNTERTITEL>
+PRODUCT MANAGER
+James Deverill
+<UNTERTITEL>
+PUBLIC RELATIONS UK
+Jo Upton
+<UNTERTITEL>
+PUBLIC RELATIONS FRANCE
+Stephanie Michel
+Anne Vaganay
+<UNTERTITEL>
+PUBLIC RELATIONS GERMANY
+Joerg Brand
+Udo Lewalter
+<UNTERTITEL>
+PUBLIC RELATIONS NORDIC
+Jonas Hildeland
+Maria Olsson
+<UNTERTITEL>
+PUBLIC RELATIONS ITALY
+Monica  Andreotti
+<UNTERTITEL>
+PUBLIC RELATIONS SPAIN
+Antonio Lopez
+Nicola Cencherle
+<UNTERTITEL>
+PUBLIC RELATIONS INTERNATIONAL
+Tracey Bunce
+
+<UNTERTITEL>
+QUALITY ASSURANCE AND MASTERING
+<UNTERTITEL>
+SENIOR QUALITY ASSURANCE MANAGER
+John Welsh
+<UNTERTITEL>
+QUALITY ASSURANCE PROJECT MANAGER
+Andy Miller
+<UNTERTITEL>
+QUALITY ASSURANCE PROJECT LEADER
+Stuart Williams
+<UNTERTITEL>
+QUALITY ASSURANCE TEAM LEADERS
+Nathan Jacobs
+<UNTERTITEL>
+SENIOR QUALITY ASSURANCE TESTERS
+Toby Bushell
+Giro Maioriello
+Ross Douglas
+<UNTERTITEL>
+QUALITY ASSURANCE TESTERS
+Ben Spinks
+Ramon Gamma
+Matt Avery
+Alikhan Bandali
+Olly Venables
+Ryan Bennitt
+Dan Naylor
+Duncan Pratt
+Alan Vincent
+Edward Carter
+<UNTERTITEL>
+TECHNICAL COMPLIANCE MANAGER
+Joseph Grant
+<UNTERTITEL>
+TECHNICAL SUPERVISOR
+Marcus Purvis
+<UNTERTITEL>
+TECHNICAL AUDITOR
+Martyn Sibley
+<UNTERTITEL>
+QUALITY ASSURANCE TECHNICIANS
+Jamie Cawte
+Richard Hylands
+Darran Wall
+<UNTERTITEL>
+MASTERING MANAGER
+Matt Price
+<UNTERTITEL>
+MASTERING CO-ORDINATOR
+Donna Hicks
+<UNTERTITEL>
+MASTERING TECHNICIANS
+Wayne Boyce
+Sam Roberts
+James Kneen
+Des Gayle
+
+<UNTERTITEL>
+LOCALISATIONS
+<UNTERTITEL>
+LOCALISATIONS PROJECT MANAGER
+Nathalie Fernandez
+
+<UNTERTITEL>
+PRODUCTION SERVICES
+<UNTERTITEL>
+EUROPEAN STUDIO OPERATIONS
+Sarah Harris
+Phil Jones
+<UNTERTITEL>
+MANUAL WRITER
+James Lenoel
+<UNTERTITEL>
+EUROPEAN CQC OPERATIONS MANAGER
+Linda Walker
+<UNTERTITEL>
+EUROPEAN CQC MANAGER
+Jean-Yves Duret
+<UNTERTITEL>
+EUROPEAN CQC PLATFORM SPECIALIST MANAGER
+James Featherstone
+<UNTERTITEL>
+EUROPEAN CQC SUPERVISOR
+David Fielding
+<UNTERTITEL>
+EUROPEAN CQC TEST LEADERS
+Andrew Chung
+<UNTERTITEL>
+EUROPEAN CQC ASSISTANT TEST LEADERS
+Paul Richards
+Ben Jackson
+
+<UNTERTITEL>
+ADDITIONAL THANKS
+Visual Sciences
+Neil McEwan
+Norman Davie
+Dave McCombe
+Phil Engstrom
+Dean Harmer
+Marc Aarts
+Ian Wright
+Ric Cooke
+
+<UNTERTITEL>
+SPECIAL THANKS
+Formula One Management Limited
+Arrows
+Benetton
+British American Racing
+Ferrari
+McLaren
+Minardi
+Jaguar
+Jordan
+Prost
+Renault
+Sauber
+Stewart
+Toyota
+Williams
+LAT
+
+
+<GRAPHIK>
+MILESBINK.bmp
+<UNTERTITEL>
+RAD Software
+Uses Miles Sound System.
+Copyright (C) 1991-2003 by RAD Game Tools, Inc.
+Uses Bink Video.
+Copyright (C) 1997-2003 by RAD Game Tools, Inc.
+
+<GRAPHIK>
+GAMESPY.bmp
+
+GameSpy Arcade is (C) 1994-2003 GameSpy Industries, Ltd.
+The GameSpy logo and 'GameSpy' are the trademarks
+of GameSpy Industries, Ltd.
+
+
+
+
+
+
+

@@ -1,0 +1,29 @@
+Alex Yoong
+{
+ //Driver Info
+ Nationality=Malaysian
+ DateofBirth=20-7-76
+ Starts=3
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=-2.1
+ StartsWet=-2.8
+ StartStalls=2.1
+ QualifyingAbility=22.0
+ RaceAbility=13.0
+ RainAbility=13.7
+ Passing=31.0
+ Crash=8.6
+ Recovery=8.2
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

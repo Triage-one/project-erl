@@ -1,0 +1,208 @@
+LocalCam=NOSECAM
+{
+  Fov=(52.000000, 52.000000)
+  Clear=TRUE
+  Color=(164, 218, 249)
+  ClipPlanes=(0.300000, 500.000000)
+  LODMultiplier=(1.000000)
+  MipmapLODBias=(-1.00000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(90.000000, 90.000000, 90.000000)
+  PositionOffset=(0.000000, 0.000000, 0.000000)
+  OrientationOffset=(0.000000, 0.000000, 0.000000)
+  Radius=(0.000000)
+}
+LocalCam=COCKPIT
+{
+  Fov=(75.000000, 62.500000)
+  Clear=TRUE
+  Color=(164, 218, 249)
+  ClipPlanes=(0.125000, 500.000000)
+  LODMultiplier=(1.000000)
+  MipmapLODBias=(-1.500000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(35.000000, 35.000000, 25.000000)
+  PositionOffset=(0.000000, -0.028500, -0.0100000)     \\(Left-Right, Up-Down, Back,Forward)
+  OrientationOffset=(-0.030000, 0.000000, 0.000000)
+  Radius=(0.000000)
+}
+LocalCam=TVCOCKPIT
+{
+  Fov=(87.500000, 74.00000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.205000, 500.000000)
+  LODMultiplier=(1.000000)
+  MipmapLODBias=(-.600000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(35.000000, 35.000000, 25.000000)
+  PositionOffset=(-0.025760, 0.288553, 0.2950790)      \\(Left-Right, Up-Down, Back,Forward)
+  OrientationOffset=(-0.068662, -0.015162, 0.001304)
+  Radius=(0.000000)
+}
+LocalCam=SWINGMAN
+{
+  Fov=(62.500000, 50.000000)
+  Clear=TRUE
+  Color=(164, 218, 249)
+  ClipPlanes=(0.500000, 500.000000)
+  LODMultiplier=(2.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(2.000000, 11.000000)
+  OrientationRate=(1.250000, 3.250000, 0.000000)
+  PositionOffset=(0.000000, 0.2500000, 0.850000)
+  OrientationOffset=(-0.20000, 0.000000, 0.000000)
+  Radius=(7.562601)
+}
+LocalCam=ONBOARD001
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.200000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(35.000000, 35.000000, 25.000000)
+  PositionOffset=(0.0, 0.522922, 0.050115)
+  OrientationOffset=(-0.115023, -100.52250, -0.000073)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD002
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.200000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(360.000000, 360.000000, 360.000000)
+  PositionOffset=(0.0, 0.522922, 0.050115)
+  OrientationOffset=(-0.115023, 3.129874, -0.000073)
+  Radius=(0.000000)
+}
+
+LocalCam=ONBOARD003
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.10000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(360.000000, 360.000000, 360.000000)
+  PositionOffset=(0.188748, -0.021576, 0.735347)
+  OrientationOffset=(-0.001522, 0.045507, -0.000271)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD004
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.10000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(360.000000, 360.000000, 360.000000)
+  PositionOffset=(-0.168211, -0.005988, 0.764407)
+  OrientationOffset=(-0.099120, 0.024592, -0.000276)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD005
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.1000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(360.000000, 360.000000, 360.000000)
+  PositionOffset=(0.293259, -0.326234, -1.516923)
+  OrientationOffset=(0.040937, -0.019873, -0.000260)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD006
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.1000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(360.000000, 360.000000, 360.000000)
+  PositionOffset=(-0.313242, -0.292723, -1.521211)
+  OrientationOffset=(-0.025263, -0.006011, -0.000252)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD007
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.1000, 500.000000)
+  LODMultiplier=(1.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(1000.000000, 1000.000000, 1000.000000)
+  PositionOffset=(0.019747, -0.067161, -1.148992)
+  OrientationOffset=(0.203862, -3.162174, -0.000254)
+  Radius=(0.000000)
+}
+LocalCam=ONBOARD008
+{
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.60000, 500.000000)
+  LODMultiplier=(2.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  RadiusLimits=(0.000000, 0.000000)
+  OrientationRate=(1.250000, 3.250000, 0.000000)
+  PositionOffset=(0.0, 28.0, 0.600)
+  OrientationOffset=(-1.50, 0.00, 0.00)
+  Radius=(0.000000)
+}

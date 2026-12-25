@@ -1,0 +1,29 @@
+Allan McNish
+{
+ //Driver Info
+ Nationality=Scottish
+ DateofBirth=29-12-69
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.4
+ StartStalls=2.5
+ QualifyingAbility=15.9
+ RaceAbility=12.7
+ RainAbility=13.0
+ Passing=68.0
+ Crash=5.8
+ Recovery=9.8
+ CompletedLaps%=70
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

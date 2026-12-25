@@ -1,0 +1,26 @@
+Jim Jackson
+{
+ //Driver Info
+ Nationality=International
+ DateofBirth=01-01-78
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.4
+ StartStalls=2.0
+ QualifyingAbility=13.4
+ RaceAbility=11.9
+ RainAbility=12.7
+ Passing=72.5
+ Crash=4.5
+ Recovery=10.0
+ CompletedLaps%=75
+ Script=default.scp
+
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

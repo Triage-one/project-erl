@@ -1,0 +1,77 @@
+//----------------------------------------
+
+SearchPath=<VEHDIR>
+SearchPath=<VEHDIR>PaceCAR\
+SearchPath=<VEHDIR>PaceCAR\f2002_sc\
+
+MASFile=f2002.mas
+MASFile=Safety_PC.mas
+MASFile=cmaps.mas
+
+//----------------------------------------
+
+Instance=SLOT<ID>
+{
+Moveable=True
+//------------------------------------MAX CAR SETTINGS---------------------------------------------
+MeshFile=<123>va.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(350.0) ShadowReceiver=True
+<SPIN>MeshFile=SC_VIEWSHAD.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(25.0) 
+
+<NOTSPIN>MeshFile=<123>vs.gmt CollTarget=True HATTarget=False ShadowObject=(True, Solid, 256, 256, sc_undershadow.tga) LODIn=(0.0) LODOut=(200.0)
+
+Actor=VEHICLE
+
+	Instance=COCKPIT
+	{
+	  Moveable=True
+	  MeshFile=<123>cpit.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(5.0) ShadowReceiver=True
+	}
+
+	Instance=WHEEL
+	{
+	Moveable=True
+	MeshFile=<123>sw.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(1.0) ShadowReceiver=True
+	}
+  
+//////////////////////////////////////Headlight Projectors/////////////////////////////////////////////
+  Projector=Headlight
+  {
+    Moveable=True Dyn=True Active=False Pos=(0.0, 0.0, -17.0) Dir=(0.0, -.3, -.7) Radius=(6.5) Blend=(InvDstColor, One) Texmap=headlight1.dds
+  }
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////TIRES////////////////////////////////////////////////////////
+/////////////////////////////////Left Front Tire and Spindle//////////////////////////////////////////////////
+
+Instance=LFTIRE
+{ 
+Moveable=True 
+MeshFile=SATLFA.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(250.00) ShadowReceiver=True
+
+}
+	
+
+Instance=RFTIRE
+{ 
+Moveable=True 
+MeshFile=SATRFA.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(250.00) ShadowReceiver=True
+}
+
+
+Instance=LRTIRE
+{ 
+Moveable=True 
+MeshFile=SATLRA.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(250.00) ShadowReceiver=True
+}
+
+
+
+Instance=RRTIRE
+{ 
+Moveable=True 
+MeshFile=SATRRA.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(250.00) ShadowReceiver=True
+}
+
+
+}

@@ -1,0 +1,29 @@
+Rubens Barrichello
+{
+ //Driver Info
+ Nationality=Brazilian
+ DateofBirth=23-5-72
+ Starts=147
+ Poles=3
+ Wins=1
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=2.2
+ StartsWet=1.8
+ StartStalls=1.8
+ QualifyingAbility=4.8
+ RaceAbility=3.3
+ RainAbility=3.3
+ Passing=76.0
+ Crash=8.5
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

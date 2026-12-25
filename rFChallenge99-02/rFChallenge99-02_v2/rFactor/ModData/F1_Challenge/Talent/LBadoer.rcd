@@ -1,0 +1,29 @@
+Luca Badoer
+{
+ //Driver Info
+ Nationality=Italian
+ DateofBirth=25-1-71
+ Starts=41
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.0
+ StartStalls=0.4
+ QualifyingAbility=20.3
+ RaceAbility=10.8
+ RainAbility=10.9
+ Passing=48.0
+ Crash=26.7
+ Recovery=1.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

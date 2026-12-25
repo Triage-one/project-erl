@@ -1,0 +1,50 @@
+//DefaultLivery="Safety.dds"
+
+HDVehicle=Safety.hdv
+Graphics=F2002.gen
+GenString=med
+Sounds=Default.sfx
+HeadPhysics=HeadPhysics.ini
+//Spinner=Safety_Spinner.gen
+Cameras=Safety.cam
+Upgrades=Safety_upgrades.ini
+
+BaseVehiclePrice=200
+UnlockExperience=0
+
+Eyepoint=(0.35, 0.950, 0.160)
+CameraTarget=(0.000, 0.550, 0.350)
+TVOffset=(0.0,0.3,-1.4)
+MirrorPos=(0.10, 1.10, -0.95)
+FrontWheelsInCockpit=0
+SteeringWheelAxis=(0.0,0.34202,0.93969)	//SteeringWheelAxis=(0.0, (sin angle) , (cos angle))
+
+/////////////////////////////////////////////
+SpeedFont=FONTREAD.bmp
+SpeedBackground=READOUTS       
+SpeedScale=(1.0, 0.8) 
+
+GearsFont=FONTREAD.bmp
+GearsBackground=READOUTG       
+GearsScale=(1.0, 0.8) 
+
+MirrorPos=(0.10, 0.70, -0.95)      // Mirror position
+
+Number=00
+Team="Test Car 02" 
+PitGroup="Group1"
+Driver="Medical Car Driver"
+Description="Test Medical Car"
+Engine=""
+Manufacturer=""
+Classes="Safety_Car NO_AI"
+
+FullTeamName="Mercedes-Benz Medical Car (Test)"
+TeamFounded=
+TeamHeadquarters=""
+TeamStarts=
+TeamPoles=
+TeamWins=
+TeamWorldChampionships=
+
+Category="Safety Car"

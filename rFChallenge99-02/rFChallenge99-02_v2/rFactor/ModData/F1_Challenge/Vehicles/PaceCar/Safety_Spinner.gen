@@ -1,0 +1,105 @@
+//----------------------------------------
+
+SearchPath=<VEHDIR>
+SearchPath=<VEHDIR>PaceCAR\
+
+MASFile=Safety_PC.mas
+MASFile=cmaps.mas
+
+//----------------------------------------
+
+Instance=SLOT<ID>
+{
+Moveable=True
+//------------------------------------MAX CAR SETTINGS---------------------------------------------
+ MeshFile=BODY_A.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(25.0) 
+ MeshFile=SC_VIEWSHAD.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(25.0) 
+ 
+ 
+
+Actor=VEHICLE
+
+
+Instance=WHEEL
+{
+Moveable=True
+MeshFile=WHEEL.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+}
+
+  Instance=WARNINGLIGHT
+  {
+    Moveable=True
+    MeshFile=WARNINGLIGHT.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(500.0)
+  }
+
+
+Instance=LFTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+MeshFile=LF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+Instance=LFSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+MeshFile=LF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+/////////////////////////////////Right Front Tire and Spindle//////////////////////////////////////////////////	
+
+Instance=RFTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+MeshFile=RF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+Instance=RFSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+MeshFile=RF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+/////////////////////////////////Left Rear Tire and Spindle//////////////////////////////////////////////////
+
+Instance=LRTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+MeshFile=LR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+Instance=LRSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+MeshFile=LR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+/////////////////////////////////Right Rear Tire and Spindle//////////////////////////////////////////////////
+
+Instance=RRTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+MeshFile=RR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+
+}
+
+Instance=RRSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+MeshFile=RR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0)
+}
+
+}

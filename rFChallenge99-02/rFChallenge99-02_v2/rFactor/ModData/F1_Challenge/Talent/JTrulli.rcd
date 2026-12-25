@@ -1,0 +1,29 @@
+Jarno Trulli
+{
+ //Driver Info
+ Nationality=Italian
+ DateofBirth=13-7-74
+ Starts=78
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.3
+ StartsWet=-0.5
+ StartStalls=5.6
+ QualifyingAbility=8.4
+ RaceAbility=7.0
+ RainAbility=7.0
+ Passing=49.0
+ Crash=16.7
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

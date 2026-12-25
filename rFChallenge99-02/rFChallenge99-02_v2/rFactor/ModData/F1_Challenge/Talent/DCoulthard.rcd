@@ -1,0 +1,29 @@
+David Coulthard
+{
+ //Driver Info
+ Nationality=Scottish
+ DateofBirth=27-3-71
+ Starts=128
+ Poles=12
+ Wins=11
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=1.9
+ StartsWet=1.8
+ StartStalls=5.0
+ QualifyingAbility=3.8
+ RaceAbility=3.3
+ RainAbility=3.3
+ Passing=68.0
+ Crash=2.4
+ Recovery=4.8
+ CompletedLaps%=88
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

@@ -1,0 +1,29 @@
+Damon Hill
+{
+ //Driver Info
+ Nationality=English
+ DateofBirth=17-9-60
+ Starts=89
+ Poles=21
+ Wins=22
+ DriversChampionships=1
+ 
+ //Driver Stats
+ StartsDry=1.3
+ StartsWet=0.4
+ StartStalls=.6
+ QualifyingAbility=9.8
+ RaceAbility=6.6
+ RainAbility=6.3
+ Passing=50.0
+ Crash=31.2
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

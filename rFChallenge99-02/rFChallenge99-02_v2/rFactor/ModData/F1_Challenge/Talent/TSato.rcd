@@ -1,0 +1,29 @@
+Takuma Sato
+{
+ //Driver Info
+ Nationality=Japanese
+ DateofBirth=28-1-77
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=1.6
+ StartsWet=0.7
+ StartStalls=2.1
+ QualifyingAbility=14.7
+ RaceAbility=9.5
+ RainAbility=9.8
+ Passing=52.0
+ Crash=11.1
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

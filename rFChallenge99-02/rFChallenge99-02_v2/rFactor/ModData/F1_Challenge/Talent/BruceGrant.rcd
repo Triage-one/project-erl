@@ -1,0 +1,26 @@
+Bruce Grant
+{
+ //Driver Info
+ Nationality=International
+ DateofBirth=01-01-78
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.4
+ StartStalls=2.0
+ QualifyingAbility=14.2
+ RaceAbility=11.2
+ RainAbility=13.6
+ Passing=75
+ Crash=4.5
+ Recovery=10.0
+ CompletedLaps%=75
+ Script=default.scp
+
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

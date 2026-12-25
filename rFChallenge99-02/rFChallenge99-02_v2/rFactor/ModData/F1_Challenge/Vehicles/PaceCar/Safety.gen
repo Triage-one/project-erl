@@ -1,0 +1,271 @@
+//----------------------------------------
+
+SearchPath=<VEHDIR>
+SearchPath=<VEHDIR>PaceCAR\
+
+MASFile=Safety_PC.mas
+MASFile=cmaps.mas
+
+//----------------------------------------
+
+Instance=SLOT<ID>
+{
+Moveable=True
+//------------------------------------MAX CAR SETTINGS---------------------------------------------
+<MAX>  MeshFile=BODY_A.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(25.0) ShadowReceiver=True
+<MAX>  MeshFile=BODY_B.gmt CollTarget=False HATTarget=False LODIn=(25.0) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=BODY_C.gmt CollTarget=False HATTarget=False LODIn=(50.0) LODOut=(75.0) ShadowReceiver=True
+<MAX>  MeshFile=BODY_D.gmt CollTarget=False HATTarget=False LODIn=(75.0) LODOut=(350.0) ShadowReceiver=True
+//------------------------------------HIGH CAR SETTINGS--------------------------------------------
+<HIGH> MeshFile=BODY_A.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.0) ShadowReceiver=True
+<HIGH> MeshFile=BODY_B.gmt CollTarget=False HATTarget=False LODIn=(20.0) LODOut=(40.0) ShadowReceiver=True
+<HIGH> MeshFile=BODY_C.gmt CollTarget=False HATTarget=False LODIn=(40.0) LODOut=(60.0) ShadowReceiver=True
+<HIGH> MeshFile=BODY_D.gmt CollTarget=False HATTarget=False LODIn=(60.0) LODOut=(250.0) ShadowReceiver=True
+//------------------------------------MED CAR SETTINGS---------------------------------------------
+<MED>  MeshFile=BODY_B.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(15.0) ShadowReceiver=True
+<MED>  MeshFile=BODY_C.gmt CollTarget=False HATTarget=False LODIn=(15.0) LODOut=(50.0) ShadowReceiver=True
+<MED>  MeshFile=BODY_D.gmt CollTarget=False HATTarget=False LODIn=(50.0) LODOut=(150.0) ShadowReceiver=True
+//------------------------------------LOW CAR SETTINGS---------------------------------------------
+<LOW>  MeshFile=BODY_B.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<LOW>  MeshFile=BODY_C.gmt CollTarget=False HATTarget=False LODIn=(10.0) LODOut=(50.0) ShadowReceiver=True
+<LOW>  MeshFile=BODY_D.gmt CollTarget=False HATTarget=False LODIn=(50.0) LODOut=(150.0) ShadowReceiver=True 
+//------------------------------------SHADOW AND COLLISION OBJECTS---------------------------------
+MeshFile=SC_SHAD.gmt CollTarget=True HATTarget=False ShadowObject=(True, Solid, 256, 256, sc_undershadow.tga) LODIn=(0.0) LODOut=(200.0)
+
+Actor=VEHICLE
+
+	Instance=COCKPIT
+	{
+	  Moveable=True
+	  MeshFile=SC_Cockpit.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(5.0) ShadowReceiver=True
+	  MeshFile=SC_DASH.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(5.0) ShadowReceiver=True
+	  MeshFile=SC_COCKPIT_BODY.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(25.0) ShadowReceiver=True
+	}
+
+	Instance=WHEEL
+	{
+	Moveable=True
+	MeshFile=SC_WHEEL_IN.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(0.8) ShadowReceiver=True
+	}
+  
+//////////////////////////////////////Headlight Projectors/////////////////////////////////////////////
+  Projector=Headlight
+  {
+    Moveable=True Dyn=True Active=False Pos=(0.0, 0.0, -17.0) Dir=(0.0, -.3, -.7) Radius=(6.5) Blend=(InvDstColor, One) Texmap=headlight1.dds
+  }
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+  Instance=HlightDS   //Headlights -Driver Side
+  {
+    Moveable=True
+    MeshFile=hlglo_DS.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(200.0) 
+  }
+
+  Instance=HlightPS   //Headlights -Passenger Side
+  {
+    Moveable=True
+    MeshFile=hlglo_PS.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(200.0) 
+  }
+  
+
+  Instance=BLIGHTDS   //Brakelights -Driver Side
+  {
+    Moveable=True
+    MeshFile=blglo_DS.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(200.0)
+
+  }
+
+  Instance=BLIGHTPS   //Brakelights -Passenger Side
+  {
+    Moveable=True
+    MeshFile=blglo_PS.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(200.0) 
+  }
+  
+    Instance=WARNINGLIGHT
+  {
+    Moveable=True
+    MeshFile=WARNINGLIGHT.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(500.0) ShadowReceiver=True
+  }
+
+
+//////////////////////////////////// DRIVER ////////////////////////////////////////////////////////////////////////////////
+
+Instance=HELMET
+  {
+Moveable=True
+MeshFile=sc_helmet_med.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(250.0) ShadowReceiver=True
+}
+
+Instance=BODY
+{
+    Moveable=True
+    MeshFile=sc_driver.gmt CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(250.0) ShadowReceiver=True
+	MeshFile=WHEEL.gmt CollTarget=False HATTarget=False LODIn=(0.8) LODOut=(100.0) ShadowReceiver=True
+}
+
+
+/////////////////////////////////////////////////TIRES////////////////////////////////////////////////////////
+/////////////////////////////////Left Front Tire and Spindle//////////////////////////////////////////////////
+
+Instance=LFTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+<MAX>  MeshFile=LF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=LF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(50.00) LODOut=(100.00) ShadowReceiver=True
+<MAX>  MeshFile=LF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(100.00) LODOut=(175.00) ShadowReceiver=True
+<MAX>  MeshFile=LF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(175.00) LODOut=(320.00) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP -------> 
+<HIGH> MeshFile=LF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(8.0) ShadowReceiver=True
+<HIGH> MeshFile=LF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(8.00) LODOut=(25.00) ShadowReceiver=True
+<HIGH> MeshFile=LF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(25.00) LODOut=(90.00) ShadowReceiver=True
+<HIGH> MeshFile=LF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(90.00) LODOut=(280.00)   ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP -------> 
+<MED>  MeshFile=LF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(6.00) ShadowReceiver=True
+<MED>  MeshFile=LF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(6.00) LODOut=(60.00) ShadowReceiver=True
+<MED>  MeshFile=LF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(60.00) LODOut=(240.00)   ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=LF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(65.00) ShadowReceiver=True
+<LOW>  MeshFile=LF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(65.00) LODOut=(210.00) ShadowReceiver=True
+}
+
+Instance=LFSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+<MAX>  MeshFile=LF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=LF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP ------->
+<HIGH> MeshFile=LF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+<HIGH> MeshFile=LF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0)  ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP ------->
+<MED>  MeshFile=LF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00) ShadowReceiver=True
+<MED>  MeshFile=LF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00)  ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=LF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+<LOW>  MeshFile=LF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+}
+
+/////////////////////////////////Right Front Tire and Spindle//////////////////////////////////////////////////	
+
+Instance=RFTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+<MAX>  MeshFile=RF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=RF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(50.00) LODOut=(100.00) ShadowReceiver=True
+<MAX>  MeshFile=RF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(100.00) LODOut=(175.00) ShadowReceiver=True
+<MAX>  MeshFile=RF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(175.00) LODOut=(320.00) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP -------> 
+<HIGH> MeshFile=RF_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(8.0) ShadowReceiver=True
+<HIGH> MeshFile=RF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(8.00) LODOut=(25.00) ShadowReceiver=True
+<HIGH> MeshFile=RF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(25.00) LODOut=(90.00) ShadowReceiver=True
+<HIGH> MeshFile=RF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(90.00) LODOut=(280.00)   ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP -------> 
+<MED>  MeshFile=RF_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(6.00) ShadowReceiver=True
+<MED>  MeshFile=RF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(6.00) LODOut=(60.00) ShadowReceiver=True
+<MED>  MeshFile=RF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(60.00) LODOut=(240.00)   ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=RF_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(65.00) ShadowReceiver=True
+<LOW>  MeshFile=RF_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(65.00) LODOut=(210.00) ShadowReceiver=True
+}
+
+Instance=RFSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+<MAX>  MeshFile=RF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=RF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP ------->
+<HIGH> MeshFile=RF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+<HIGH> MeshFile=RF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0)  ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP ------->
+<MED>  MeshFile=RF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00) ShadowReceiver=True
+<MED>  MeshFile=RF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00)  ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=RF_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+<LOW>  MeshFile=RF_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+}
+
+/////////////////////////////////Left Rear Tire and Spindle//////////////////////////////////////////////////
+
+Instance=LRTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+<MAX>  MeshFile=LR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=LR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(50.00) LODOut=(100.00) ShadowReceiver=True
+<MAX>  MeshFile=LR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(100.00) LODOut=(175.00) ShadowReceiver=True
+<MAX>  MeshFile=LR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(175.00) LODOut=(320.00) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP -------> 
+<HIGH> MeshFile=LR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(8.0) ShadowReceiver=True
+<HIGH> MeshFile=LR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(8.00) LODOut=(25.00) ShadowReceiver=True
+<HIGH> MeshFile=LR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(25.00) LODOut=(90.00) ShadowReceiver=True
+<HIGH> MeshFile=LR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(90.00) LODOut=(280.00)   ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP -------> 
+<MED>  MeshFile=LR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(6.00) ShadowReceiver=True
+<MED>  MeshFile=LR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(6.00) LODOut=(60.00) ShadowReceiver=True
+<MED>  MeshFile=LR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(60.00) LODOut=(240.00)   ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=LR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(65.00) ShadowReceiver=True
+<LOW>  MeshFile=LR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(65.00) LODOut=(210.00) ShadowReceiver=True
+}
+
+Instance=LRSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+<MAX>  MeshFile=LR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=LR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP ------->
+<HIGH> MeshFile=LR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+<HIGH> MeshFile=LR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0)  ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP ------->
+<MED>  MeshFile=LR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00) ShadowReceiver=True
+<MED>  MeshFile=LR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00)  ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=LR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+<LOW>  MeshFile=LR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+}
+
+/////////////////////////////////Right Rear Tire and Spindle//////////////////////////////////////////////////
+
+Instance=RRTIRE
+{ 
+Moveable=True 
+//-----------------------------------------------------------------------------------------------------MAX SETUP -------> 
+<MAX>  MeshFile=RR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=RR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(50.00) LODOut=(100.00) ShadowReceiver=True
+<MAX>  MeshFile=RR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(100.00) LODOut=(175.00) ShadowReceiver=True
+<MAX>  MeshFile=RR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(175.00) LODOut=(320.00) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP -------> 
+<HIGH> MeshFile=RR_TIRE_A.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(8.0) ShadowReceiver=True
+<HIGH> MeshFile=RR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(8.00) LODOut=(25.00) ShadowReceiver=True
+<HIGH> MeshFile=RR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(25.00) LODOut=(90.00) ShadowReceiver=True
+<HIGH> MeshFile=RR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(90.00) LODOut=(280.00)   ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP -------> 
+<MED>  MeshFile=RR_TIRE_B.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(6.00) ShadowReceiver=True
+<MED>  MeshFile=RR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(6.00) LODOut=(60.00) ShadowReceiver=True
+<MED>  MeshFile=RR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(60.00) LODOut=(240.00)   ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=RR_TIRE_C.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(65.00) ShadowReceiver=True
+<LOW>  MeshFile=RR_TIRE_D.gmt CollTarget=False HATTarget=False LODIn=(65.00) LODOut=(210.00) ShadowReceiver=True
+}
+
+Instance=RRSpindle
+{
+Moveable=True
+//-----------------------------------------------------------------------------------------------------MAX SETUP ------->
+<MAX>  MeshFile=RR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+<MAX>  MeshFile=RR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(50.0) ShadowReceiver=True
+//------------------------------------------------------------------------------------HIGH SETUP ------->
+<HIGH> MeshFile=RR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+<HIGH> MeshFile=RR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0)  ShadowReceiver=True
+//-----------------------------------------------------------------------MED SETUP ------->
+<MED>  MeshFile=RR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00) ShadowReceiver=True
+<MED>  MeshFile=RR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(30.00)  ShadowReceiver=True
+//--------------------------------------------------------LOW SETUP -------> 
+<LOW>  MeshFile=RR_BRAKE.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+<LOW>  MeshFile=RR_GLOW.gmt CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(20.00) ShadowReceiver=True
+}
+
+}

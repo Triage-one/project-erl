@@ -1,0 +1,29 @@
+Johnny Herbert
+{
+ //Driver Info
+ Nationality=English
+ DateofBirth=25-6-64
+ Starts=145
+ Poles=0
+ Wins=3
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.0
+ StartStalls=0.4
+ QualifyingAbility=12.2
+ RaceAbility=8.7
+ RainAbility=8.8
+ Passing=48.0
+ Crash=6.0
+ Recovery=1.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

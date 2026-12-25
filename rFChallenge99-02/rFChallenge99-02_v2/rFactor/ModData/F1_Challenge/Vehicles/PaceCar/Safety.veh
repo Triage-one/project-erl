@@ -1,0 +1,63 @@
+DefaultLivery="Skins\2002.dds"
+
+HDVehicle=Safety.hdv
+Graphics=Safety.gen
+GenString=
+Sounds=Default.sfx
+HeadPhysics=HeadPhysics.ini
+Spinner=Safety_Spinner.gen
+Cameras=Safety.cam
+Upgrades=Safety_upgrades.ini
+
+BaseVehiclePrice=0
+UnlockExperience=0
+
+Eyepoint=(0.35, 0.980, -0.020)
+CameraTarget=(0.000, 0.550, 0.350)
+TVOffset=(0.0,0.3,-1.4)
+MirrorPos=(0.10, 1.10, -0.95)
+FrontWheelsInCockpit=0
+SteeringWheelAxis=(0.0,0.34202,0.93969)	//SteeringWheelAxis=(0.0, (sin angle) , (cos angle))
+
+/////////////////////////////////////////////
+
+RPMLED=SCLED
+
+TachometerRange=(0.0, 8000.0, 30.0, 150.0)    // TachometerRange=(<minvalue>, <maxvalue>, <beginangle>, <endangle>)
+TachometerNeedle=(1.3, 1.3)
+TachometerBackground=tach.TGA
+TachometerNeedlemap=NEEDLE_01.TGA
+RelativeTachometer=0                    // Ignores <maxvalue> and uses default rev limit instead (which makes it work better for upgrades)
+
+SpeedometerRange=(0.0, 360.0, 30.0, 150.0)   //SpeedometerRange=(<minvalue>, <maxvalue>, <beginangle>, <endangle>)
+SpeedometerNeedle=(1.9, 1.9)
+SpeedometerBackground=speedo.TGA
+SpeedometerNeedleMAP=NEEDLE_01.TGA
+
+GearsFont=FONTREAD.BMP
+GearsBackground=GEARSBK.bmp       // default is "READOUT.BMP"
+GearsScale=(1.0, 1.0)         // how big to draw the font onto the background
+
+SpeedFont=FONTREAD.BMP
+SpeedBackground=SPEEDBKG.tga       // default is "READOUT.BMP"
+SpeedScale=(1.0, 1.0)         // how big to draw the font onto the background
+/////////////////////////////////////////////
+
+Number=00
+Team="Mercedes Safety Car"
+PitGroup="Group1"
+Driver="Safety Car Driver"
+Description="Mercedes-Benz Safety Car"
+Engine=""
+Manufacturer=""
+Classes="Safety_Car"
+
+FullTeamName="Mercedes-Benz Safety Car"
+TeamFounded=
+TeamHeadquarters=""
+TeamStarts=
+TeamPoles=
+TeamWins=
+TeamWorldChampionships=
+
+Category="Safety Car"

@@ -1,0 +1,29 @@
+Tarso Marques
+{
+ //Driver Info
+ Nationality=Brazilian
+ DateofBirth=19-1-76
+ Starts=11
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.0
+ StartStalls=0.4
+ QualifyingAbility=21.9
+ RaceAbility=12.7
+ RainAbility=13.0
+ Passing=48.0
+ Crash=7.4
+ Recovery=1.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

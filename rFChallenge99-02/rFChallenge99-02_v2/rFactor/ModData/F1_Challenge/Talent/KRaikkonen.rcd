@@ -1,0 +1,29 @@
+Kimi Raikkonen
+{
+ //Driver Info
+ Nationality=Finnish
+ DateofBirth=17-10-79
+ Starts=17
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=-0.6
+ StartsWet=-1.8
+ StartStalls=2.4
+ QualifyingAbility=6.2
+ RaceAbility=4.8
+ RainAbility=5.0
+ Passing=66.0
+ Crash=11.5
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

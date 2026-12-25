@@ -1,0 +1,337 @@
+//F1C GEN file optimized by Whills
+// This file specifices how to generate the vehicle graphics.
+// It is pointed to by one or more *.veh files.
+//
+// All information except tokens are copied directly.
+// Tokens have the format "<value>" where value is one of the following:
+//   ID        - this is replaced by the proper slot identification (000, 001, etc.), or
+//   1,2,3,etc - this is replaced by the first 1,2,3 characters of the
+//               vehicle filename
+//   VEHDIR    - this is replaced with the proper vehicles directory (e.g. E:\Data\season01\vehicles)
+//   TEAMDIR   - this is replaced with the proper team directory (e.g. season01\vehicles\williams)
+//   SPIN      - for the vehicle spinner in the options only
+//   NOTSPIN   - for everything EXCEPT the vehicle spinner
+//   LOW       - low detail only
+//   MED       - medium detail only
+//   HIGH      - high detail only
+//   MAX       - maximum detail only
+//   DASHLOW   - low detail dash
+//   DASHHIGH  - high detail dash
+//
+// Example:
+//   For slot #2 using the vehicle file "nicecar.veh", the line
+//   "Instance=SLOT<ID>   MeshFile=<123>gva.GMT" would be replaced with
+//   "Instance=SLOT002   MeshFile=nicgva.GMT" because "nic" are the
+//   first 3 characters of the vehicle filename.
+
+
+//----------------------------------------
+
+SearchPath=<VEHDIR>
+
+MASFile=Teams/Form.mas
+MASFile=Teams/RFE_Tires.mas
+MASFile=Cmaps.mas
+
+//----------------------------------------
+
+SearchPath=<TEAMDIR>
+
+MASFile=Form.mas
+
+//----------------------------------------
+
+Instance=SLOT<ID>
+{
+  Moveable=True
+//----------------------------------------shader override: 
+         MeshFile=f1c_shad.GMT Render=False CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(0.0)
+		 MeshFile=<TIRESHAD>   Render=False CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(0.0)
+
+<LOW>    MeshFile=<1234>vb.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(40.00) ShadowReceiver=True
+<LOW>    MeshFile=<1234>vc.GMT CollTarget=False HATTarget=False LODIn=(40.00) LODOut=(80.0) ShadowReceiver=True
+<LOW>    MeshFile=<1234>vd.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(225.0)
+
+<MED>    MeshFile=<1234>va.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(30.00) ShadowReceiver=True
+<MED>    MeshFile=<1234>vb.GMT CollTarget=False HATTarget=False LODIn=(30.00) LODOut=(60.0) ShadowReceiver=True
+<MED>    MeshFile=<1234>vc.GMT CollTarget=False HATTarget=False LODIn=(60.0) LODOut=(120.0) ShadowReceiver=True
+<MED>    MeshFile=<1234>vd.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(260.0)
+
+<HIGH>   MeshFile=<1234>va.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(40.0) ShadowReceiver=True
+<HIGH>   MeshFile=<1234>vb.GMT CollTarget=False HATTarget=False LODIn=(40.0) LODOut=(80.0) ShadowReceiver=True
+<HIGH>   MeshFile=<1234>vc.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(150.0) ShadowReceiver=True
+<HIGH>   MeshFile=<1234>vd.GMT CollTarget=False HATTarget=False LODIn=(150.0) LODOut=(300.0)
+
+<MAX>    MeshFile=<1234>va.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(50.0) ShadowReceiver=True
+<MAX>    MeshFile=<1234>vb.GMT CollTarget=False HATTarget=False LODIn=(50.0) LODOut=(120.0) ShadowReceiver=True
+<MAX>    MeshFile=<1234>vc.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(250.0) ShadowReceiver=True
+<MAX>    MeshFile=<1234>vd.GMT CollTarget=False HATTarget=False LODIn=(250.0) LODOut=(400.0)
+
+MeshFile=f1car.GMT Render=False CollTarget=True HATTarget=False LODIn=(0.0) LODOut=(0.0)
+MeshFile=vs.GMT CollTarget=False HATTarget=False ShadowObject=(True, Solid, 128, 128, f1_undershadow.dds) LODIn=(0.0) LODOut=(150.0)
+
+  Actor=VEHICLE
+
+  Instance=COCKPIT
+  {
+    Moveable=True
+    MeshFile=<1234>cpit.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(5.0) ShadowReceiver=True
+  }
+
+  Instance=SUSPENSION
+  {
+    Moveable=True
+<LOW>    MeshFile=<56>suspa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(2.5)  ShadowReceiver=True // still need for in-car
+<LOW>    MeshFile=<1>suspb.GMT CollTarget=False HATTarget=False LODIn=(2.5) LODOut=(11.5) ShadowReceiver=True
+<MED>    MeshFile=<56>suspa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(3.0) ShadowReceiver=True
+<MED>    MeshFile=<1>suspb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(20.5) ShadowReceiver=True
+<HIGH>   MeshFile=<56>suspa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<HIGH>   MeshFile=<1>suspb.GMT CollTarget=False HATTarget=False LODIn=(10.0) LODOut=(60.0) ShadowReceiver=True
+<MAX>    MeshFile=<56>suspa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(30.0) ShadowReceiver=True
+<MAX>    MeshFile=<1>suspb.GMT CollTarget=False HATTarget=False LODIn=(30.0) LODOut=(100.0) ShadowReceiver=True
+  }
+
+<STARTUPGRADES>
+
+  Instance=WHEEL
+  {
+    Moveable=True
+           MeshFile=<1234>swa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(3.00) ShadowReceiver=True
+<DASHHIGH> <WHEEL>                CollTarget=False HATTarget=False  ShadowReceiver=True
+<DASHLOW>  MeshFile=Arm.GMT       CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(5.00) ShadowReceiver=True
+           MeshFile=lowwheel.GMT  CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(20.00) ShadowReceiver=True
+  }
+
+<STOPUPGRADES>
+
+  Instance=BODY
+  {
+    Moveable=True
+<LOW>        MeshFile=<8>Driver.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<MED>        MeshFile=<8>Driver.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(12.0) ShadowReceiver=True
+<HIGH>       MeshFile=<8>Driver.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(15.0) ShadowReceiver=True
+<MAX>        MeshFile=<8>Driver.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.0) ShadowReceiver=True
+  }
+
+  Instance=HELMET
+  {
+    Moveable=True
+<LOW>       MeshFile=<8>helmb.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(65.0) ShadowReceiver=True
+<MED>       MeshFile=<8>helma.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<MED>       MeshFile=<8>helmb.GMT CollTarget=False HATTarget=False LODIn=(10.0) LODOut=(85.0) ShadowReceiver=True
+<HIGH>      MeshFile=<8>helma.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(30.0) ShadowReceiver=True
+<HIGH>      MeshFile=<8>helmb.GMT CollTarget=False HATTarget=False LODIn=(30.0) LODOut=(100.0) ShadowReceiver=True
+<MAX>       MeshFile=<8>helma.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(40.0) ShadowReceiver=True
+<MAX>       MeshFile=<8>helmb.GMT CollTarget=False HATTarget=False LODIn=(40.0) LODOut=(150.0) ShadowReceiver=True
+  }
+
+  Instance=LFTIRE
+  {
+    Moveable=True
+        MeshFile=<1>tlfa.GMT  CollTarget=False HATTarget=False LODIn=(800.00)   LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlfa.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlfaI.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlfaW.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlfaM.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlfb.GMT CollTarget=False HATTarget=False LODIn=(80.0)  LODOut=(160.0) ShadowReceiver=True
+        MeshFile=<1>tlfc.GMT CollTarget=False HATTarget=False LODIn=(160.0) LODOut=(350.0) ShadowReceiver=True
+        //MeshFile=<567>tlfd.GMT CollTarget=False HATTarget=False LODIn=(300.0) LODOut=(400.0) ShadowReceiver=True //this cause the game to crash! but why?
+     	MeshFile=<567>rlfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+        MeshFile=<567>rlfb.GMT CollTarget=False HATTarget=False LODIn=(40.00) LODOut=(120.0) ShadowReceiver=True
+     	MeshFile=<567>rlfc.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(250.0) ShadowReceiver=True
+  }
+
+  Instance=LFSPINDLE
+  {
+    Moveable=True
+<LOW>     MeshFile=<56>dglfb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(10.0) ShadowReceiver=True
+<MED>     MeshFile=<56>dglfb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(12.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>slfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dglfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dglfb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(15.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>slfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dglfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dglfb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(18.0) ShadowReceiver=True
+	      MeshFile=tlfs.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(40.00)
+  }
+
+  Instance=RFTIRE
+  {
+    Moveable=True
+        MeshFile=<1>trfa.GMT  CollTarget=False HATTarget=False LODIn=(800.00)   LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trfa.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trfaI.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trfaW.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trfaM.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trfb.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(160.0) ShadowReceiver=True
+        MeshFile=<1>trfc.GMT CollTarget=False HATTarget=False LODIn=(160.0) LODOut=(350.0) ShadowReceiver=True
+        //MeshFile=<567>trfd.GMT CollTarget=False HATTarget=False LODIn=(300.0) LODOut=(400.0) ShadowReceiver=True
+     	MeshFile=<567>rrfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+        MeshFile=<567>rrfb.GMT CollTarget=False HATTarget=False LODIn=(40.00) LODOut=(120.0) ShadowReceiver=True
+     	MeshFile=<567>rrfc.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(250.0) ShadowReceiver=True
+  }
+
+  Instance=RFSPINDLE
+  {
+    Moveable=True
+<LOW>     MeshFile=<56>dgrfb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(10.0) ShadowReceiver=True
+<MED>     MeshFile=<56>dgrfb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(12.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>srfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dgrfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dgrfb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(15.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>srfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dgrfa.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dgrfb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(18.0) ShadowReceiver=True
+	      MeshFile=trfs.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(40.00)
+  }
+
+  Instance=LRTIRE
+  {
+    Moveable=True
+        MeshFile=<1>tlra.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlra.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlraI.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlraW.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlraM.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>tlrb.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(160.0) ShadowReceiver=True
+        MeshFile=<1>tlrc.GMT CollTarget=False HATTarget=False LODIn=(160.0) LODOut=(350.0) ShadowReceiver=True
+        //MeshFile=<567>tlrd.GMT CollTarget=False HATTarget=False LODIn=(300.0) LODOut=(400.0) ShadowReceiver=True
+     	MeshFile=<567>rlra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+        MeshFile=<567>rlrb.GMT CollTarget=False HATTarget=False LODIn=(40.00) LODOut=(120.0) ShadowReceiver=True
+     	MeshFile=<567>rlrc.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(250.0) ShadowReceiver=True
+  }
+
+  Instance=LRSPINDLE
+  {
+    Moveable=True
+<LOW>     MeshFile=<56>dglrb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(10.0) ShadowReceiver=True
+<MED>     MeshFile=<56>dglrb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(12.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>slra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dglra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dglrb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(15.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>slra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dglra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dglrb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(18.0) ShadowReceiver=True
+	      MeshFile=tlrs.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(40.00)
+  }
+
+  Instance=RRTIRE
+  {
+    Moveable=True
+        MeshFile=<1>trra.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trra.GMT  CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trraI.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trraW.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trraM.GMT CollTarget=False HATTarget=False LODIn=(800.00) LODOut=(80.0) ShadowReceiver=True
+        MeshFile=<1>trrb.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(160.0) ShadowReceiver=True
+        MeshFile=<1>trrc.GMT CollTarget=False HATTarget=False LODIn=(160.0) LODOut=(350.0) ShadowReceiver=True
+        //MeshFile=<567>trrd.GMT CollTarget=False HATTarget=False LODIn=(300.0) LODOut=(400.0) ShadowReceiver=True
+     	MeshFile=<567>rrra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(40.0) ShadowReceiver=True
+        MeshFile=<567>rrrb.GMT CollTarget=False HATTarget=False LODIn=(40.00) LODOut=(120.0) ShadowReceiver=True
+     	MeshFile=<567>rrrc.GMT CollTarget=False HATTarget=False LODIn=(120.0) LODOut=(250.0) ShadowReceiver=True
+  }
+
+  Instance=RRSPINDLE
+  {
+    Moveable=True
+<LOW>     MeshFile=<56>dgrrb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(10.0) ShadowReceiver=True
+<MED>     MeshFile=<56>dgrrb.GMT CollTarget=False HATTarget=False LODIn=(3.0) LODOut=(12.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>srra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dgrra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<HIGH>    MeshFile=<56>dgrrb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(15.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>srra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dgrra.GMT CollTarget=False HATTarget=False LODIn=(0.00) LODOut=(5.0) ShadowReceiver=True
+<MAX>     MeshFile=<56>dgrrb.GMT CollTarget=False HATTarget=False LODIn=(5.00) LODOut=(18.0) ShadowReceiver=True
+	      MeshFile=trrs.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(40.00)
+  }
+
+  Instance=FWING
+  {
+    Moveable=True
+<LOW>     MeshFile=<1234>fwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<LOW>     MeshFile=<1234>fwd.GMT CollTarget=False HATTarget=False LODIn=(10.0) LODOut=(225.0) ShadowReceiver=True
+<LOW>     MeshFile=<1234>fws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(10.0)
+<MED>     MeshFile=<1234>fwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.0) ShadowReceiver=True
+<MED>     MeshFile=<1234>fwd.GMT CollTarget=False HATTarget=False LODIn=(20.0) LODOut=(260.0) ShadowReceiver=True
+<MED>     MeshFile=<1234>fws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(15.0)
+<HIGH>    MeshFile=<1234>fwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(40.0) ShadowReceiver=True
+<HIGH>    MeshFile=<1234>fwd.GMT CollTarget=False HATTarget=False LODIn=(40.0) LODOut=(300.0) ShadowReceiver=True
+<HIGH>    MeshFile=<1234>fws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(30.0)
+<MAX>     MeshFile=<1234>fwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(80.0) ShadowReceiver=True
+<MAX>     MeshFile=<1234>fwd.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(350.0) ShadowReceiver=True
+<MAX>     MeshFile=<1234>fws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(40.0)
+  }
+
+  Instance=RWING
+  {
+    Moveable=True
+<LOW>     MeshFile=<1234>rwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(10.0) ShadowReceiver=True
+<LOW>     MeshFile=<1234>rwd.GMT CollTarget=False HATTarget=False LODIn=(10.0) LODOut=(225.0) ShadowReceiver=True
+<LOW>     MeshFile=<1234>rws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(10.0)
+<MED>     MeshFile=<1234>rwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(30.0) ShadowReceiver=True
+<MED>     MeshFile=<1234>rwd.GMT CollTarget=False HATTarget=False LODIn=(30.0) LODOut=(260.0) ShadowReceiver=True
+<MED>     MeshFile=<1234>rws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(15.0)
+<HIGH>    MeshFile=<1234>rwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(40.0) ShadowReceiver=True
+<HIGH>    MeshFile=<1234>rwd.GMT CollTarget=False HATTarget=False LODIn=(40.0) LODOut=(300.0) ShadowReceiver=True
+<HIGH>    MeshFile=<1234>rws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(30.0)
+<MAX>     MeshFile=<1234>rwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(80.0) ShadowReceiver=True
+<MAX>     MeshFile=<1234>rwd.GMT CollTarget=False HATTarget=False LODIn=(80.0) LODOut=(350.0) ShadowReceiver=True
+<MAX>     MeshFile=<1234>rws.GMT CollTarget=False HATTarget=False Render=False ShadowCaster=(True, Solid, 64, 64) LODIn=(0.0) LODOut=(60.0)
+  }
+
+  Instance=DEBRIS0
+  {
+    Moveable=True
+    MeshFile=shard01.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS1
+  {
+    Moveable=True
+    MeshFile=shard02.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS2
+  {
+    Moveable=True
+    MeshFile=shard03.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS3
+  {
+    Moveable=True
+    MeshFile=shard04.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS4
+  {
+    Moveable=True
+    MeshFile=shard05.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS5
+  {
+    Moveable=True
+    MeshFile=shard06.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS6
+  {
+    Moveable=True
+    MeshFile=shard07.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+
+  Instance=DEBRIS7
+  {
+    Moveable=True
+    MeshFile=shard08.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0) //Render=False
+  }
+  
+  Instance=RAINLIGHT
+  {
+    Moveable=True
+    MeshFile=f1c_rnlt.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(400.0)
+  }
+}
+
+

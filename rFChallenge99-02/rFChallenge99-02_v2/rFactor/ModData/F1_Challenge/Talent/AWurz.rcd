@@ -1,0 +1,29 @@
+Alexander Wurz
+{
+ //Driver Info
+ Nationality=Austrian
+ DateofBirth=15-2-74
+ Starts=35
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=-0.4
+ StartsWet=-1.1
+ StartStalls=2.3
+ QualifyingAbility=12.8
+ RaceAbility=8.9
+ RainAbility=9.0
+ Passing=57.0
+ Crash=15.4
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

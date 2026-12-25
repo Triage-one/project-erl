@@ -1,0 +1,34 @@
+DefaultLivery="Skins\2002.dds"
+
+HDVehicle=Safety.hdv
+Graphics=Safety_AI.gen
+GenString=
+Sounds=Default.sfx
+HeadPhysics=HeadPhysics.ini
+Cameras=Safety.cam
+
+Eyepoint=(0.35, 1.00, -0.130)
+CameraTarget=(0.000, 0.550, 0.350)
+TVOffset=(0.0,0.3,-1.4)
+MirrorPos=(0.10, 1.10, -0.95)
+FrontWheelsInCockpit=0
+
+
+Number=00
+Team="rFactor Safety Car"
+PitGroup="Group1"
+Driver="Safety Car Driver"
+Description="Safety Car"
+Engine=""
+Manufacturer=""
+Classes="PaceCar NO_AI"
+
+FullTeamName="Safety Car"
+TeamFounded=
+TeamHeadquarters=""
+TeamStarts=
+TeamPoles=
+TeamWins=
+TeamWorldChampionships=
+
+Category="Safety Car"

@@ -1,0 +1,433 @@
+// ============================================================================
+// Tyre Wear, Thermal & F1C-Adapted Wet Physics Calibration (F1 1999-2002)
+// ============================================================================
+// Dry Performance & Wear (100% original Soft/Hard DryLatLong & Dry thermal):
+// - Soft Compound (index 0): WearRate 4.0x, WearGrip1/2 ~3.5% loss at 50% wear.
+// - Hard Compound (index 1): WearRate 2.7x, WearGrip1/2 ~3.0% loss at 50% wear.
+// - Inter / Wet / Monsoon (indices 2-4): WearRate 3.5x with progressive wear.
+//
+// Balanced Dynamic Dry <-> Wet Calibration (rF1 + RFE, RoadWetGrip=0.70):
+// - Crossover windows (fun strategic transitions, no instant-spin ice):
+//   * 0%-16%  : Soft / Hard (Soft/Hard WetLatLong = 0.330x / 0.315x Dry ->
+//               big lap-time penalty in rain yet survivable back to pits)
+//   * 17%-46% : Intermediate (Dry=0.915x, Wet=0.835x Soft; +1.5% Rear WetLong)
+//   * 47%-74% : Wet          (Dry=0.805x, Wet=0.985x Soft; +1.5% Rear WetLong)
+//   * 75%-100%: Monsoon      (Dry=0.690x, Wet=1.060x Soft; +1.5% Rear WetLong)
+// - Thermal balance (overheats on drying track, ideal window in rain & 33C hot-wet):
+//   * Soft 102C, Hard 106C, Inter 88C, Wet 78C, Monsoon 68C
+//   * Heating : Inter 1.16x, Wet 1.24x, Monsoon 1.34x Soft
+//   * Transfer: Inter 1.10x, Wet 1.22x, Monsoon 1.34x Soft
+//   * GripTempPress (below, above, press):
+//     Inter (0.55, 1.15, 0.40), Wet (0.48, 1.35, 0.40), Monsoon (0.45, 1.55, 0.40)
+// - Water-displacement RollingResistance: Inter 1.35x, Wet 1.75x, Monsoon 2.20x.
+// - AI wet-weather grip synced smoothly (-3.5% / -6.0% / -8.5% on Inter/Wet/Monsoon).
+// ============================================================================
+// Dry Performance & Wear (100% original Soft/Hard DryLatLong preserved):
+// - Soft Compound (index 0): WearRate 4.0x, WearGrip1/2 ~3.5% loss at 50% wear.
+// - Hard Compound (index 1): WearRate 2.7x, WearGrip1/2 ~3.0% loss at 50% wear.
+// - Inter / Wet / Monsoon (indices 2-4): WearRate 3.5x with progressive wear.
+//
+// F1 Challenge 99-02 Adapted Wet-Weather Physics (rF1 + RFE calibrated):
+// - Crossover targets (with RoadWetGrip=0.70 across all tracks):
+//   * Soft/Hard WetLatLong scaled to 0.24x / 0.23x of F1C original (true slick
+//     aquaplaning in wet; DryLatLong 100% untouched).
+//   * Inter / Wet / Monsoon DryLatLong scaled to 92.5% / 82.5% / 72.0% of Soft
+//     and WetLatLong to 1.02x / 1.07x / 1.12x of F1C original:
+//     -> Soft -> Inter crossover at ~10-14% wetness (Inter clearly beats Soft at 15%+)
+//     -> Inter -> Wet crossover at ~40-49% wetness
+//     -> Wet -> Monsoon crossover at ~53-61% wetness
+// - Thermal balance (prevents 33C hot-wet overheating while overheating on dry):
+//   * Soft 102/103C, Hard 106/107C, Inter 90C, Wet 80C, Monsoon 72C
+//   * Heating: Inter 1.10x, Wet 1.15x, Monsoon 1.25x Soft (F1C-inspired)
+//   * Transfer: Inter 1.20x, Wet 1.35x, Monsoon 1.50x Soft
+//   * GripTempPress above-temp: Soft 0.65, Hard 0.50, Inter 0.95, Wet 1.15, Monsoon 1.35
+// - Water-displacement slowdown (RollingResistance vs Soft baseline):
+//   * Soft/Hard 1.00x (unchanged), Inter 1.35x, Wet 1.75x, Monsoon 2.20x
+// - Carcass compliance: Inter 0.95x, Wet 0.92x, Monsoon 0.90x SpringBase/Damper.
+// - AI wet-weather & wear balance synced across all compounds.
+// ============================================================================
+
+
+// Tire brand found in *.hdv files refer to file name.
+//
+// Slip curves do not represent the coefficient of grip.  Instead they represent
+// the reaction to the current slip.  Regardless of the peak value in this curve,
+// it will be automatically normalized to have a peak of 1.0.
+//
+// The peak of the slip curve is dynamically adjusted to higher or lower slip
+// values based on current load and possibly other factors.  See the LatPeak and
+// LongPeak tire parameters for more info.
+//
+// Slip curve data points are connected using a cubic spline, so there is no
+// need to use a massive amount of data points unless the curve is really busy.
+//
+// Lateral slip angles are normalized so that you need to take the sine of the
+// angle to get the slip.  For example, 12 degrees is a slip of 0.208 and vice
+// versa.  Longitudinal slip ratios closely match the SAE definition.
+//
+// All curves should probably go out to at least a slip of 2.0, even the lateral
+// and braking curves.  Although locking up your brakes is a slip of 1.0, there
+// are situations where you can spin your wheels in the opposite direction of
+// your velocity (like shifting into reverse while moving forwards).
+//
+// Note that the initial slope of the curve may have an effect on how some
+// features behave, such as traction control, ABS, skids, and tire smoke.
+
+[SLIPCURVE]
+Name="Default"
+Step=0.009000                  // Slip step
+Data:
+0.000000 0.174836 0.349483 0.518060 0.668882 0.790665 0.878928 0.936783 0.971287 0.989751
+0.997978 0.999999 0.999443 0.997887 0.995458 0.992353 0.988824 0.985156 0.981646 0.978577
+0.976196 0.974695 0.974186 0.973741 0.972613 0.970820 0.968385 0.965342 0.961732 0.957600
+0.952999 0.947981 0.942602 0.936919 0.930986 0.924856 0.918579 0.912202 0.905768 0.899315
+0.892879 0.886489 0.880172 0.873950 0.867841 0.861861 0.856022 0.850333 0.844802 0.839432
+0.834228 0.829189 0.824317 0.819610 0.815065 0.810680 0.806452 0.802376 0.798448 0.794663
+0.791017 0.787505 0.784121 0.780861 0.777719 0.774691 0.771772 0.768957 0.766242 0.763623
+0.761094 0.758652 0.756293 0.754013 0.751809 0.749677 0.747613 0.745615 0.743679 0.741803
+0.739983 0.738218 0.736505 0.734840 0.733223 0.731651 0.730121 0.728633 0.727183 0.725771
+0.724394 0.723052 0.721742 0.720464 0.719215 0.717995 0.716802 0.715636 0.714495 0.713377
+0.712283 0.711211 0.710161 0.709130 0.708120 0.707128 0.706155 0.705199 0.704260 0.703337
+0.702429 0.701537 0.700659 0.699796 0.698946 0.698109 0.697285 0.696473 0.695673 0.694885
+0.694108 0.693341 0.692586 0.691840 0.691104 0.690379 0.689662 0.688955 0.688257 0.687568
+0.686887 0.686214 0.685550 0.684894 0.684245 0.683605 0.682972 0.682346 0.681727 0.681116
+0.680512 0.679914 0.679324 0.678740 0.678163 0.677592 0.677028 0.676471 0.675919 0.675374
+0.674835 0.674303 0.673776 0.673255 0.672741 0.672232 0.671729 0.671232 0.670741 0.670256
+0.669776 0.669303 0.668835 0.668372 0.667916 0.667465 0.667020 0.666580 0.666146 0.665718
+0.665295 0.664878 0.664466 0.664060 0.663660 0.663265 0.662876 0.662493 0.662115 0.661743
+0.661376 0.661015 0.660659 0.660309 0.659965 0.659627 0.659294 0.658966 0.658645 0.658329
+0.658018 0.657714 0.657415 0.657121 0.656834 0.656552 0.656275 0.656005 0.655740 0.655481
+0.655228 0.654980 0.654738 0.654502 0.654272 0.654048 0.653829 0.653616 0.653409 0.653208
+0.653012 0.652823 0.652639 0.652461 0.652289 0.652123 0.651962 0.651807 0.651659 0.651516
+0.651378 0.651247 0.651122 0.651002 0.650888 0.650780 0.650678 0.650582 0.650491 0.650407
+0.650328 0.650255 0.650187 0.650126 0.650070 0.650020 0.650000
+
+// Note that the dry and wet performance numbers are NOT
+// relative.  They will still be scaled by the terrain dry/wet values
+// in terrain.tdf.  For example, if normal pavement has the scaling
+// parameters dry=1.0 and wet=0.8, and a rain tire has scaling
+// parameters of dry=1.30 and wet=1.35, then the overall grip in
+// the dry will be (1.0 * 1.30) = 1.30, while the overall grip in
+// the wet will be (0.8 * 1.35) = 1.08.
+//
+// FYI - we add "Compound" to each name in order to translate it,
+// because these names may not be unique to tire compounds.
+
+[COMPOUND]
+Name="Soft Compound"
+Front:
+DryLatLong=(1.9266, 2.1243)
+WetLatLong=(0.6358, 0.7010)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.355
+SpringBase=54500.0
+SpringkPa=1331.0
+Damper=676.0
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0946, 0.3452, 13970.0)
+LongPeak=(0.0946, 0.3452, 13970.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.99, 0.121, 0.11)
+RollingResistance=1435.0
+Heating=(4.820e-01, 1.200e-02)
+Transfer=(6.120e-03, 3.860e-03, 1.140e-04)
+WearRate=4.476e-07
+WearGrip1=(0.996, 0.992, 0.988, 0.984, 0.980, 0.975, 0.970, 0.965)
+WearGrip2=(0.960, 0.955, 0.950, 0.942, 0.930, 0.910, 0.875, 0.800)
+Softness=0.60
+AISens=(0.395,13300.0)
+AIGripMult=1.080
+AIPeakSlip=0.095
+AIWear=6.416e-08
+Temperatures=(103.0, 75.0)
+OptimumPressure=(115.0, 0.0066)
+GripTempPress=(0.85, 0.65, 0.40)
+Rear:
+DryLatLong=(1.9898, 2.2108)
+WetLatLong=(0.6566, 0.7296)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.380
+SpringBase=76810.0
+SpringkPa=1419.0
+Damper=710.0
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0809, 0.2952, 20130.0)
+LongPeak=(0.0809, 0.2952, 20130.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.07, 0.083, 0.11)
+RollingResistance=1610.0
+Heating=(3.510e-01, 8.050e-03)
+Transfer=(6.020e-03, 3.730e-03, 1.080e-04)
+WearRate=2.925e-07
+WearGrip1=(0.996, 0.992, 0.988, 0.984, 0.980, 0.975, 0.970, 0.965)
+WearGrip2=(0.960, 0.955, 0.950, 0.942, 0.930, 0.910, 0.875, 0.800)
+Softness=0.60
+AISens=(0.395,13300.0)
+AIGripMult=1.150
+AIPeakSlip=0.094
+AIWear=4.193e-08
+Temperatures=(103.0, 75.0)
+OptimumPressure=(110.0, 0.0055)
+GripTempPress=(0.85, 0.65, 0.40)
+
+[COMPOUND]
+Name="Hard Compound"
+Front:
+DryLatLong=(1.9038, 2.0991)
+WetLatLong=(0.5997, 0.6612)
+Radius=0.325                          // Radius of tire
+RadiusRPM=4.65e-6                     // Increased radius per unit RPM
+Width=0.355                           // Width of tire
+SpringBase=54500.0
+SpringkPa=1331.0                      // Spring rate per unit pressure
+Damper=676.0
+LoadSens=(-4.09e-5, 0.395, 13300.0)   // Load sensitivity of tire (initial slope, final grip multiplier, final load)
+LatPeak=(0.0946, 0.3452, 13970.0)     // Slip range where lateral peak force occurs depending on load
+LongPeak=(0.0946, 0.3452, 13970.0)    // Slip range where longitudinal peak force occurs depending on load
+LatCurve="Default"                    // Slip angle curve (data uses normalized angle)
+BrakingCurve="Default"                // Slip ratio curve under braking
+TractiveCurve="Default"               // Slip ratio curve under acceleration
+CamberLatLong=(2.99, 0.121, 0.11)     // Peak camber angle, lateral gain at peak, longitudinal loss at 90 degrees
+RollingResistance=1435.0
+Heating=(4.34e-1, 1.08e-2)            // Heat caused by (rolling, friction)
+Transfer=(6.120e-03, 3.860e-03, 1.140e-04)
+WearRate=2.512e-07
+WearGrip1=(0.997, 0.994, 0.991, 0.987, 0.983, 0.979, 0.975, 0.970)
+WearGrip2=(0.966, 0.961, 0.956, 0.950, 0.942, 0.928, 0.900, 0.840)
+Softness=0.50                         // Softness is now just for AI use
+AISens=(0.395,13300.0)                // Simplified AI load sensitivity (final grip mult, final load)
+AIGripMult=1.080
+AIPeakSlip=0.095                      // Simple peak slip angle for AI vehicles
+AIWear=3.600e-08
+Temperatures=(107.0, 75.0)
+OptimumPressure=(115.0, 0.0066)
+GripTempPress=(1.05, 0.50, 0.40)
+Rear:
+DryLatLong=(1.9662, 2.1846)
+WetLatLong=(0.6194, 0.6881)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.380
+SpringBase=76810.0
+SpringkPa=1419.0
+Damper=710.0
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0809, 0.2952, 20130.0)
+LongPeak=(0.0809, 0.2952, 20130.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.07, 0.083, 0.11)
+RollingResistance=1610.0
+Heating=(3.16e-1, 7.25e-3)
+Transfer=(6.020e-03, 3.730e-03, 1.080e-04)
+WearRate=1.635e-07
+WearGrip1=(0.997, 0.994, 0.991, 0.987, 0.983, 0.979, 0.975, 0.970)
+WearGrip2=(0.966, 0.961, 0.956, 0.950, 0.942, 0.928, 0.900, 0.840)
+Softness=0.50
+AISens=(0.395,13300.0)
+AIGripMult=1.150
+AIPeakSlip=0.094
+AIWear=2.344e-08
+Temperatures=(107.0, 75.0)
+OptimumPressure=(110.0, 0.0055)
+GripTempPress=(1.05, 0.50, 0.40)
+
+[COMPOUND]
+Name="Intermediate Compound"
+WetWeather=1
+Front:
+DryLatLong=(1.7628, 1.9437)
+WetLatLong=(1.6087, 1.7738)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.355
+SpringBase=51775.0
+SpringkPa=1331.0
+Damper=642.2
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0946, 0.3452, 13970.0)
+LongPeak=(0.0946, 0.3452, 13970.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.99, 0.121, 0.11)
+RollingResistance=1937.3
+Heating=(5.5912e-01, 1.3920e-02)
+Transfer=(6.7320e-03, 4.2460e-03, 1.2540e-04)
+WearRate=4.903e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=0.75
+AISens=(0.395,13300.0)
+AIGripMult=1.042
+AIPeakSlip=0.095
+AIWear=7.029e-08
+Temperatures=(88.0, 62.0)
+OptimumPressure=(115.0, 0.0066)
+GripTempPress=(0.55, 1.15, 0.40)
+Rear:
+DryLatLong=(1.8207, 2.0229)
+WetLatLong=(1.6615, 1.8737)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.380
+SpringBase=72969.5
+SpringkPa=1419.0
+Damper=674.5
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0809, 0.2952, 20130.0)
+LongPeak=(0.0809, 0.2952, 20130.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.07, 0.083, 0.11)
+RollingResistance=2173.5
+Heating=(4.0716e-01, 9.3380e-03)
+Transfer=(6.6220e-03, 4.1030e-03, 1.1880e-04)
+WearRate=3.226e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=0.75
+AISens=(0.395,13300.0)
+AIGripMult=1.110
+AIPeakSlip=0.094
+AIWear=4.624e-08
+Temperatures=(88.0, 62.0)
+OptimumPressure=(110.0, 0.0055)
+GripTempPress=(0.55, 1.15, 0.40)
+
+[COMPOUND]
+Name="Wet Compound"
+WetWeather=1
+Front:
+DryLatLong=(1.5509, 1.7101)
+WetLatLong=(1.8977, 2.0924)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.355
+SpringBase=50140.0
+SpringkPa=1331.0
+Damper=621.9
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0946, 0.3452, 13970.0)
+LongPeak=(0.0946, 0.3452, 13970.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.99, 0.121, 0.11)
+RollingResistance=2511.2
+Heating=(5.9768e-01, 1.4880e-02)
+Transfer=(7.4664e-03, 4.7092e-03, 1.3908e-04)
+WearRate=5.922e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=0.90
+AISens=(0.395,13300.0)
+AIGripMult=1.015
+AIPeakSlip=0.095
+AIWear=8.489e-08
+Temperatures=(78.0, 54.0)
+OptimumPressure=(115.0, 0.0066)
+GripTempPress=(0.48, 1.35, 0.40)
+Rear:
+DryLatLong=(1.6018, 1.7797)
+WetLatLong=(1.9600, 2.2103)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.380
+SpringBase=70665.2
+SpringkPa=1419.0
+Damper=653.2
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0809, 0.2952, 20130.0)
+LongPeak=(0.0809, 0.2952, 20130.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.07, 0.083, 0.11)
+RollingResistance=2817.5
+Heating=(4.3524e-01, 9.9820e-03)
+Transfer=(7.3444e-03, 4.5506e-03, 1.3176e-04)
+WearRate=3.909e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=0.90
+AISens=(0.395,13300.0)
+AIGripMult=1.081
+AIPeakSlip=0.094
+AIWear=5.604e-08
+Temperatures=(78.0, 54.0)
+OptimumPressure=(110.0, 0.0055)
+GripTempPress=(0.48, 1.35, 0.40)
+
+[COMPOUND]
+Name="Monsoon Compound"
+WetWeather=1
+Front:
+DryLatLong=(1.3294, 1.4658)
+WetLatLong=(2.0422, 2.2518)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.355
+SpringBase=49050.0
+SpringkPa=1331.0
+Damper=608.4
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0946, 0.3452, 13970.0)
+LongPeak=(0.0946, 0.3452, 13970.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.99, 0.121, 0.11)
+RollingResistance=3157.0
+Heating=(6.4588e-01, 1.6080e-02)
+Transfer=(8.2008e-03, 5.1724e-03, 1.5276e-04)
+WearRate=6.591e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=1.00
+AISens=(0.395,13300.0)
+AIGripMult=0.988
+AIPeakSlip=0.095
+AIWear=9.447e-08
+Temperatures=(68.0, 46.0)
+OptimumPressure=(115.0, 0.0066)
+GripTempPress=(0.45, 1.55, 0.40)
+Rear:
+DryLatLong=(1.3730, 1.5255)
+WetLatLong=(2.1092, 2.3786)
+Radius=0.325
+RadiusRPM=4.65e-6
+Width=0.380
+SpringBase=69129.0
+SpringkPa=1419.0
+Damper=639.0
+LoadSens=(-4.09e-5, 0.395, 13300.0)
+LatPeak=(0.0809, 0.2952, 20130.0)
+LongPeak=(0.0809, 0.2952, 20130.0)
+LatCurve="Default"
+BrakingCurve="Default"
+TractiveCurve="Default"
+CamberLatLong=(2.07, 0.083, 0.11)
+RollingResistance=3542.0
+Heating=(4.7034e-01, 1.0787e-02)
+Transfer=(8.0668e-03, 4.9982e-03, 1.4472e-04)
+WearRate=4.350e-07
+WearGrip1=(0.995, 0.990, 0.985, 0.980, 0.975, 0.970, 0.965, 0.960)
+WearGrip2=(0.954, 0.948, 0.942, 0.935, 0.920, 0.895, 0.855, 0.780)
+Softness=1.00
+AISens=(0.395,13300.0)
+AIGripMult=1.052
+AIPeakSlip=0.094
+AIWear=6.236e-08
+Temperatures=(68.0, 46.0)
+OptimumPressure=(110.0, 0.0055)
+GripTempPress=(0.45, 1.55, 0.40)
+

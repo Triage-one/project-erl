@@ -1,0 +1,29 @@
+Jos Verstappen
+{
+ //Driver Info
+ Nationality=Dutch
+ DateofBirth=4-3-72
+ Starts=129
+ Poles=0
+ Wins=4
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.0
+ StartStalls=0.4
+ QualifyingAbility=15.0
+ RaceAbility=10.0
+ RainAbility=9.8
+ Passing=48.0
+ Crash=5.9
+ Recovery=1.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

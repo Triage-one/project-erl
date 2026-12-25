@@ -1,0 +1,29 @@
+Jacques Villeneuve
+{
+ //Driver Info
+ Nationality=Canadian
+ DateofBirth=9-4-71
+ Starts=99
+ Poles=13
+ Wins=11
+ DriversChampionships=1
+ 
+ //Driver Stats
+ StartsDry=2.6
+ StartsWet=1.4
+ StartStalls=2.8
+ QualifyingAbility=9.7
+ RaceAbility=6.9
+ RainAbility=6.8
+ Passing=73.0
+ Crash=11.9
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

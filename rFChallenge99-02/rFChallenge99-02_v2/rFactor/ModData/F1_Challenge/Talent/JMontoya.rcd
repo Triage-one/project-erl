@@ -1,0 +1,30 @@
+Juan Pablo Montoya
+{
+ //Driver Info
+ Abbreviation=J. P. Montoya
+ Nationality=Colombian
+ DateofBirth=20-9-75
+ Starts=17
+ Poles=3
+ Wins=1
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=3.4
+ StartsWet=2.8
+ StartStalls=2.5
+ QualifyingAbility=4.8
+ RaceAbility=3.8
+ RainAbility=3.8
+ Passing=85.4
+ Crash=15.4
+ Recovery=14.5
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

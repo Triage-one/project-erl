@@ -1,0 +1,26 @@
+Scott Lewis
+{
+ //Driver Info
+ Nationality=International
+ DateofBirth=01-01-78
+ Starts=0
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+
+ //Driver Stats
+ StartsDry=0.2
+ StartsWet=0.4
+ StartStalls=2.0
+ QualifyingAbility=11.8
+ RaceAbility=10.5
+ RainAbility=10.9
+ Passing=67.5
+ Crash=4.5
+ Recovery=10.0
+ CompletedLaps%=75
+ Script=default.scp
+
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

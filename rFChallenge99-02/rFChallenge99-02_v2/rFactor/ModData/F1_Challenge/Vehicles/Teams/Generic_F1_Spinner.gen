@@ -1,0 +1,156 @@
+//F1C GEN file optimized by Whills
+// This file specifices how to generate the vehicle graphics.
+// It is pointed to by one or more *.veh files.
+//
+// All information except tokens are copied directly.
+// Tokens have the format "<value>" where value is one of the following:
+//   ID        - this is replaced by the proper slot identification (000, 001, etc.), or
+//   1,2,3,etc - this is replaced by the first 1,2,3 characters of the
+//               vehicle filename
+//   VEHDIR    - this is replaced with the proper vehicles directory (e.g. E:\Data\season01\vehicles)
+//   TEAMDIR   - this is replaced with the proper team directory (e.g. season01\vehicles\williams)
+//   SPIN      - for the vehicle spinner in the options only
+//   NOTSPIN   - for everything EXCEPT the vehicle spinner
+//   LOW       - low detail only
+//   MED       - medium detail only
+//   HIGH      - high detail only
+//   MAX       - maximum detail only
+//   DASHLOW   - low detail dash
+//   DASHHIGH  - high detail dash
+//
+// Example:
+//   For slot #2 using the vehicle file "nicecar.veh", the line
+//   "Instance=SLOT<ID>   MeshFile=<123>gva.GMT" would be replaced with
+//   "Instance=SLOT002   MeshFile=nicgva.GMT" because "nic" are the
+//   first 3 characters of the vehicle filename.
+
+
+//----------------------------------------
+
+SearchPath=<VEHDIR>
+
+MASFile=Teams/Form.mas
+MASFile=Teams/RFE_Tires.mas
+MASFile=Teams/GGirl.mas
+MASFile=Cmaps.mas
+
+//----------------------------------------
+
+SearchPath=<TEAMDIR>
+
+MASFile=Form.mas
+
+//----------------------------------------
+
+Instance=SLOT<ID>
+{
+  Moveable=True
+//----------------------------------------shader override: 
+   MeshFile=f1c_shad.GMT Render=False CollTarget=True HATTarget=False LODIn=(0.0) LODOut=(0.0)
+   MeshFile=<TIRESHAD>   Render=False CollTarget=True HATTarget=False LODIn=(0.0) LODOut=(0.0)
+
+   MeshFile=<1234>va.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+   MeshFile=viewshad.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.0)
+
+  Actor=VEHICLE
+
+  Instance=SUSPENSION
+  {
+    Moveable=True
+    MeshFile=<56>suspa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+  }
+
+<STARTUPGRADES>
+
+  Instance=WHEEL
+  {
+    Moveable=True
+    MeshFile=<1234>swa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.00)
+    MeshFile=arm_s.GMT     CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+
+  }
+
+  Instance=BODY<UPNUMBER>
+  {
+    Moveable=True
+    MeshFile=<8>Driver.GMT          CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+    <BODY>MeshFile=num<34>.GMT      RENDER=FALSE CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+    <BODY>MeshFile=GGIRL_F1C<8>.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+	<BODY>MeshFile=GGIRL_NUM.GMT    CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(100.0)
+  }
+
+  Instance=HELMET
+  {
+    Moveable=True
+    MeshFile=<8>helma.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.0)
+  }
+
+  Instance=LFTIRE<UPNUMBER>
+  {
+    Moveable=True
+	 MeshFile=<1>tlfa<LFTIRE> CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+     MeshFile=<567>rlfa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+  }
+
+  Instance=LFSPINDLE
+  {
+    Moveable=True
+    MeshFile=<56>slfa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00) 
+  }
+
+  Instance=RFTIRE<UPNUMBER>
+  {
+    Moveable=True
+    MeshFile=<1>trfa<RFTIRE> CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+    MeshFile=<567>rrfa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+  }
+
+  Instance=RFSPINDLE
+  {
+    Moveable=True
+    MeshFile=<56>srfa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+
+  }
+
+  Instance=LRTIRE<UPNUMBER>
+  {
+    Moveable=True
+    MeshFile=<1>tlra<LRTIRE> CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+    MeshFile=<567>rlra.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+  }
+
+  Instance=LRSPINDLE
+  {
+    Moveable=True
+    MeshFile=<56>slra.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00) 
+  }
+
+  Instance=RRTIRE<UPNUMBER>
+  {
+    Moveable=True
+    MeshFile=<1>trra<RRTIRE> CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+    MeshFile=<567>rrra.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+  }
+
+  Instance=RRSPINDLE
+  {
+    Moveable=True
+    MeshFile=<56>srra.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(20.00)
+  }
+  
+<STOPUPGRADES>
+
+  Instance=FWING
+  {
+    Moveable=True
+    MeshFile=<1234>fwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(15.0)
+  }
+
+  Instance=RWING
+  {
+    Moveable=True
+    MeshFile=<1234>rwa.GMT CollTarget=False HATTarget=False LODIn=(0.0) LODOut=(15.0)
+  }
+}
+
+

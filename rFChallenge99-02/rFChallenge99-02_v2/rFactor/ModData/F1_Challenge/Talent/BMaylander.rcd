@@ -1,0 +1,29 @@
+Bernd Maylander
+{
+ //Driver Info
+ Nationality=German
+ DateofBirth=29-5-71
+ Starts=0
+ Poles=0
+ Wins=0
+ BestWorldChampionshipPlace=0
+ 
+ //Driver Stats
+ StartsDry=-0.6
+ StartsWet=-0.9
+ StartStalls=10.0
+ QualifyingAbility=8.86
+ RaceAbility=7.45
+ RainAbility=7.45
+ Passing=62.0
+ Crash=5.12
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

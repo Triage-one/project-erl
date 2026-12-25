@@ -1,0 +1,29 @@
+Toranosuke Takagi
+{
+ //Driver Info
+ Nationality=Japanese
+ DateofBirth=12-2-74
+ Starts=16
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=-0.4
+ StartsWet=-1.1
+ StartStalls=2.3
+ QualifyingAbility=20.1
+ RaceAbility=10.8
+ RainAbility=11.0
+ Passing=57.0
+ Crash=12.5
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

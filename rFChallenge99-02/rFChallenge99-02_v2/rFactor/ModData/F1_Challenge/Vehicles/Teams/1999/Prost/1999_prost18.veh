@@ -1,0 +1,75 @@
+//
+// The first section defines what maps to load for the new vehicle skinning
+// technology.  The first line defines a "prefix" to be used for all generic maps.
+// Currently, generic maps are used for the livery, wing, driver, driver arms,
+// driver helmet, and pit crew.  The second line will replace the default livery
+// with the new specified, for the track specified.  The format is as follows:
+//
+// DefaultLivery="PREFIX"       // PREFIX is the base texture map name, assumed to be BMP unless specified
+// PitCrewLivery="PREFIX"       // This is only needed if it differs from the default livery PREFIX
+// TrackLivery="TRACK, PREFIX"  // TRACK is the track name as defined in the event GDB
+// TrackLivery="TRACK, PREFIX"  // For example, "2001_Monza"
+// TrackLivery="TRACK, PREFIX"  // You can have an infinite # of these lines
+//
+
+DefaultLivery="PRO\Prost.BMP"
+Extra1="HELMET"
+
+HDVehicle=F1_1999_Std.hdv
+Graphics=Generic_F1.gen
+GenString=BG18PGRA                  // Used to generate MTS names in *.gen file
+Sounds=1999_Prost_sounds.sfx
+HeadPhysics=headphysics.ini         // Affects driver eyepoint only
+Eyepoint=(0.000, 0.550, 0.350)      // Driver eyepoint (cockpit view only)
+CameraTarget=(0.000, 0.550, 0.350)  // Base target for all other views (swingman, TV cockpit, tracksides, etc.)
+
+Number=18
+Team="1999 09 Prost"
+Driver="Olivier Panis"
+Description="18 Olivier Panis"
+Engine="Peugot"
+Manufacturer="Prost"
+Classes="F1 F1_1999"
+
+FullTeamName="Prost"
+TeamFounded=1997
+TeamHeadquarters="Guyancourt, France"
+TeamStarts=33
+TeamPoles=0
+TeamWins=0
+TeamWorldChampionships=0
+
+LCDFont=FONTLCD.bmp        
+LCDBackground=LCD        
+LCDScale=(1.0, 1.7)      
+
+PlaceFont=FONTREAD.bmp
+PlaceBackground=READOUTP       
+PlaceScale=(1.0, 0.8) 
+
+LapsFont=FONTREAD.bmp
+LapsBackground=READOUTL       
+LapsScale=(1.0, 0.8) 
+
+SpeedFont=FONTREAD.bmp
+SpeedBackground=READOUTS       
+SpeedScale=(1.0, 0.8) 
+
+GearsFont=FONTREAD.bmp
+GearsBackground=READOUTG       
+GearsScale=(1.0, 0.8) 
+
+MirrorPos=(0.10, 0.70, -0.95)      // Mirror position
+
+Cameras=default.cam 
+Spinner=Generic_F1_Spinner.gen
+Upgrades=default_upgrades.ini
+PitGroup="Group9"
+Category="F1 1999"
+
+[RFETire] 
+RFETireCompat= 1 
+RFETireGMTCount= 1 
+RFETireGMTLOD0= 0.0f 
+RFETireGMTLOD1= 80.0f 
+RFETireGMTLODOut = 10000.0f 

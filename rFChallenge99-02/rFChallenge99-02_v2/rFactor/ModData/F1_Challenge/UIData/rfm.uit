@@ -1,0 +1,16 @@
+Name: <Mod Name >
+Max Opponents: <Max Opponents >
+Starting Money: <StartingMoney >
+Vehicle Classes: <Vehicle Filter >
+
+Directory Overrides
+Vehicles: <VehiclesDir>
+Vehicle Sounds: <VehicleSound>
+Generic Sounds: <SoundDir>
+Driver Talents: <DriversDir>
+Pits: <PitsDir>
+Helmets: <HelmetsDir>
+Shaders: <ShadersDir>
+User Interface: <OptionsDir>
+Music: <MusicDir>
+Movies: <MovieDir>

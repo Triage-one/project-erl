@@ -1,0 +1,29 @@
+Enrique Bernoldi
+{
+ //Driver Info
+ Nationality=Brazilian
+ DateofBirth=19-10-78
+ Starts=17
+ Poles=0
+ Wins=0
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=1.2
+ StartsWet=-1.8
+ StartStalls=5.0
+ QualifyingAbility=18.4
+ RaceAbility=11.4
+ RainAbility=11.8
+ Passing=20.0
+ Crash=4.41
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}

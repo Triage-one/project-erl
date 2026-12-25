@@ -1,0 +1,29 @@
+Ralf Schumacher
+{
+ //Driver Info
+ Nationality=German
+ DateofBirth=30-6-75
+ Starts=83
+ Poles=1
+ Wins=3
+ DriversChampionships=0
+ 
+ //Driver Stats
+ StartsDry=2.6
+ StartsWet=2.5
+ StartStalls=2.3
+ QualifyingAbility=5.2
+ RaceAbility=4.0
+ RainAbility=4.0
+ Passing=79.0
+ Crash=16.9
+ Recovery=4.8
+ CompletedLaps%=60
+ Script=default.scp
+
+ // Increase attempted low-speed cornering by adding a minimum onto calculated speed.
+ // Reduce attempted high-speed cornering by multiplying speed by a number less than 1.0.
+ // <adjusted speed> = CorneringAdd + (CorneringMult * <original speed>)
+ CorneringAdd=1.5
+ CorneringMult=0.965
+}
