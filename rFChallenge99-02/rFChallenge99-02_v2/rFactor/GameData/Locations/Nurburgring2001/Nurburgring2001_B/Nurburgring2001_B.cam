@@ -1,0 +1,361 @@
+TrackingCam=TRACKING004
+{
+  Position=(-13.313929, 10.283131, 425.923096)
+  Orientation=(-0.044608, 3.148638, 0.000000)
+  Fov=(10.000000, 7.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(15.000000, 800.000000)
+  LODMultiplier=(80.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-62.702053, 1.465172, 161.090408)
+  ActivationRadius=(125.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING006
+{
+  Position=(-130.231735, 16.916862, 841.363831)
+  Orientation=(-0.005915, 0.461619, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(4.000000, 700.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-111.993629, 17.055586, 662.320679)
+  ActivationRadius=(105.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING007
+{
+  Position=(-309.048676, 25.123520, 772.682007)
+  Orientation=(0.019798, 1.063252, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(6.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-221.981873, 22.972845, 726.989624)
+  ActivationRadius=(105.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING009
+{
+  Position=(-187.902100, 50.023170, 1251.262207)
+  Orientation=(0.047418, 0.263522, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(1.000000, 700.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-220.027725, 50.052486, 1124.564575)
+  ActivationRadius=(25.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(6.000000)
+  MovementPath
+  {
+    ControlPoint=(-195.998703, 50.732536, 1201.256592)
+    ControlPoint=(-221.709946, 50.555195, 1242.587524)
+    ControlPoint=(-215.237717, 50.377853, 1260.722168)
+    ControlPoint=(-200.061798, 50.200512, 1265.359741)
+    ControlPoint=(-187.902100, 50.023170, 1251.262207)
+    ControlPoint=(-200.995651, 49.845829, 1233.777588)
+  }
+}
+TrackingCam=TRACKING011
+{
+  Position=(-184.720657, 28.873466, 949.359192)
+  Orientation=(0.027376, 0.463418, 0.000000)
+  Fov=(15.000000, 11.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.500000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  ActivationLocation=(-172.860580, 36.783009, 1034.849121)
+  ActivationRadius=(25.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING012
+{
+  Position=(36.898991, 15.086523, 799.558960)
+  Orientation=(-0.017043, 6.019316, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(3.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-53.257839, 21.237610, 862.180420)
+  ActivationRadius=(45.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING013
+{
+  Position=(184.611374, 8.744389, 395.076843)
+  Orientation=(-0.033204, 3.891569, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(3.000000, 700.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(161.548492, 14.512771, 593.825684)
+  ActivationRadius=(85.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING014
+{
+  Position=(422.188477, 14.137315, 518.399658)
+  Orientation=(-0.009673, 4.508022, 0.000000)
+  Fov=(15.000000, 11.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(7.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(280.133026, 13.572863, 532.260742)
+  ActivationRadius=(105.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING015
+{
+  Position=(401.169281, 24.090437, -0.782065)
+  Orientation=(0.007640, 3.740079, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(3.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(396.900208, 30.005276, 171.815628)
+  ActivationRadius=(25.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING016
+{
+  Position=(139.267212, -3.148417, -305.442596)
+  Orientation=(-0.023292, 3.308311, 0.000000)
+  Fov=(15.000000, 11.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(5.000000, 700.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(204.081619, 7.262999, -225.140030)
+  ActivationRadius=(25.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING017
+{
+  Position=(211.053391, -2.392895, -420.543274)
+  Orientation=(-0.019776, 3.357376, 0.000000)
+  Fov=(10.000000, 7.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(5.000000, 400.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(176.574539, 4.072551, -276.818268)
+  ActivationRadius=(25.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING019
+{
+  Position=(-14.916367, -3.785728, -549.297791)
+  Orientation=(-0.018886, 3.156244, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(3.000000, 1000.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(17.274918, -2.666362, -495.541626)
+  ActivationRadius=(125.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(8.000000)
+  MovementPath
+  {
+    ControlPoint=(120.174301, -3.990258, -569.164307)
+    ControlPoint=(89.849220, -3.949352, -569.698486)
+    ControlPoint=(59.524143, -3.908446, -570.232666)
+    ControlPoint=(30.926304, -3.867540, -572.444641)
+    ControlPoint=(2.825004, -3.826634, -570.549011)
+    ControlPoint=(-14.916367, -3.785728, -549.297791)
+    ControlPoint=(17.274918, -2.626169, -495.541626)
+  }
+}
+TrackingCam=TRACKING002
+{
+  Position=(5.434483, 0.115518, -223.533417)
+  Orientation=(-0.022017, 3.165659, 0.000000)
+  Fov=(39.000000, 29.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.500000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  ActivationLocation=(0.217095, -0.037970, -276.360046)
+  ActivationRadius=(105.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING021
+{
+  Position=(5.532942, 3.107548, -3.837788)
+  Orientation=(-0.025023, 3.174442, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.500000, 700.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  ActivationLocation=(-0.810209, 1.722178, -35.470798)
+  ActivationRadius=(125.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING003
+{
+  Position=(144.132996, 7.542175, 433.776398)
+  Orientation=(-0.046122, 3.877863, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(5.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(19.855665, 9.789932, 342.287262)
+  ActivationRadius=(85.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING005
+{
+  Position=(-7.851195, 14.987321, 546.480713)
+  Orientation=(-0.050497, 3.340352, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(4.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(-21.250362, 11.482018, 473.360962)
+  ActivationRadius=(125.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING008
+{
+  Position=(53.754353, 10.222392, 621.709595)
+  Orientation=(-0.112121, 4.908110, 0.000000)
+  Fov=(23.000000, 17.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(3.000000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(43.400932, 15.979833, 778.324097)
+  ActivationRadius=(65.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING010
+{
+  Position=(374.964111, 27.357172, 261.755798)
+  Orientation=(0.019142, 3.990287, 0.000000)
+  Fov=(10.000000, 7.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(4.000000, 350.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(1)
+  Flags2=(0)
+  ActivationLocation=(387.699951, 28.293894, 332.795807)
+  ActivationRadius=(125.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
+TrackingCam=TRACKING022
+{
+  Position=(-18.246876, 8.305283, 387.413361)
+  Orientation=(-0.045769, 3.125146, 0.000000)
+  Fov=(60.000000, 45.000000)
+  Clear=TRUE
+  Color=(0, 0, 0)
+  ClipPlanes=(0.500000, 500.000000)
+  LODMultiplier=(45.000000)
+  Size=(1.000000, 1.000000)
+  Center=(0.500000, 0.500000)
+  Flags1=(0)
+  Flags2=(0)
+  ActivationLocation=(-18.246876, 8.305283, 387.413361)
+  ActivationRadius=(77.000000)
+  TrackingRate=(0.000000)
+  MovementRate=(0.000000)
+}
