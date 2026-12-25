@@ -1,0 +1,21 @@
+Robert Wright
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=15-05-1985
+  Starts=23
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=77.21
+  Reputation=52.44
+  Courtesy=85.83
+  Composure=90.61
+  Speed=89.14
+  Crash=6.46
+  Recovery=80.48
+  CompletedLaps=98.01
+  MinRacingSkill=95.97
+}

@@ -1,0 +1,21 @@
+Bourdais/Brabham/Maxwell
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=26-02-1978
+  Starts=120
+  Poles=4
+  Wins=6
+  DriversChampionships=1
+
+//Driver Stats
+  Aggression=96.13
+  Reputation=95.92
+  Courtesy=91.75
+  Composure=97.11
+  Speed=93.04
+  Crash=5.11
+  Recovery=78.21
+  CompletedLaps=96.60
+  MinRacingSkill=96.57
+}

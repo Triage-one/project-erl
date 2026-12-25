@@ -1,0 +1,21 @@
+Laurent Evenisse
+{
+//Driver Info
+  Nationality=French
+  DateofBirth=28-4-1974
+  Starts=50
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=68.54
+  Reputation=52.09
+  Courtesy=80.83
+  Composure=90.00
+  Speed=95.50
+  Crash=4.52
+  Recovery=75.00
+  CompletedLaps=98.37
+  MinRacingSkill=90.00
+}

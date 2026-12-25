@@ -1,0 +1,21 @@
+Auberlen/Hand/Kimber-Smith
+{
+//Driver Info
+  Nationality=British
+  DateofBirth=19-06-1980
+  Starts=130
+  Poles=3
+  Wins=4
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=95.76
+  Reputation=94.45
+  Courtesy=96.25
+  Composure=96.42
+  Speed=93.03
+  Crash=5.04
+  Recovery=75.21
+  CompletedLaps=97.01
+  MinRacingSkill=95.24
+}

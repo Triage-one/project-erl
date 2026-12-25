@@ -1,0 +1,21 @@
+Anthony Paronaud
+{
+//Driver Info
+  Nationality=French
+  DateofBirth=11-04-1989
+  Starts=6
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=57.98
+  Reputation=68.45
+  Courtesy=77.22
+  Composure=70.45
+  Speed=90.25
+  Crash=9.01
+  Recovery=65.27
+  CompletedLaps=87.91
+  MinRacingSkill=87.19
+}

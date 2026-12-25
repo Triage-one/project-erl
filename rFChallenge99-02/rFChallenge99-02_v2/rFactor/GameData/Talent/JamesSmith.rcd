@@ -1,0 +1,21 @@
+James Smith
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=04-10-1979
+  Starts=85
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=46.75
+  Reputation=37.54
+  Courtesy=72.59
+  Composure=70.11
+  Speed=89.01
+  Crash=5.57
+  Recovery=35.45
+  CompletedLaps=87.53
+  MinRacingSkill=87.13
+}

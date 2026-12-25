@@ -1,0 +1,21 @@
+Peter Wong
+{
+//Driver Info
+  Nationality=Korean
+  DateofBirth=17-02-1984
+  Starts=7
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=73.60
+  Reputation=99.85
+  Courtesy=33.57
+  Composure=89.43
+  Speed=71.54
+  Crash=41.25
+  Recovery=57.49
+  CompletedLaps=59.44
+  MinRacingSkill=77.35
+}

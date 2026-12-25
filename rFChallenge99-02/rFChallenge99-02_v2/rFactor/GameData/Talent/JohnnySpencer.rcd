@@ -1,0 +1,21 @@
+Johnny Spencer
+{
+//Driver Info
+  Nationality=British
+  DateofBirth=27-12-1987
+  Starts=19
+  Poles=1
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=96.61
+  Reputation=58.45
+  Courtesy=67.45
+  Composure=71.32
+  Speed=91.25
+  Crash=14.08
+  Recovery=85.45
+  CompletedLaps=91.67
+  MinRacingSkill=81.50
+}

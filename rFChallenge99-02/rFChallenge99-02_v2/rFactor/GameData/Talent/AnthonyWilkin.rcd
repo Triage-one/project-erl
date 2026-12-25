@@ -1,0 +1,21 @@
+Anthony Wilkin
+{
+//Driver Info
+  Nationality=Spanish
+  DateofBirth=09-07-1972
+  Starts=75
+  Poles=2
+  Wins=4
+  DriversChampionships=1
+
+//Driver Stats
+  Aggression=94.34
+  Reputation=82.09
+  Courtesy=70.38
+  Composure=85.47
+  Speed=91.24
+  Crash=18.52
+  Recovery=57.75
+  CompletedLaps=83.49
+  MinRacingSkill=91.35
+}

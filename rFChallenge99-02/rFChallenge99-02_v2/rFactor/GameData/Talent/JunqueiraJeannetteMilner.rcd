@@ -1,0 +1,21 @@
+Junqueira/Jeannette/Milner
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=14-07-1981
+  Starts=100
+  Poles=3
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=96.05
+  Reputation=94.25
+  Courtesy=92.34
+  Composure=97.42
+  Speed=93.02
+  Crash=5.53
+  Recovery=77.35
+  CompletedLaps=96.54
+  MinRacingSkill=96.11
+}

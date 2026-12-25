@@ -1,0 +1,21 @@
+Charles Sellers
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=28-09-1977
+  Starts=33
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=78.54
+  Reputation=54.55
+  Courtesy=90.83
+  Composure=86.23
+  Speed=79.57
+  Crash=10.52
+  Recovery=69.77
+  CompletedLaps=94.37
+  MinRacingSkill=90.35
+}

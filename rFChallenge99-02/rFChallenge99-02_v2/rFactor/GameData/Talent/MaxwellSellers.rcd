@@ -1,0 +1,21 @@
+Maxwell/Sellers
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=05-01-1976
+  Starts=130
+  Poles=3
+  Wins=4
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=96.25
+  Reputation=94.48
+  Courtesy=93.05
+  Composure=97.54
+  Speed=93.04
+  Crash=5.04
+  Recovery=79.23
+  CompletedLaps=96.32
+  MinRacingSkill=96.00
+}

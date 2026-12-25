@@ -1,0 +1,21 @@
+Juan Pablo Mendez
+{
+//Driver Info
+  Nationality=Columbian
+  DateofBirth=28-04-1971
+  Starts=114
+  Poles=8
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=98.50
+  Reputation=85.50
+  Courtesy=46.00
+  Composure=89.75
+  Speed=90.00
+  Crash=10.00
+  Recovery=45.00
+  CompletedLaps=84.33
+  MinRacingSkill=80.00
+}

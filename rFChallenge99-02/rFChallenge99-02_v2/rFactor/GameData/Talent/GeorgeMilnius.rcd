@@ -1,0 +1,21 @@
+George Milnius
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=26-03-1973
+  Starts=43
+  Poles=7
+  Wins=11
+  DriversChampionships=2
+
+//Driver Stats
+  Aggression=95.45
+  Reputation=92.19
+  Courtesy=72.16
+  Composure=98.35
+  Speed=91.55
+  Crash=3.76
+  Recovery=87.75
+  CompletedLaps=98.66
+  MinRacingSkill=96.78
+}

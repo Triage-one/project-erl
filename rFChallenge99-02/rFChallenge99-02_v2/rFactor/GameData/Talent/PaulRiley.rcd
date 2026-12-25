@@ -1,0 +1,21 @@
+Paul Riley
+{
+//Driver Info
+  Nationality=Australian
+  DateofBirth=28-03-1988
+  Starts=21
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=92.21
+  Reputation=62.15
+  Courtesy=59.25
+  Composure=17.76
+  Speed=90.06
+  Crash=28.04
+  Recovery=92.53
+  CompletedLaps=88.77
+  MinRacingSkill=63.64
+}

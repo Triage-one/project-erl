@@ -1,0 +1,21 @@
+Tom Milner
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=01-28-1986
+  Starts=16
+  Poles=0
+  Wins=0
+  DriverChampionships=0
+ 
+//Driver Stats
+  Aggression=80.00
+  Reputation=85.00
+  Courtesy=75.00
+  Composure=98.00
+  Speed=98.00
+  Crash=6.82
+  Recovery=99.50
+  CompletedLaps=93.00
+  MinRacingSkill=99.00
+}

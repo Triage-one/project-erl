@@ -1,0 +1,21 @@
+Hans Ortelli
+{
+//Driver Info
+  Nationality=Swiss
+  DateofBirth=16-05-1989
+  Starts=7
+  Poles=1
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=61.00
+  Reputation=15.00
+  Courtesy=14.00
+  Composure=12.50
+  Speed=93.50
+  Crash=7.50
+  Recovery=35.00
+  CompletedLaps=77.50
+  MinRacingSkill=57.00
+}

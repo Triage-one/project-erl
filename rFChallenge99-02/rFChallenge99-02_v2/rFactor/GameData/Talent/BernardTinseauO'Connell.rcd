@@ -1,0 +1,21 @@
+Bernard/Tinseau/O'Connell
+{
+//Driver Info
+  Nationality=French
+  DateofBirth=15-08-1982
+  Starts=100
+  Poles=3
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=92.50
+  Reputation=88.05
+  Courtesy=91.20
+  Composure=90.45
+  Speed=93.08
+  Crash=9.00
+  Recovery=84.50
+  CompletedLaps=79.85
+  MinRacingSkill=97.00
+}

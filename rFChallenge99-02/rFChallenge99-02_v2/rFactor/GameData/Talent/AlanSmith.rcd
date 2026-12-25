@@ -1,0 +1,21 @@
+Alan Smith
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=06-06-1978
+  Starts=20
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=94.34
+  Reputation=72.09
+  Courtesy=50.83
+  Composure=80.25
+  Speed=91.04
+  Crash=25.52
+  Recovery=57.75
+  CompletedLaps=84.28
+  MinRacingSkill=80.35
+}

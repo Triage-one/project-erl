@@ -1,0 +1,21 @@
+Kurt Pierson
+{
+//Driver Info
+  Nationality=Irish
+  DateofBirth=28-09-1984
+  Starts=35
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=86.25
+  Reputation=48.45
+  Courtesy=60.55
+  Composure=65.25
+  Speed=88.71
+  Crash=15.04
+  Recovery=75.27
+  CompletedLaps=87.61
+  MinRacingSkill=85.40
+}

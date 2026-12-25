@@ -1,0 +1,21 @@
+Wendy Lukis
+{
+//Driver Info
+  Nationality=Canadian
+  DateofBirth=19-05-1981
+  Starts=81
+  Poles=1
+  Wins=1
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=75.00
+  Reputation=15.75
+  Courtesy=56.00
+  Composure=60.00
+  Speed=77.25
+  Crash=6.50
+  Recovery=57.50
+  CompletedLaps=91.00
+  MinRacingSkill=83.25
+}

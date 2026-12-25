@@ -1,0 +1,21 @@
+Michael Borda
+{
+//Driver Info
+  Nationality=Australian
+  DateofBirth=02-05-1986
+  Starts=55
+  Poles=1
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=72.50
+  Reputation=65.00
+  Courtesy=83.00
+  Composure=40.00
+  Speed=96.50
+  Crash=12.50
+  Recovery=97.00
+  CompletedLaps=94.00
+  MinRacingSkill=88.00
+}

@@ -1,0 +1,21 @@
+John Wright
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=15-05-1985
+  Starts=24
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=76.34
+  Reputation=52.32
+  Courtesy=86.95
+  Composure=91.56
+  Speed=89.02
+  Crash=5.80
+  Recovery=80.54
+  CompletedLaps=98.20
+  MinRacingSkill=96.45
+}

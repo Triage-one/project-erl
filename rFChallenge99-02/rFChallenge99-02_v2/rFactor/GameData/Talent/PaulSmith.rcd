@@ -1,0 +1,21 @@
+Paul Smith
+{
+//Driver Info
+  Nationality=New Zealander
+  DateofBirth=13-04-1965
+  Starts=55
+  Poles=1
+  Wins=1
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=91.15
+  Reputation=68.35
+  Courtesy=87.54
+  Composure=94.25
+  Speed=90.21
+  Crash=8.29
+  Recovery=75.85
+  CompletedLaps=94.01
+  MinRacingSkill=92.40
+}

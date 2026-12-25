@@ -1,0 +1,21 @@
+Kyle Terting
+{
+//Driver Info
+  Nationality=Swedish
+  DateofBirth=29-05-1980
+  Starts=42
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=89.50
+  Reputation=58.35
+  Courtesy=87.54
+  Composure=77.76
+  Speed=89.56
+  Crash=8.79
+  Recovery=82.25
+  CompletedLaps=94.40
+  MinRacingSkill=86.55
+}

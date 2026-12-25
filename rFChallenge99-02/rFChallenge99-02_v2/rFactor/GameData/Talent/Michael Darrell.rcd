@@ -1,0 +1,21 @@
+Michael Darrell
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=24-04-1986
+  Starts=2
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=88.54
+  Reputation=22.09
+  Courtesy=90.83
+  Composure=95.43
+  Speed=89.84
+  Crash=8.52
+  Recovery=67.46
+  CompletedLaps=90.11
+  MinRacingSkill=91.85
+}

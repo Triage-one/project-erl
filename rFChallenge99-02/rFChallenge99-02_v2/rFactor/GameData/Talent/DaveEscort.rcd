@@ -1,0 +1,21 @@
+Dave Escort
+{
+ //Driver Info
+ Nationality=Danish
+ DateofBirth=06-06-1953
+ Starts=205
+ Poles=11
+ Wins=24
+ DriversChampionships=2
+ 
+//Driver Stats
+  Aggression=60.00
+  Reputation=85.00
+  Courtesy=45.00
+  Composure=98.00
+  Speed=85.50
+  Crash=2.50
+  Recovery=58.50
+  CompletedLaps=95.50
+  MinRacingSkill=95.00
+}

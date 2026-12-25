@@ -1,0 +1,21 @@
+Anna Mink
+{
+//Driver Info
+  Nationality=Japanese
+  DateofBirth=01-12-1985
+  Starts=15
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=53.44
+  Reputation=48.27
+  Courtesy=76.21
+  Composure=71.52
+  Speed=88.71
+  Crash=6.34
+  Recovery=72.27
+  CompletedLaps=90.61
+  MinRacingSkill=89.13
+}

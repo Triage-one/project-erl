@@ -1,0 +1,21 @@
+Alvaro Mendez
+{
+//Driver Info
+  Nationality=Argentinian
+  DateofBirth=18-05-1977
+  Starts=55
+  Poles=0
+  Wins=1
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=78.54
+  Reputation=52.15
+  Courtesy=75.50
+  Composure=91.55
+  Speed=88.70
+  Crash=4.50
+  Recovery=71.75
+  CompletedLaps=96.50
+  MinRacingSkill=95.20
+}

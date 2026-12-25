@@ -1,0 +1,21 @@
+Peter Tomkid
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=15-08-1988
+  Starts=7
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=95.54
+  Reputation=68.75
+  Courtesy=67.45
+  Composure=81.32
+  Speed=90.67
+  Crash=15.04
+  Recovery=70.27
+  CompletedLaps=87.86
+  MinRacingSkill=88.11
+}

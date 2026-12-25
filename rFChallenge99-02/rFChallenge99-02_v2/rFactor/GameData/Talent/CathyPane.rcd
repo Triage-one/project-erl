@@ -1,0 +1,21 @@
+Cathy Pane
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=31-01-1976
+  Starts=41
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=53.78
+  Reputation=22.15
+  Courtesy=93.17
+  Composure=96.48
+  Speed=85.35
+  Crash=2.52
+  Recovery=70.35
+  CompletedLaps=96.92
+  MinRacingSkill=94.13
+}

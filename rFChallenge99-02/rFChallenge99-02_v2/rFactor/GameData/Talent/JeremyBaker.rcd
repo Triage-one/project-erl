@@ -1,0 +1,21 @@
+Jeremy Baker
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=11-09-1978
+  Starts=45
+  Poles=3
+  Wins=5
+  DriversChampionships=1
+
+//Driver Stats
+  Aggression=75.54
+  Reputation=75.50
+  Courtesy=85.45
+  Composure=92.42
+  Speed=91.50
+  Crash=7.52
+  Recovery=80.57
+  CompletedLaps=96.45
+  MinRacingSkill=92.35
+}

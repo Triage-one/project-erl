@@ -1,0 +1,21 @@
+Velay/Boullion/Kaufmann
+{
+//Driver Info
+  Nationality=French
+  DateofBirth=15-08-1982
+  Starts=100
+  Poles=3
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=93.00
+  Reputation=88.00
+  Courtesy=91.40
+  Composure=96.75
+  Speed=93.01
+  Crash=7.60
+  Recovery=77.60
+  CompletedLaps=85.55
+  MinRacingSkill=96.00
+}

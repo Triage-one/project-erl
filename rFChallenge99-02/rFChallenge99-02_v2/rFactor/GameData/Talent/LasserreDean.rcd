@@ -1,0 +1,21 @@
+Lasserre/Dean
+{
+//Driver Info
+  Nationality=British
+  DateofBirth=14-07-1980
+  Starts=200
+  Poles=5
+  Wins=10
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=94.76
+  Reputation=98.45
+  Courtesy=96.25
+  Composure=97.42
+  Speed=93.02
+  Crash=6.04
+  Recovery=75.21
+  CompletedLaps=96.32
+  MinRacingSkill=96.20
+}

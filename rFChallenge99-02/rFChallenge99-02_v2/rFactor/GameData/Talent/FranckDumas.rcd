@@ -1,0 +1,21 @@
+Franck Dumas
+{
+//Driver Info
+  Nationality=French
+  DateofBirth=23-11-1970
+  Starts=142
+  Poles=6
+  Wins=5
+  DriversChampionships=1
+
+//Driver Stats
+  Aggression=68.54
+  Reputation=72.09
+  Courtesy=85.83
+  Composure=89.52
+  Speed=91.54
+  Crash=4.66
+  Recovery=27.63
+  CompletedLaps=93.37
+  MinRacingSkill=87.35
+}

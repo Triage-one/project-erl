@@ -1,0 +1,21 @@
+Johan Ragnarsson
+{
+ //Driver Info
+ Nationality=Swedish
+ DateofBirth=06-06-1979
+ Starts=20
+ Poles=1
+ Wins=0
+ DriversChampionships=0
+ 
+//Driver Stats
+  Aggression=72.50
+  Reputation=60.00
+  Courtesy=75.50
+  Composure=42.50
+  Speed=88.90
+  Crash=5.50
+  Recovery=58.90
+  CompletedLaps=93.00
+  MinRacingSkill=80.64
+}

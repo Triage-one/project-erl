@@ -1,0 +1,21 @@
+Patrick Thompson
+{
+//Driver Info
+  Nationality=Irish
+  DateofBirth=14-07-1961
+  Starts=290
+  Poles=17
+  Wins=22
+  DriversChampionships=2
+
+//Driver Stats
+  Aggression=92.76
+  Reputation=98.45
+  Courtesy=96.25
+  Composure=98.42
+  Speed=91.02
+  Crash=4.04
+  Recovery=75.21
+  CompletedLaps=98.32
+  MinRacingSkill=95.20
+}

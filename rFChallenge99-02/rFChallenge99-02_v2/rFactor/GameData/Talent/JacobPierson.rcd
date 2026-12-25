@@ -1,0 +1,21 @@
+Jacob Pierson
+{
+//Driver Info
+  Nationality=Irish
+  DateofBirth=05-05-1982
+  Starts=44
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=80.00
+  Reputation=77.25
+  Courtesy=35.67
+  Composure=51.32
+  Speed=85.91
+  Crash=23.04
+  Recovery=65.27
+  CompletedLaps=81.47
+  MinRacingSkill=84.65
+}

@@ -1,0 +1,21 @@
+Joe Gibson
+{
+//Driver Info
+  Nationality=American
+  DateofBirth=03-02-1975
+  Starts=80
+  Poles=0
+  Wins=0
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=86.50
+  Reputation=50.60
+  Courtesy=72.32
+  Composure=72.25
+  Speed=90.35
+  Crash=5.04
+  Recovery=58.54
+  CompletedLaps=92.15
+  MinRacingSkill=86.00
+}

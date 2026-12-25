@@ -1,0 +1,21 @@
+Adrian Smith
+{
+//Driver Info
+  Nationality=Australian
+  DateofBirth=24-09-1986
+  Starts=30
+  Poles=0
+  Wins=2
+  DriversChampionships=0
+
+//Driver Stats
+  Aggression=90.11
+  Reputation=69.57
+  Courtesy=89.52
+  Composure=95.05
+  Speed=90.25
+  Crash=9.24
+  Recovery=80.13
+  CompletedLaps=93.30
+  MinRacingSkill=92.35
+}
