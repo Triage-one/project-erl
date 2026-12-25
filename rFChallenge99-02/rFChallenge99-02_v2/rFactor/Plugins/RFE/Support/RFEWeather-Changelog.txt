@@ -1,0 +1,97 @@
+RFEWeather version 0.122
+- Fixed a bug on clients joining a random weather session (overwritting the weather.txt file).
+- added weather info to network broadcast (see doc).
+
+0.121 Changelog
+- Fixed and improved the random weather generation.
+
+0.120 Changelog
+- Improved Realtime Weather interface following hectorzin ideas and advices.
+
+0.119 Changelog
+- Included realtime weather interface.
+- Fixed blinking drying line on race paths realtime update.
+
+0.118 Changelog
+- Updated to work with Windows 8.x
+- Fixed a security attribute on injected code causing crash on Windows Server 2012
+
+0.117 Changelog
+- Fixed a bug that corrupts the memory when writting the wind to the internals plugins.
+- Fast line groove gets cleaned because of rain.
+
+0.116 Changelog
+- Fixed "multi weather" option on clients. rfactor protected this entry by setting 0 or 1.
+- Fixed networking code to allow rfe plugin stacking.
+
+0.115 Changelog
+- Fixed damp factors
+- Removed a bug in scripted mode for clients overflowing ambient values.
+
+0.114 Changelog
+- fixed a bug identifying PLR pointers.
+- added control error checking on multiplayer.
+
+0.113 Changelog
+- Overall code review and performance improvement.
+
+0.112 Changelog
+- additional error checking on offsets fingerprinting.
+- removed unused startup code.
+
+0.111  Changelog
+- Removed vc++ redistributable dependency.
+- Updated to work with rfactor 1255g.
+- Reenabled cloud movements.
+- Added more error checking.
+
+0.110 Changelog
+- Added random weather constrains parameters to the ini file.
+- Temporary set wind intensity to zero.
+
+0.109 Changelog
+- Fix for random DQ messages.
+
+0.108 Changelog
+
+- Added update checks at plugin startup.
+- AIW::RainyDarkness limited by plugin because of lights-reflections issue.
+- Added transparency for sunny cloud map.
+- Added special skid* materials cleaning by rain.
+- Added transparency based on offpathwetness.
+- Added wind information to ScoringInfoV2 structure, plugins now can read wind parameters using mInfo.Wind structure in UpdateScoring().
+- Added wind for cloud movement. Currently Wind HAS NO ANY physic effects and is randomized at the start of session.
+
+0.107 Changelog
+
+- Added ambient light changes based on rainyDarkness parameter.
+- Added rain volumen for both cockpit and track cameras to configuration.
+- Rain wav files must be located in %SOUNDSFOLDER%\Ambient\RFE\
+- Added current sound system.
+- Fixed dedicated "Nice" conditions preset for scripted sessions.
+- Fixed a bug on rfactor.exe when sending visual settings while joining a session.
+
+0.106 Changelog
+- Added Special FX and Shadows Settings minimum settings check.
+- Added Plugin minimum version check.
+- Added randomization for scripted sessions: Random, Season and Scripted.
+- Fix for initial conditions on scripted sessions 
+
+0.105 Changelog
+- Added search for a weather script named as the SCN file in the scripts folder. If no script is found with the tracks name (SCN file name) the default script is loaded.
+
+0.104 Changelog
+- Added custom damping parameter modifiers. 
+
+0.103 Changelog
+- Additional ambient system's bug patches applied. 
+
+0.102 Changelog
+- Fixed weather modes, now random generates random scripts, season reads weather information from the GDB file and Scripted looks for a 'Plugins\RFE\Scripts\weather\default.wet' script.
+
+0.101 Changelog
+- Added a new option in the weather selection widgets for 'Scripted' mode.
+
+0.100 changelog
+- First testing version, all weather widgets included, default options enabled.
+- New weather default options available in the rfeweather.ini configuration file.

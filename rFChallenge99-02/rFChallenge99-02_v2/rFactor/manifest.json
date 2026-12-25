@@ -1,0 +1,4211 @@
+{
+  "schemaVersion": 1,
+  "modId": "F1_Challenge-2.1.0",
+  "generatedUtc": "2026-12-22T17:42:34.6313383+00:00",
+  "signerKeyId": "09992f20149e94ca",
+  "policy": {
+    "requireX86": true,
+    "allowLargeAddressAware": false,
+    "rootDllAllowlist": [
+      "binkw32.dll",
+      "d3d8.dll",
+      "d3d9.dll",
+      "dsetup.dll",
+      "dxgi.dll",
+      "libmysql.dll",
+      "mss32.dll"
+    ],
+    "ignoredPluginLogPrefixes": [
+      "Plugins/RFE/Log/"
+    ],
+    "allowedPluginLogExtensions": [
+      ".txt",
+      ".log"
+    ],
+    "ignoredPluginRuntimeFiles": [
+      "Plugins/RFE/Config/rfeweather.ini",
+      "Plugins/RFE/Scripts/Weather/realtime.ini"
+    ]
+  },
+  "entries": [
+    {
+      "relativePath": "binkw32.dll",
+      "sha256": "1081a63d08c085f0aa027e0d2d3fa9eca3b33fa3403a2a6d333f277dbea91907",
+      "sizeBytes": 193024,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "d3d8.dll",
+      "sha256": "617459c8d1239f98687f8157bdaec85738ee4699885ed7d1ff13deb32609c759",
+      "sizeBytes": 1658894,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "d3d9.dll",
+      "sha256": "00bc142e98ddad1e334a4d88fa630038e092b0758b3d79e295172b181a4c772d",
+      "sizeBytes": 4460558,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "dsetup.dll",
+      "sha256": "22d45921e8c238219fdda28b4fc836dc1a026fc160f45d0c452b414483fe421c",
+      "sizeBytes": 74448,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "dxgi.dll",
+      "sha256": "67d7ca4a4f8f66baabd381c73b52a8e85870083e868ed474a4bc58b7da486883",
+      "sizeBytes": 3137550,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Commentary/CommentaryEnglish-USA.ini",
+      "sha256": "73570d9440af8dfa4034a5b349cfc5410b062840c4ad0f25f747d59d35e469a3",
+      "sizeBytes": 21469,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.AIW",
+      "sha256": "46da3b52809ea7ed15efc6ee34226e69ab664c3cca8b952066216d14024fd2a2",
+      "sizeBytes": 651624,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.cam",
+      "sha256": "024dea6af8ad8db39892cf163ba07d743ac9c3d0f9d4132c5f58207fa4bb3cfa",
+      "sizeBytes": 4716,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.gdb",
+      "sha256": "259fa5264c6d86d00335486bb94fa3a5410925d9389681f2476621ef3f6ee614",
+      "sizeBytes": 2055,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.scn",
+      "sha256": "e71884b8d04a18bcf563b0275f8fec199fb921e88cc518528c9e9d1ab85e843a",
+      "sizeBytes": 97129,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.tdf",
+      "sha256": "0c22bc6bdda0371dd9eafe7669aa31a3732e202e0dc58f633c8ee6d1be201a78",
+      "sizeBytes": 13316,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.aiw",
+      "sha256": "46da3b52809ea7ed15efc6ee34226e69ab664c3cca8b952066216d14024fd2a2",
+      "sizeBytes": 651624,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.cam",
+      "sha256": "024dea6af8ad8db39892cf163ba07d743ac9c3d0f9d4132c5f58207fa4bb3cfa",
+      "sizeBytes": 4716,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.gdb",
+      "sha256": "9b33a10d149eaa56660f283727c1a526f959fe28792356757109093c05363d31",
+      "sizeBytes": 2071,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.scn",
+      "sha256": "6dc981702498c013802b192358382ae337cac10af2dc9a41158494ca36e6da11",
+      "sizeBytes": 97173,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.tdf",
+      "sha256": "0c22bc6bdda0371dd9eafe7669aa31a3732e202e0dc58f633c8ee6d1be201a78",
+      "sizeBytes": 13316,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.AIW",
+      "sha256": "707403485ab80bf68afe38807961aa700a844c6310c557cd418238c6e2af4ae2",
+      "sizeBytes": 551450,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.cam",
+      "sha256": "1a2dd36c5eb10e466c88ce09678c2c392530bc877ff471c7751086dad5419401",
+      "sizeBytes": 5642,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.gdb",
+      "sha256": "363a21775e7c9ac75e736bc729cb365fae33f6a3ddb098215bd8063987f867b5",
+      "sizeBytes": 2029,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.scn",
+      "sha256": "4a384f1fbb598a351dac6b25bc66a825c01e4ca79f2f8c49e8556f206eb7ccaa",
+      "sizeBytes": 72486,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.tdf",
+      "sha256": "63e8e605223ee998a3f938fad3a3f40c902a7acf38108587be49d5661071f7cf",
+      "sizeBytes": 15084,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.aiw",
+      "sha256": "707403485ab80bf68afe38807961aa700a844c6310c557cd418238c6e2af4ae2",
+      "sizeBytes": 551450,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.cam",
+      "sha256": "1a2dd36c5eb10e466c88ce09678c2c392530bc877ff471c7751086dad5419401",
+      "sizeBytes": 5642,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.gdb",
+      "sha256": "40a708f0ce9f8472e1413a37fc75ed7c13a9c7bf4d1257bb7808e3a6d2a7490c",
+      "sizeBytes": 2045,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.scn",
+      "sha256": "bc623431e6655b94f40fff6e52273a349933eeba2049e5ec3987de6786d2f88d",
+      "sizeBytes": 72522,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.tdf",
+      "sha256": "5f9c1674af486afb5fecf7893b10e16f25197b4c2fcf2affdd9273c1fea283d0",
+      "sizeBytes": 15082,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.AIW",
+      "sha256": "28821f69fa2c8fbd219c670a98b39eb064bc94928f4ae3b42bc0b2a0234e87de",
+      "sizeBytes": 819065,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.cam",
+      "sha256": "bea4e9fdf37a92e4c8fbc27fc3ad7a3851933b566b9cc559a114deab42d21469",
+      "sizeBytes": 12962,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.gdb",
+      "sha256": "35b989f9e6f8e05cccccb3a3dfb2468b7feb11dbbffd7f9cfb13caa7aab21327",
+      "sizeBytes": 2046,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.scn",
+      "sha256": "6732cf2e3846dde1315d0bfd6d08329faa5403c89b7c4577b8182edd3ced34d0",
+      "sizeBytes": 80472,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.tdf",
+      "sha256": "b19130371a85cf398d08e80b3ff9f662b741459323fb02ec7d865c2a2ba70e68",
+      "sizeBytes": 14620,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.aiw",
+      "sha256": "28821f69fa2c8fbd219c670a98b39eb064bc94928f4ae3b42bc0b2a0234e87de",
+      "sizeBytes": 819065,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.cam",
+      "sha256": "bea4e9fdf37a92e4c8fbc27fc3ad7a3851933b566b9cc559a114deab42d21469",
+      "sizeBytes": 12962,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.gdb",
+      "sha256": "8cc9276ccd964a31fa236b9b51830ed8a6f3ad56aa34cf25618fd848e006a23f",
+      "sizeBytes": 2063,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.scn",
+      "sha256": "66dbad2999e10fe6cf53d49cda7bd3e2fabdf6c0bce801189e027a31fc028d39",
+      "sizeBytes": 80504,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.tdf",
+      "sha256": "f238bba7b3d3d21475850f015f99a15dc060e34ccfa0fc3e964a83a3b6a1199f",
+      "sizeBytes": 14616,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.AIW",
+      "sha256": "33e908eb36d2cf8d91d59909ab8ec20d0ce7cf52aabda27978345428ed306734",
+      "sizeBytes": 560439,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.cam",
+      "sha256": "9eea272291c4e4183276c1778ae41813e24796d33af11de6b988d1c23c8c3681",
+      "sizeBytes": 34194,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.gdb",
+      "sha256": "2fb5986e630b3e8a758f585d71bdb9a099699d5c199591685505512043598673",
+      "sizeBytes": 2140,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.scn",
+      "sha256": "80bd9beae573b60940719617573f412c343d31d43c10512198af8c0f9a3e4130",
+      "sizeBytes": 69989,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.tdf",
+      "sha256": "fc165920f6c9e0e0b7e2014d1584948c0a51c0ee43461c68287df66fb3181a76",
+      "sizeBytes": 14443,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.aiw",
+      "sha256": "33e908eb36d2cf8d91d59909ab8ec20d0ce7cf52aabda27978345428ed306734",
+      "sizeBytes": 560439,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.cam",
+      "sha256": "9eea272291c4e4183276c1778ae41813e24796d33af11de6b988d1c23c8c3681",
+      "sizeBytes": 34194,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.gdb",
+      "sha256": "f0933e79378679b2c5ba36f5b1ec8469728bc90156aa93f05888a3721590f80b",
+      "sizeBytes": 2157,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.scn",
+      "sha256": "134de04674c13af9930d1fc2b325691c71fb52a56ffb41e67d03de449688deec",
+      "sizeBytes": 70025,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.tdf",
+      "sha256": "4ceebd7659ffa63d5c74bd1506a88253f56402684723827635d83c5f3cde6023",
+      "sizeBytes": 14440,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo98.AIW",
+      "sha256": "e331ea622fe93bb4c2ffaa1caf4da7d0249390a5843be30bf2b963639adc33ae",
+      "sizeBytes": 423640,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo98.cam",
+      "sha256": "01402c249253317ba76d97c22cc088d76780250587c668779660b7afe9e89e27",
+      "sizeBytes": 6175,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo98.gdb",
+      "sha256": "dc1bc4811631483634e3b5c009aaa710b4992983c12babad368e4f1a17fd6f89",
+      "sizeBytes": 2114,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo98.scn",
+      "sha256": "1a6da7d0fbe51793cd2e4e41f250ed85c9cd8d887fac040b708fab9c9fc25a8a",
+      "sizeBytes": 79358,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo_1998.tdf",
+      "sha256": "141d9b0ae4a8eaa326321a2a087637c52c8868fccc8b067995359513dc32198b",
+      "sizeBytes": 14178,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.aiw",
+      "sha256": "e331ea622fe93bb4c2ffaa1caf4da7d0249390a5843be30bf2b963639adc33ae",
+      "sizeBytes": 423640,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.cam",
+      "sha256": "01402c249253317ba76d97c22cc088d76780250587c668779660b7afe9e89e27",
+      "sizeBytes": 6175,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.gdb",
+      "sha256": "fd258a6fa5be9d4c40c208d2dea14ff5e57b71e649c5e99454fb91c364dfde05",
+      "sizeBytes": 2127,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.scn",
+      "sha256": "f00cc1233b8ba43397faac14f79673b778c3173cd599e59a255fcf28c66565cf",
+      "sizeBytes": 79394,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.tdf",
+      "sha256": "3a1b04d4f808478e3c9d976aa8a2ae44a03f39926e47d78c843fb467bb3d8ee0",
+      "sizeBytes": 14176,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours98.AIW",
+      "sha256": "dccaec2f86f11cee9d843a31676a72d1c3bb975f929f11234bbd220e4092198b",
+      "sizeBytes": 529384,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours98.cam",
+      "sha256": "30f3bfacc16736cb196a3ea4eee2fb903d20656fa201b4a89ed3634f74cf82ae",
+      "sizeBytes": 6354,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours98.gdb",
+      "sha256": "83e9fb243dc0179cd99fe1f3adf2b98e48a3dc7476acd280629f898bac838d5c",
+      "sizeBytes": 2096,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours98.scn",
+      "sha256": "19042294b374c3451c92d0463edfc375d2916be7e1aefeb2775bd5fd5ae50f1d",
+      "sizeBytes": 44241,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours_1998.tdf",
+      "sha256": "a4795442018fd71b8eb4a0ee98b9b5ef86c60dc6905e478af702dda79ff6035c",
+      "sizeBytes": 13467,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.aiw",
+      "sha256": "dccaec2f86f11cee9d843a31676a72d1c3bb975f929f11234bbd220e4092198b",
+      "sizeBytes": 529384,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.cam",
+      "sha256": "30f3bfacc16736cb196a3ea4eee2fb903d20656fa201b4a89ed3634f74cf82ae",
+      "sizeBytes": 6354,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.gdb",
+      "sha256": "f72bdf028a7d121dec697be3916134f1901141d153a1f67e931e24aa14d0c08d",
+      "sizeBytes": 2110,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.scn",
+      "sha256": "948905353a3d217b3db85df81af4f55eaf01d2bd8a435eab376a5c0d15698aaa",
+      "sizeBytes": 44277,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.tdf",
+      "sha256": "ea99d8b8ae2af1ab5d7e1d2d4169f7220111059788d2c4824ddbde8fd87fe36a",
+      "sizeBytes": 13465,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring98.AIW",
+      "sha256": "2bdc93e9bc7d748578b8ac9393598c4fa3c080c6e68d57fd85ca2a0c8cdb9789",
+      "sizeBytes": 523923,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring98.cam",
+      "sha256": "4d6a533582e6430e5a787be13ea266ddfc90074e099b79700a99d8ace4039f4a",
+      "sizeBytes": 4931,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring98.gdb",
+      "sha256": "99b85c7cc55a63cae36e1b4299718d343cd649a91ca90ea33d0ca9bd8fcbf64d",
+      "sizeBytes": 2098,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring98.SCN",
+      "sha256": "b8741844f24f996167d0cb2aa5b746a974e488352888a560116f479b19f1189b",
+      "sizeBytes": 520723,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring_1998.tdf",
+      "sha256": "72c61c4f0d5e5c7fddc4a2884c1a1d9081575be8ac6981fbfdcba48668c494ec",
+      "sizeBytes": 13445,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.aiw",
+      "sha256": "2bdc93e9bc7d748578b8ac9393598c4fa3c080c6e68d57fd85ca2a0c8cdb9789",
+      "sizeBytes": 523923,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.cam",
+      "sha256": "4d6a533582e6430e5a787be13ea266ddfc90074e099b79700a99d8ace4039f4a",
+      "sizeBytes": 4931,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.gdb",
+      "sha256": "d6e6d8591b1bf14d047e95390a97ca3c6a526c0a621757fd6d6c2586d6754f13",
+      "sizeBytes": 2112,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.scn",
+      "sha256": "174b6bbb7fc5ab2c8fe269cf5c59d3b7202a996520641ca9bf3b9a80a9bd205c",
+      "sizeBytes": 520760,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.tdf",
+      "sha256": "3e2a463da0bb0213c5fbd9dc79b4a39dc69619346fa10d56e75ba6b0841f74b0",
+      "sizeBytes": 13443,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.AIW",
+      "sha256": "bdeb048ba581f8d38760c93316cbc76ce3e153f4fc0df52182097fa44d788a35",
+      "sizeBytes": 731027,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.cam",
+      "sha256": "82c41debd2859bcb15094199f771601fa8ad4cd151bfd13ab34f959206ea9e27",
+      "sizeBytes": 6323,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.gdb",
+      "sha256": "c9a8d663054947c9ec172df3b19e231da0afce3f250c2f0315846e975eecfbb7",
+      "sizeBytes": 3067,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.SCN",
+      "sha256": "6e0dff2d879531cb78db2b0d683e5ee7b0b590a906e36b7774d2ec64227fd039",
+      "sizeBytes": 84389,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.tdf",
+      "sha256": "37139dff0901645fe4c1e45df2ba9f372dc9356fa55bc4c252d96ab47c335c45",
+      "sizeBytes": 17135,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.aiw",
+      "sha256": "bdeb048ba581f8d38760c93316cbc76ce3e153f4fc0df52182097fa44d788a35",
+      "sizeBytes": 731027,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.cam",
+      "sha256": "82c41debd2859bcb15094199f771601fa8ad4cd151bfd13ab34f959206ea9e27",
+      "sizeBytes": 6323,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.gdb",
+      "sha256": "b76165075d04b02e7e4a0dc2577e44bbf4b8696e374c0bc58df45bd34cddafe7",
+      "sizeBytes": 3049,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.scn",
+      "sha256": "aa8bc2ee378011cb5cfcad925a3ad0395159487df99428af720cb4c957a5c175",
+      "sizeBytes": 84420,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.tdf",
+      "sha256": "01ba3719d0818271a9c16456a21b0c59bbcb1708a209c55cc8269c7d170de20d",
+      "sizeBytes": 17129,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka98.AIW",
+      "sha256": "e82837009cdec8e2ba2d9fdba813d1f0e4b45513520d5ca58a0ae8f9858cd2c5",
+      "sizeBytes": 802871,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka98.cam",
+      "sha256": "fbf44c98383a8ba1505a1ebdae1f52b24a285324ed352d3c5fc9d9c6d3f8f70e",
+      "sizeBytes": 6467,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka98.gdb",
+      "sha256": "e736deab31c455e91253a4df6430a4840374acf03ea6bba3afb25bc21e8b7dab",
+      "sizeBytes": 2071,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka98.scn",
+      "sha256": "84995372e6d3e61d459a8a559df64ff430223f12126473bc5a299b3fdea0ae1c",
+      "sizeBytes": 517633,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka_1998.tdf",
+      "sha256": "dc73423a586f42e65615b9a637f71ec6d7af5ac889ae784cd1ab9f3fccf4c471",
+      "sizeBytes": 29697,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.aiw",
+      "sha256": "e82837009cdec8e2ba2d9fdba813d1f0e4b45513520d5ca58a0ae8f9858cd2c5",
+      "sizeBytes": 802871,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.cam",
+      "sha256": "fbf44c98383a8ba1505a1ebdae1f52b24a285324ed352d3c5fc9d9c6d3f8f70e",
+      "sizeBytes": 6467,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.gdb",
+      "sha256": "c23f8b071d514890fe88a54267a34e144b599daa0b8ab56c266c15b2cf297ab0",
+      "sizeBytes": 2085,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.scn",
+      "sha256": "31654c91a632c53c2275ade41b5f008f595a3c5149cd43702a9c0e35bd275810",
+      "sizeBytes": 517665,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.tdf",
+      "sha256": "967b3009b9c3d9b816a7106d89d917bd2ae0fde194ff67f6cc74b6083bc6c9f5",
+      "sizeBytes": 29684,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.AIW",
+      "sha256": "421a32aebcada33b49a912e515a194026b790aeea28110f47c2b26bdd2d425f1",
+      "sizeBytes": 733699,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.cam",
+      "sha256": "e92b073a8972d9c58c78bcfa7edc88c21d2a64a6de6e6b16dc490431b0f79bfc",
+      "sizeBytes": 16731,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.gdb",
+      "sha256": "2b7ce3255b84c1855b828e7e47eb8d10a96f6829a39a0317ebc2ecc0d4e08560",
+      "sizeBytes": 2148,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.SCN",
+      "sha256": "b855eecf6d7ab048ce012cd4f0a408b500777729839f1b47d8312dea9ec53cac",
+      "sizeBytes": 59572,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.tdf",
+      "sha256": "a74aa98900773effeeafcf2de01dc9e77cf7722929cc5fa509bcd0e5c3917f2e",
+      "sizeBytes": 14474,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.aiw",
+      "sha256": "421a32aebcada33b49a912e515a194026b790aeea28110f47c2b26bdd2d425f1",
+      "sizeBytes": 733699,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.cam",
+      "sha256": "e92b073a8972d9c58c78bcfa7edc88c21d2a64a6de6e6b16dc490431b0f79bfc",
+      "sizeBytes": 16731,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.gdb",
+      "sha256": "aa3816506008a9e7842a689580a055a32f564c218e8aa0be8a05d8c03405cf70",
+      "sizeBytes": 2163,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.scn",
+      "sha256": "ac852b4bdaeb3be82e704876d3e6a8b9101276ba8ccfbe3d7cf229c83985bc42",
+      "sizeBytes": 59616,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.tdf",
+      "sha256": "dffd5ebe405521472b6576b9f411ce7705326a96dd609b0c9e988a25ca6eeb1f",
+      "sizeBytes": 14472,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.AIW",
+      "sha256": "454334b8917944c800bb03e0e26f3e5422e23cca7675a657f357a2cdabdde3e3",
+      "sizeBytes": 954647,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.cam",
+      "sha256": "006c0b95002fd95d413a815167b6c8f9531a78e4d42d6e7970eee4a6c6a04cfa",
+      "sizeBytes": 11380,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.gdb",
+      "sha256": "00549f2f72d9c89d11e3cc781b4ceafaca3cfccefce561e6548c55fc98ab3f4e",
+      "sizeBytes": 2277,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.scn",
+      "sha256": "e8973bb0e26703c1840751d5705c7aa739e87299b551ba8b2cc2761c451f5c1d",
+      "sizeBytes": 635274,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.tdf",
+      "sha256": "6fd12fa822a4b6af5b14fb3ad213d07078d4f9190bdd42974ccabda09850b136",
+      "sizeBytes": 13176,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.aiw",
+      "sha256": "454334b8917944c800bb03e0e26f3e5422e23cca7675a657f357a2cdabdde3e3",
+      "sizeBytes": 954647,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.cam",
+      "sha256": "006c0b95002fd95d413a815167b6c8f9531a78e4d42d6e7970eee4a6c6a04cfa",
+      "sizeBytes": 11380,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.gdb",
+      "sha256": "1fa467e815491ff861e82fc1e5df85b4fee8eace2e19a28fe0abc47c97593878",
+      "sizeBytes": 2294,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.scn",
+      "sha256": "66ee6a191d58804c0947cca5f34a55759dd3f4ce357864700bf9a630b6ba3c70",
+      "sizeBytes": 635318,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.tdf",
+      "sha256": "bebe9e89af8696fab4a149c14ee04e1b0275cc737d76d1fc34a455ee4429aed6",
+      "sizeBytes": 13174,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.AIW",
+      "sha256": "6c309e448a901f0e30875d32147fce7d62a6bbba86d27e5d7c7b307f9479c573",
+      "sizeBytes": 639225,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.cam",
+      "sha256": "2c3f0984c50a2b238eeddfbcba3458cb39c1465d5c1d706f992bfd39b8462781",
+      "sizeBytes": 9619,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.gdb",
+      "sha256": "0e2f008241d531dc8ac0c311a72dbcec8bac2bab4597e27cd0190786638cf735",
+      "sizeBytes": 2787,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.scn",
+      "sha256": "0e5b70aee0d72593f81fddd7a48cf302551d371b9d784e37aa18d7b8ed7d63a3",
+      "sizeBytes": 71791,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.tdf",
+      "sha256": "7372521a92153341377a777639cd036be8dae93ba1ba959464ecbfc011c0c70f",
+      "sizeBytes": 14539,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.aiw",
+      "sha256": "6c309e448a901f0e30875d32147fce7d62a6bbba86d27e5d7c7b307f9479c573",
+      "sizeBytes": 639225,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.cam",
+      "sha256": "2c3f0984c50a2b238eeddfbcba3458cb39c1465d5c1d706f992bfd39b8462781",
+      "sizeBytes": 9619,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.gdb",
+      "sha256": "c1a3b1dc665964229fe094ee29bdb5b80cf7a1279e2b13b0ca41c2bfc9bc1393",
+      "sizeBytes": 2804,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.scn",
+      "sha256": "f8fb44c10330d07982066d72007dc6e86abe6f6485ee90ec140edb45c4dd773a",
+      "sizeBytes": 71839,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.tdf",
+      "sha256": "12bc0efba1ff0c1eaa16b31c341e46928764b050edcac037dfdf4acf3af6c202",
+      "sizeBytes": 14535,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.AIW",
+      "sha256": "29e6eb6f79cc17fd93e199303a2fe824a0a832d6579eb45c2b06c839bf13b3ac",
+      "sizeBytes": 677933,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.cam",
+      "sha256": "171cd1a1382a6bf06d64fefcb08a3d6c9d3ffb253b97ef9297dff2907744bba1",
+      "sizeBytes": 20958,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.gdb",
+      "sha256": "6f4ff831bab6777af99e5966f9b31278958196ff9ba1c3287cfe9ef4ce3257e9",
+      "sizeBytes": 2039,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.scn",
+      "sha256": "85e605edeed7fd428e07aacfe8dfeedfec1e67a03241198c0abcac29b3eb8809",
+      "sizeBytes": 423168,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.tdf",
+      "sha256": "c0daf9c3f977f65ee3f991835df43a82ada1d9beacc9f481c9afe352c1b9a1f1",
+      "sizeBytes": 14261,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.aiw",
+      "sha256": "29e6eb6f79cc17fd93e199303a2fe824a0a832d6579eb45c2b06c839bf13b3ac",
+      "sizeBytes": 677933,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.cam",
+      "sha256": "171cd1a1382a6bf06d64fefcb08a3d6c9d3ffb253b97ef9297dff2907744bba1",
+      "sizeBytes": 20958,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.gdb",
+      "sha256": "7a96d097c53fc3694f13974071784e177568d8f5115b6c8b5235b8bcf92b18a0",
+      "sizeBytes": 2055,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.scn",
+      "sha256": "56a6ecd6d4c8afab882b04aba3dec76f2f1ac131ccd80048dd6c610b49099824",
+      "sizeBytes": 423212,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.tdf",
+      "sha256": "53c4f6e70690e59a59552ca1dfbaaea6e9093bec7855d50d553447906b3166c8",
+      "sizeBytes": 14256,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.aiw",
+      "sha256": "6ac0a62a4f817bb2e632248ea8186456efbbd71eb5921d3e4e5673eba52bf52f",
+      "sizeBytes": 632709,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.cam",
+      "sha256": "8dcf592352cfb548e876224d6dad530edbef72b9898699c4b5bc6789757ba2ac",
+      "sizeBytes": 25737,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.gdb",
+      "sha256": "25aa66093c71419cc14cb3c85104111069804e333059bfdb3157e5ff0a38c871",
+      "sizeBytes": 2912,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.scn",
+      "sha256": "68cf0180dcfc98976bc8599adc4179bb17167ef8b67938133e3427bf916e3a78",
+      "sizeBytes": 195178,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.tdf",
+      "sha256": "def223cb1f52bcf4678dd09f8c895b6bc28a829a469a3a496935e31c5ef965fc",
+      "sizeBytes": 12595,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.aiw",
+      "sha256": "6ac0a62a4f817bb2e632248ea8186456efbbd71eb5921d3e4e5673eba52bf52f",
+      "sizeBytes": 632709,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.cam",
+      "sha256": "8dcf592352cfb548e876224d6dad530edbef72b9898699c4b5bc6789757ba2ac",
+      "sizeBytes": 25737,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.gdb",
+      "sha256": "db8a08009edb2682e3bd854ced9ded83bb70ef8a298f1df87107aa579f79fbb7",
+      "sizeBytes": 2929,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.scn",
+      "sha256": "6f6d9b8fa9931aaf1637f83f02a4cb079ebaf3a6a6f29bdd1a2604fa90829670",
+      "sizeBytes": 195220,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.tdf",
+      "sha256": "d0587bd7416377ded782cc446c51a20f40602c5071433a7f89eb359491cee78f",
+      "sizeBytes": 12591,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.AIW",
+      "sha256": "30502dbbf80efac4811906363e4f121fae6d67d16f8f0b44ffca61b084420825",
+      "sizeBytes": 553030,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.cam",
+      "sha256": "84c2857859843446ddfa05e1618c4c2df695bfdbe845b46a5068aa00a4e99255",
+      "sizeBytes": 7352,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.gdb",
+      "sha256": "4a532d7157f9b9406b9b3180dc0e493e8ffa5d72a5235ff08175b00432a8fceb",
+      "sizeBytes": 2060,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.scn",
+      "sha256": "6ad57fbebe57c00048f5f5eaeeecdb6259fdc069262ad3e05988bb5c2cef9eb4",
+      "sizeBytes": 30541,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.tdf",
+      "sha256": "acfa7f407d85a4ff0d181304fc7c33de7a400bfcc7b2aad08050a3f56cc91897",
+      "sizeBytes": 14784,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.aiw",
+      "sha256": "30502dbbf80efac4811906363e4f121fae6d67d16f8f0b44ffca61b084420825",
+      "sizeBytes": 553030,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.cam",
+      "sha256": "84c2857859843446ddfa05e1618c4c2df695bfdbe845b46a5068aa00a4e99255",
+      "sizeBytes": 7352,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.gdb",
+      "sha256": "f12cd0359a9e7c1d2c108feb5aa3241156d565a24c634f9c3a4bbe351211c450",
+      "sizeBytes": 2077,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.scn",
+      "sha256": "e166df86548247a8ce5e3a1bfcae4e06c341542d696214f20e75af95a524b4f8",
+      "sizeBytes": 30578,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.tdf",
+      "sha256": "11dad38d3c7513071eedcf6a6a7ddd15a752e79c53e247028ae2e30e8be98958",
+      "sizeBytes": 14782,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006.tdf",
+      "sha256": "b7cf400f049015f6503261500d419d72cab393afe0bd887895640407b32c5ca8",
+      "sizeBytes": 10068,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006/Montreal2006.AIW",
+      "sha256": "59e79dae7161292746a2890e7a953396e4b70f924ff0704a4db9ce1bac1089b0",
+      "sizeBytes": 543947,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006/Montreal2006.cam",
+      "sha256": "d2fad7feb8d6b17dbe799af03e16d1d5651a0a75f9849e1b8745fb48fcfdebe9",
+      "sizeBytes": 19402,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006/Montreal2006.gdb",
+      "sha256": "facdf61d7bc13f626fb195d21ec2c3887ccbbf8544e5edf49d5a663031846a22",
+      "sizeBytes": 2168,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006/Montreal2006.SCN",
+      "sha256": "bff6cdc7f032d83df6ea31e5365465fcd9095dc06cb71601679ac68bbb195a01",
+      "sizeBytes": 60613,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.aiw",
+      "sha256": "59e79dae7161292746a2890e7a953396e4b70f924ff0704a4db9ce1bac1089b0",
+      "sizeBytes": 543947,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.cam",
+      "sha256": "d2fad7feb8d6b17dbe799af03e16d1d5651a0a75f9849e1b8745fb48fcfdebe9",
+      "sizeBytes": 19402,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.gdb",
+      "sha256": "cec883a13bd2feec752c67eae39214aa95f7699af6270eaca2de716c611e707b",
+      "sizeBytes": 2147,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.scn",
+      "sha256": "03682b546444e5954420ce4d6fd74fcd51ecbef92b2c41ab0913208ee23b590c",
+      "sizeBytes": 60649,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.tdf",
+      "sha256": "a03d7a21a4ad42b13351cb9a33a1d7d69c0d1b4d042205de472f4419801b63d3",
+      "sizeBytes": 10066,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.AIW",
+      "sha256": "a12fd03da02efe9c2734240e8705f7d3e2a582c0b07689346c0499c44dfc9d68",
+      "sizeBytes": 876202,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.cam",
+      "sha256": "c01552b5cca93576687178c1013f0e75a8f23152fa7a96539019583e33d91042",
+      "sizeBytes": 32177,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.gdb",
+      "sha256": "20ba1703b52b3674434b23340e3f7d98347c0aa3de018fa8377f209bcaab549f",
+      "sizeBytes": 3236,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.SCN",
+      "sha256": "d21ae519c3964dacaeacea6197e1759d0c9bd8ca4c351eb500a923ff63429c10",
+      "sizeBytes": 88016,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.tdf",
+      "sha256": "c7a446aa95d924a462f7423a5f56eedad698aae2576262e7b7a7725888976d60",
+      "sizeBytes": 16425,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.aiw",
+      "sha256": "a12fd03da02efe9c2734240e8705f7d3e2a582c0b07689346c0499c44dfc9d68",
+      "sizeBytes": 876202,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.cam",
+      "sha256": "c01552b5cca93576687178c1013f0e75a8f23152fa7a96539019583e33d91042",
+      "sizeBytes": 32177,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.gdb",
+      "sha256": "3c31e2f5236c2bd9ab64da1752aa3033c7af97ec53e21240d039578f43b9390e",
+      "sizeBytes": 3218,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.scn",
+      "sha256": "60c5d35736cdd884566e4e4de8c7ada9681f5dd0cee216e69b94bddea6de948c",
+      "sizeBytes": 88050,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.tdf",
+      "sha256": "e303d8dca0159f4cf156afdb1f61e8fe000f781b7d6c0dfd066c08c05332b8e0",
+      "sizeBytes": 16420,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006.tdf",
+      "sha256": "cf90b7439c2ea34f2b99d08815b227c9670349bf5cc0024e008086aef0831a6b",
+      "sizeBytes": 14615,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006/Nuerburgring2006.AIW",
+      "sha256": "3df5d2b65af45a4dfad886da2e63eb92b3ba9f79f43e8c42dc3cd7ed4d1919a6",
+      "sizeBytes": 758308,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006/Nuerburgring2006.cam",
+      "sha256": "f90d35e0544031b9a204eb69309a9279639effe166f41be622a5d8a974657a6d",
+      "sizeBytes": 29556,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006/Nuerburgring2006.gdb",
+      "sha256": "ccdc6f21553d28214ad70885a9bd64400d6f4f0d6618245f796a4328d3648cab",
+      "sizeBytes": 3232,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006/Nuerburgring2006.SCN",
+      "sha256": "f5661307c06ae40522719c181e0de067d0591614c47d846726fb73c2bc1adc89",
+      "sizeBytes": 86708,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.aiw",
+      "sha256": "3df5d2b65af45a4dfad886da2e63eb92b3ba9f79f43e8c42dc3cd7ed4d1919a6",
+      "sizeBytes": 758308,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.cam",
+      "sha256": "f90d35e0544031b9a204eb69309a9279639effe166f41be622a5d8a974657a6d",
+      "sizeBytes": 29556,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.gdb",
+      "sha256": "ae68c75043502d55d297c7706b87fd3304d1299865c1eebe042da139438f5454",
+      "sizeBytes": 3211,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.scn",
+      "sha256": "03c021f8d0336700eea2f162b932677b96a12a734d7d56f8ebcf4e63cadde13a",
+      "sizeBytes": 86756,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.tdf",
+      "sha256": "7b55d59da7fea1d202dbbb45200e1585940113b48b67fe56a661395791db5197",
+      "sizeBytes": 14612,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001.tdf",
+      "sha256": "cf90b7439c2ea34f2b99d08815b227c9670349bf5cc0024e008086aef0831a6b",
+      "sizeBytes": 14615,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001/Nurburgring2001.AIW",
+      "sha256": "3c717b1caad303695fc5e12fa53b7790679904bbb4c54c91f1fb32657e439da8",
+      "sizeBytes": 550435,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001/Nurburgring2001.cam",
+      "sha256": "28db2c5c85a206dd2b94ec97e93f197b35ed3443580c77fb472d9b452ca276c7",
+      "sizeBytes": 10016,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001/Nurburgring2001.gdb",
+      "sha256": "a199e625841ee704cd36ba833b4d5aeb209b611fe00582801489f610baf05014",
+      "sizeBytes": 2691,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001/Nurburgring2001.scn",
+      "sha256": "9286fc3cfee4135fa6bd4ab778c85f789617acb2f1f3b539cbca6cb1197cccda",
+      "sizeBytes": 50003,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.aiw",
+      "sha256": "3c717b1caad303695fc5e12fa53b7790679904bbb4c54c91f1fb32657e439da8",
+      "sizeBytes": 550435,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.cam",
+      "sha256": "28db2c5c85a206dd2b94ec97e93f197b35ed3443580c77fb472d9b452ca276c7",
+      "sizeBytes": 10016,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.gdb",
+      "sha256": "c4d937450e3e1768debd6817e329c91920ca8df13e2e8fb25a279379e512b35a",
+      "sizeBytes": 2669,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.scn",
+      "sha256": "80da72cf08947288a762a2ce78f49f0edbc95f3d192c6297e1eced257617ef5b",
+      "sizeBytes": 50049,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.tdf",
+      "sha256": "7b55d59da7fea1d202dbbb45200e1585940113b48b67fe56a661395791db5197",
+      "sizeBytes": 14612,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.AIW",
+      "sha256": "11520d68daa8da5f3bfa33f9aaa9bd2176571d4201e82fe656deab43c3923106",
+      "sizeBytes": 774076,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.cam",
+      "sha256": "edc550d481fb2371eb79169fdeeeee900ff1fcd0d5d94bfa44fde10b5fa05ff2",
+      "sizeBytes": 27422,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.gdb",
+      "sha256": "f9b7909bed6ce196b7efb23e753c814be0901e6171f28fa00e13076d37f63bb1",
+      "sizeBytes": 2066,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.scn",
+      "sha256": "11efc5da47ad69723863cdfc4128e6f3eae2f33c65cceee7f6004356a8864d55",
+      "sizeBytes": 52392,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.tdf",
+      "sha256": "828be8d73eb2301dffeb7f70c00e4f8a1e6bf64d9c269ce52b72e496bd806ea2",
+      "sizeBytes": 10743,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.aiw",
+      "sha256": "11520d68daa8da5f3bfa33f9aaa9bd2176571d4201e82fe656deab43c3923106",
+      "sizeBytes": 774076,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.cam",
+      "sha256": "edc550d481fb2371eb79169fdeeeee900ff1fcd0d5d94bfa44fde10b5fa05ff2",
+      "sizeBytes": 27422,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.gdb",
+      "sha256": "a730703fead367a7b87ef586b9f3d3f7aa08be042095a6c0272dbddfd27f6bcc",
+      "sizeBytes": 2083,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.scn",
+      "sha256": "dce4dd0073fc8e73bde7d601247f22a41a97b72fc6b6ec450a53107e5cb27d88",
+      "sizeBytes": 52428,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.tdf",
+      "sha256": "b1e86a332b71272d38aac9c9650fbdaf9b8a0706669b79a1c00fef0f9fb5ad07",
+      "sizeBytes": 10741,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006.tdf",
+      "sha256": "b3b7d55eba32131091ab7b8bf419b43c2a39866477cfa8fc2ea3576a5c8342b8",
+      "sizeBytes": 14596,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006/Silverstone2006.AIW",
+      "sha256": "ebb254bc3e0bf2d3c0302f0b020a71ef83dba89b0e68582ee3c28ddd56d9c04a",
+      "sizeBytes": 781987,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006/Silverstone2006.cam",
+      "sha256": "a0e4a05c3030543642d8d5f460edcbd309d879358cf7de59b43f95786b7794ec",
+      "sizeBytes": 25923,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006/Silverstone2006.gdb",
+      "sha256": "a0b5fca6ea999e41813f33fb7018d1fa7e542d171f218ac16ffb2c75a7e9087e",
+      "sizeBytes": 3282,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006/Silverstone2006.SCN",
+      "sha256": "470ef6fa8bbf41b87f695907c8fc110596551965ba762dab7370081c8c3cd311",
+      "sizeBytes": 89481,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.aiw",
+      "sha256": "ebb254bc3e0bf2d3c0302f0b020a71ef83dba89b0e68582ee3c28ddd56d9c04a",
+      "sizeBytes": 781987,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.cam",
+      "sha256": "a0e4a05c3030543642d8d5f460edcbd309d879358cf7de59b43f95786b7794ec",
+      "sizeBytes": 25923,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.gdb",
+      "sha256": "76c911d73303b7e3efdeae99fa86560af82e255ab56f36e7f7e642b92192a28a",
+      "sizeBytes": 3261,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.scn",
+      "sha256": "b9df4bf1b8663863e17ee26410ec3cba8a430e09f4230d27a1659280560f95bc",
+      "sizeBytes": 89527,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.tdf",
+      "sha256": "bc10a7ce4b090280a53c604bac6e0983d90a4d30a002ff5a9e8ff367e76fd825",
+      "sizeBytes": 14593,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Locations/terrain.tdf",
+      "sha256": "bf0ad783a3410abb14d6c3e6b47e8187bba6ce5351d88c5a2a7d714423a54c13",
+      "sizeBytes": 13686,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Scripts/pits.mas",
+      "sha256": "52dc137e4a26e0c8eca42aa349f85f58c0470029085ff496a9bb608433b146b7",
+      "sizeBytes": 2016662,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Shared/coreshaders.mas",
+      "sha256": "fb0e566d26178bd0d95e4e513cae7119f8913c50e34a5282a9deb4ab10e6b351",
+      "sizeBytes": 109343,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Talent/Dialog.ini",
+      "sha256": "62041acf616e99c238242d2ca44c7237d9a05c56be84eb717303c3ff5d04e5bd",
+      "sizeBytes": 573,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/cmaps.mas",
+      "sha256": "8d8fefdc69a2020453aa79a9f61857de9c62eb17cde049ea37266a5aac1cb72b",
+      "sizeBytes": 1011017,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/damage.ini",
+      "sha256": "8e04bc3ae85863c8fe30edda1c673ca68f3102af30bf2f6108a40a9576278936",
+      "sizeBytes": 10620,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/default.cam",
+      "sha256": "c791d1797d355e05d92e04f357f1881c3716a570a876f9419afe30a13be6e6e3",
+      "sizeBytes": 6444,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/doublewishbone.pm",
+      "sha256": "197248e2029b55ff742709fed97dc0b445f95398c30faa5e092b9de6992c3f09",
+      "sizeBytes": 5969,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/HeadPhysics.ini",
+      "sha256": "ca9814ab6b0623f2c0233aeb619c1536c16bee56819027856b7e4b7aa31bfeec",
+      "sizeBytes": 2146,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/Multicar.mas",
+      "sha256": "f461bfc092a8fc176d2a3279144ad165c389343f029f13d68c1f43eeb06d71ed",
+      "sizeBytes": 19117,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/MultiplayerVehicle.SCN",
+      "sha256": "ce4d434389133110a0fc82a3a5efc591d8c71af42ad362c65b4e28870011fe74",
+      "sizeBytes": 1255,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC.gen",
+      "sha256": "1e0acd2c303e710a6400fc2d58d8a05a2e213d24159ea14d9aee1fbce9d49358",
+      "sizeBytes": 10953,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC.hdv",
+      "sha256": "d7c75791f631ba1f955b06f2f8bb7fcc57634573493e719f7505c98be0a72d80",
+      "sizeBytes": 25123,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC.mas",
+      "sha256": "e3307741f186bad8c00e0a188a8ea2466ea6f8abf6fdcf3d36e19190559cb54e",
+      "sizeBytes": 2490850,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC.pm",
+      "sha256": "0b75e9e1aa7162a503847e13f7b1c91aae0cdba08b88b81143c98b4f4d8dad27",
+      "sizeBytes": 5179,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC.veh",
+      "sha256": "af21e9dde90a740951dc0fab85f8f84b67605c586e8356bb4382acbef2a824a2",
+      "sizeBytes": 2785,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/Hammer_PC_engine.ini",
+      "sha256": "873117ae81db82b6cb1193a3010f9bb5d080bbe1851f835cd083987a477c263a",
+      "sizeBytes": 3144,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/hammer_PC_gears.ini",
+      "sha256": "9b5f48a8afe4afc826d163811eaf999152411a0efea8f1788ab916642e85a308",
+      "sizeBytes": 902,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/PaceCar/Hammer_PC/hammer_PC_tires_lvl1.tbc",
+      "sha256": "5b9b19035eb9c1e16807db2ccdeeaa293c67adfebedee826145389b5ac4c36ef",
+      "sizeBytes": 9010,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/rFHUD.mas",
+      "sha256": "d2f31408f6863b013ae3d9afba06d3b6cdfa3e2b23095464d0ff5b3234c851a9",
+      "sizeBytes": 80312,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/showroom.mas",
+      "sha256": "ec2db0724a9c27d2fd242e4db0d8580de8570548fabf7587df7639140db3be39",
+      "sizeBytes": 3112607,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/Vview.scn",
+      "sha256": "16f80acca9098e921c1b6eef21cadbf6685f7f702e3f770ab488a3a12188bcc1",
+      "sizeBytes": 1345,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/SRGP/RFACTOR/rft_01.veh",
+      "sha256": "466eee1e788b21261892357ca9aa73b502b3b4517dc3dcb5e942b750eb065973",
+      "sizeBytes": 1816,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/SRGP/RFACTOR/rft_02.veh",
+      "sha256": "b2df674b797392de1bf31464a31f3bbaf36575ae14de7f5956bdbc20930fc15c",
+      "sizeBytes": 1815,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR.hdv",
+      "sha256": "7be3473fb2f8bd1ca15657844902154fc30ef2257763d5e5193d53c2f66d528f",
+      "sizeBytes": 25352,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR.MAS",
+      "sha256": "42c93b36cf0b094c137f8225e2b2658a7b6fe8068f620bd9c48d27e3a05c57bb",
+      "sizeBytes": 3932284,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_cams.cam",
+      "sha256": "4b959d472415f0a6148b651119c327dad0fec9e94cb8db9a3e2f13295cc032f0",
+      "sizeBytes": 5605,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_cockpitinfo.ini",
+      "sha256": "9dbaa1fe2a00fd35ebe02ce12f600c7f024aa6f5cd4785945f6ffe9209f50d89",
+      "sizeBytes": 3902,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_engine.ini",
+      "sha256": "0519560e01bfe8cc7154669dffd889af90208a5f00bd333434d79e1d3369a14d",
+      "sizeBytes": 3271,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Gears.ini",
+      "sha256": "9c2c38ca76203643f1898f7a3532a740d13d1475f4f1384132c09e64d792140b",
+      "sizeBytes": 906,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Spinner.gen",
+      "sha256": "e94466e3fd6340a1b8cc0671bd862281f3b9229f30ddc6ff0e9c9736de9f73aa",
+      "sizeBytes": 7972,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_susp.pm",
+      "sha256": "9f5165adc9833c969da4be1d93921d07957c24ab24f7e83409ac6b0642121f45",
+      "sizeBytes": 6118,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Tires_lvl1.tbc",
+      "sha256": "b7ae251f26d73360f9260b8baa253b90c5957f1e5b50dc10a5aeccd43b6ff4ed",
+      "sizeBytes": 9331,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Tires_lvl2.tbc",
+      "sha256": "dcb83e660b872365a8ed3faae4eee04745cc0dbaaa8cb362c849034e96eb38a6",
+      "sizeBytes": 9330,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Tires_lvl3.tbc",
+      "sha256": "c9e0fa1c7b59cef2753ab30b98e57ed910a1b3c93f5f38959f49eec7cc8471b8",
+      "sizeBytes": 9329,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_upgrades.gen",
+      "sha256": "dbd42144716195e216fb5a2611c49bafacc73471608e292f1d249c9971a40b6f",
+      "sizeBytes": 12691,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "GameData/Vehicles/ZR/ZR_Upgrades.ini",
+      "sha256": "710f77bc349df0cbb6ae14c5bd3bcae54176b8ed48cd3e1fc563fba1f018721e",
+      "sizeBytes": 35282,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "libmysql.dll",
+      "sha256": "1562d61c4dc04525db4202c7770a72c246c6fb7ee7d140da4f29558e12195dca",
+      "sizeBytes": 1163264,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Scripts/pits.mas",
+      "sha256": "4ae15d74df3e1d98f7b864a6212b384130bb589466d260c79f36e2e2d29f4ffe",
+      "sizeBytes": 2014524,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/cmaps.mas",
+      "sha256": "713c8da7ec7127044fd08cbef086604b5f07aa820b1c08ec62f0d1fe23c68093",
+      "sizeBytes": 3368975,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/damage.ini",
+      "sha256": "d571139329f3ab6c7ddae6ce4276cb2da0bb33d79ec00fb112f30e01ad100865",
+      "sizeBytes": 7242,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/default.cam",
+      "sha256": "145fd9cff46ed793aed598d39588973c84a0b07fb7dbb70ec90671fd929370bb",
+      "sizeBytes": 5650,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/default_upgrades.ini",
+      "sha256": "30344cee78c3c7a56ec120b0d80c6b4137e50e974e3b318481dffbefa036df17",
+      "sizeBytes": 3869,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/f1susp.pm",
+      "sha256": "1ff70329a6a76a8cd816dd088974a2b54558eff8f0b30e3051ccfc9260c8eb16",
+      "sizeBytes": 5969,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/gear_ratios.ini",
+      "sha256": "35cc80911d5301207cf32a1fc6687f1aa26431de1e9a96989e35d21035afc7a6",
+      "sizeBytes": 2211,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/HeadPhysics.ini",
+      "sha256": "ff80640f463de15f43819adf0b849fd1777d1473c711ba157ccb791a807ee95a",
+      "sizeBytes": 2157,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/MultiplayerVehicle.SCN",
+      "sha256": "ce4d434389133110a0fc82a3a5efc591d8c71af42ad362c65b4e28870011fe74",
+      "sizeBytes": 1255,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/F2002_SC/F2002.gen",
+      "sha256": "f35276ee6b49f7c27b86310fa2f44db6076120500dd77c705ac0fa1bb56a88b6",
+      "sizeBytes": 2254,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/F2002_SC/F2002.MAS",
+      "sha256": "05483256e6fce670e1fa421ee5818182b610858df41c93800a8e95b3fa03ae9d",
+      "sizeBytes": 1846367,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/F2002_SC/F2002_Medical.veh",
+      "sha256": "e1fcd17a944afa18d7a6ac99b26913244db831d7ff37f358b70d327fb9e02761",
+      "sizeBytes": 1117,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/F2002_SC/F2002_Safety.veh",
+      "sha256": "271c8ad0d81ac5de46d9c7909df5d6e3277ae4d6955418856b4c2b50c6e18130",
+      "sizeBytes": 1113,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety.cam",
+      "sha256": "e58de13c8c7c762123720d2098d839a8e9f76033ec7f9ca9a5477bede129fa5e",
+      "sizeBytes": 6410,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety.gen",
+      "sha256": "3b551dfa78974f4005be8fda5f1b649bafbb6a807d31786ba7190288d0cf473d",
+      "sizeBytes": 18246,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety.hdv",
+      "sha256": "e5759107c9f33a637770c85ecd748af17466d4ea535c6c4a7d511378c882b70d",
+      "sizeBytes": 29382,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety.veh",
+      "sha256": "43471a18d3fd9dcffae8e58e73e2f7d745f228746b18c9be0f864f9875728b21",
+      "sizeBytes": 1865,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_AI.gen",
+      "sha256": "a9bf4eaf55e743456a67037776fc6e48a93f391bb915895f8a6077b4bb25d494",
+      "sizeBytes": 17755,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_AI.veh",
+      "sha256": "da8ac2113dcac6eb4b74d56e8057409875d240cec3a1c10ac558405f6581ff76",
+      "sizeBytes": 628,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Damage.ini",
+      "sha256": "8e04bc3ae85863c8fe30edda1c673ca68f3102af30bf2f6108a40a9576278936",
+      "sizeBytes": 10620,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Engine.ini",
+      "sha256": "c66032161198fa9630da445e738a499e81a8b56793554cf08cda8ddc16f7bc95",
+      "sizeBytes": 3244,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Gears.ini",
+      "sha256": "843d13203579766e3b546462e4da10f82ea03ac568413ca52d00a63dac57dd5a",
+      "sizeBytes": 900,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_PC.MAS",
+      "sha256": "4b590f2dd29872cea1ae287f671518fbc2e83b1d655e07e6363729c4b91eef9f",
+      "sizeBytes": 6861450,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Spinner.gen",
+      "sha256": "389a2bc344b9a1b1a02f356dc9752600162313810d0ce711ba9ead2d86109635",
+      "sizeBytes": 3145,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Susp.pm",
+      "sha256": "29b832221cd6f025cbdbc1133c675c3f0d33d973997f1c7b8d783097314859a0",
+      "sizeBytes": 5821,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_Tires.tbc",
+      "sha256": "4e52b6d143ed76d78317ec7f7c3765a3319801063660d3dc20346f7b6b775d42",
+      "sizeBytes": 9082,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/PaceCar/Safety_upgrades.ini",
+      "sha256": "fe9e530077500bb6235e2b8c7410811e0c8993b671e1323dd0e65f57d11f40cc",
+      "sizeBytes": 759,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/rFHUD.mas",
+      "sha256": "a912ffa4011f05437a1b8da959a7e42c44c7e6bc5475af922d4c642e92761239",
+      "sizeBytes": 98227,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/1999_Bridgestone.tbc",
+      "sha256": "6e64987db2d125382f94cc4ff9b04613f36966f2c569656a2de6dd8b049edc61",
+      "sizeBytes": 16688,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Arrows/1999_Arrows.hdv",
+      "sha256": "bc494fffb45d268c0d41e8e2e273e798adee8fcc7e8e23477a5ff25a5c73459a",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Arrows/1999_arrows14.veh",
+      "sha256": "d703a667d9fed1022e399b7bc02430a726c9a95cc8e9a0e154fce3004548cbe2",
+      "sizeBytes": 2367,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Arrows/1999_arrows15.veh",
+      "sha256": "a38608be24ddec400d505a7b78469d8effbd1a7497d11d77ae0ca1f89172319b",
+      "sizeBytes": 2367,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Arrows/engine.ini",
+      "sha256": "e2d1b723f372e5b9b524ad03806b0df08dfa45bbf8744007b1ba73b9f3692181",
+      "sizeBytes": 3901,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Arrows/Form.mas",
+      "sha256": "da427fdf045ae133ef249557314e21b56f68218941ab59624ff0e8bf9f395718",
+      "sizeBytes": 884038,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/BAR/1999_BAR.hdv",
+      "sha256": "0ddd3cac232239878027f1e950dca0ae6401909aeb7a0693327dcb01dd90d922",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/BAR/1999_bar22.veh",
+      "sha256": "6799055f2ff578908aea1a6d123ec8a9ca8b0ba990f1dffca67006c266e750c5",
+      "sizeBytes": 2412,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/BAR/1999_bar23.veh",
+      "sha256": "0ac1afe41e27743bf18c68821c607149e97cf2434a3d404d51d88e4f2498800d",
+      "sizeBytes": 2397,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/BAR/engine.ini",
+      "sha256": "1640018386e580358343e00ea5cce7f8382244e36de1cd70341ce42b63b85565",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/BAR/Form.mas",
+      "sha256": "b2a2000239527a55b794c09ebca121064d9f56d136c3c321f581192e0a372995",
+      "sizeBytes": 746630,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Benetton/1999_Benetton.hdv",
+      "sha256": "2ee3249af3379668e7ff4ddcd0e8a32fa065a547384604c0e193afb582a2f283",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Benetton/1999_benetton09.veh",
+      "sha256": "492bca98edc87d2cff87b9ad2ad32d256adfbcd93ce01aeea57c3d0437b12849",
+      "sizeBytes": 2422,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Benetton/1999_benetton10.veh",
+      "sha256": "f93734505df2a56022eed0b977de6e260201951ece994ead75c09e6cfc25a679",
+      "sizeBytes": 2405,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Benetton/engine.ini",
+      "sha256": "2ddce95354e2265b6e936737495f56ef982e34f8d8a5a5f00b9afa4696f06594",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Benetton/Form.mas",
+      "sha256": "1a2d6f63c6127251c2a1e25cfebb28f5f51d5cffca9af37556ce274cbe083abb",
+      "sizeBytes": 876618,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/F1_1999_Std.hdv",
+      "sha256": "a8cf56b4477d9c0e0f4d49e1a87536ba80a0b914f89801f962fb5f84afc821f5",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/F1_1999_Std_engine.ini",
+      "sha256": "33069c62b970e5bc84c26fbae6cf10addc3bff20539802be7b9e2bae16798792",
+      "sizeBytes": 3969,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Ferrari/1999_Ferrari.hdv",
+      "sha256": "07f88abec2d755f6e555b5c5c5355ce108e334ea34073eca5b7368e73941c651",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Ferrari/1999_ferrari03.veh",
+      "sha256": "081028291bba1576bca1ad6711c13ce47ed2aeb43999753df532eb5ef4a1d726",
+      "sizeBytes": 2375,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Ferrari/1999_ferrari04.veh",
+      "sha256": "8b410f21b56b159232335f13ac66fe0d0f72224a8e8694db70cea619c02396b3",
+      "sizeBytes": 2365,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Ferrari/engine.ini",
+      "sha256": "84688817b40c99a2e24cd6d8c0ddb1a7bf2d0f1b4c2f754af961d092ea91a4aa",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Ferrari/Form.mas",
+      "sha256": "058b8367b9cfd04e2b3fabe8c591e116a02c1765af73dd7291a55a5ea848511b",
+      "sizeBytes": 883818,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Jordan/1999_Jordan.hdv",
+      "sha256": "2efd2fe28348b3ee3dbd75312e42f2d74b776ca46c77439dc786d0fee1040819",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Jordan/1999_jordan07.veh",
+      "sha256": "38f35104c90ab17465108a1c050d677c7684f87bf9104d833230b02be8b2db86",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Jordan/1999_jordan08.veh",
+      "sha256": "aa82feba863225d29ef7ea6209a6b3bfe0e7f90125fe1600aa2f6a7a4182882f",
+      "sizeBytes": 2411,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Jordan/engine.ini",
+      "sha256": "295ff1f3908869bf1cac5ee1e23a170b5ff9a9657d2f052059a821c47f2db7f6",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Jordan/Form.mas",
+      "sha256": "d6eaa7a27449496147b6f8c451066910ba693a6ee40167c7d8765ad2ae6fa96b",
+      "sizeBytes": 800311,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/McLaren/1999_McLaren.hdv",
+      "sha256": "b211d271598d49df8223491d2bd9176fbf19664fbcdbc087adbe3bad2a82ecc2",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/McLaren/1999_mclaren01.veh",
+      "sha256": "c4a32e474fd39bfac77ab142e146efcd84d9e464bce932bf6ccfd594a85d1917",
+      "sizeBytes": 2390,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/McLaren/1999_mclaren02.veh",
+      "sha256": "1bcebf7713e01dbb3bc80e108ebe879c3c0cbab8dcd302c90279dc959ef64f1f",
+      "sizeBytes": 2395,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/McLaren/engine.ini",
+      "sha256": "1d17de9d96c415a0b1e71bcad9bd7e5d345b19079efda6cc78d0a0305eb4965d",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/McLaren/Form.mas",
+      "sha256": "ed1bd5500fbcf25b2bd12eb072f0a03bec8a025a1f978d44a1f64616ea54fc24",
+      "sizeBytes": 939200,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Minardi/1999_Minardi.hdv",
+      "sha256": "c1abf699427c33cf15546038901eb95006752103386f4035bc0b1dc07ea5fb5a",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Minardi/1999_minardi20.veh",
+      "sha256": "6a593003c0519adbc9991fb431535e369ed254e10749a2b011f819fecf606781",
+      "sizeBytes": 2415,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Minardi/1999_minardi21.veh",
+      "sha256": "c970ae6e8c00571141ca32a259200c18183d4225bdbdd238e58805d624631b7d",
+      "sizeBytes": 2407,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Minardi/engine.ini",
+      "sha256": "91b12664fbc18508dd4bc92e0c7b3f2ecbddcd905eb6207c2014e355566750ba",
+      "sizeBytes": 3901,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Minardi/Form.mas",
+      "sha256": "4c7bda7168fa5bcf7d8be94418fa61783439ffc3a71baec80258f6c0e5bd41c4",
+      "sizeBytes": 904708,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Prost/1999_Prost.hdv",
+      "sha256": "218dbd28c386591b4d42f99b9d36088ef01464f11204efea215e1a5bf9378282",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Prost/1999_prost18.veh",
+      "sha256": "2a02337ddac75fa437204b37d75a694dbb6fe4dcad469e170cf747bc2e831158",
+      "sizeBytes": 2352,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Prost/1999_prost19.veh",
+      "sha256": "ce38d2654f83a754171e4c43e275e6c49f2a37273178e18b1b8670fe6f0215e0",
+      "sizeBytes": 2350,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Prost/engine.ini",
+      "sha256": "5fb78d60b2ff65c7cdd95541e5cb576f03d9e8e06f629412ffa84b2c1cc1fcb3",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Prost/Form.mas",
+      "sha256": "03d0b5c09daafb7f42977f4ba5339c7d89f1df926e9fa8706ce92ddd3934d348",
+      "sizeBytes": 866431,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Sauber/1999_Sauber.hdv",
+      "sha256": "ee60dbed1e914549a56821e640dedbe21a9a750c7c44a34cae99cf12d97bcaef",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Sauber/1999_sauber11.veh",
+      "sha256": "478814e53ebb43eb1df13d8144621719a82cf51f9dc0a137e7ac5bbd72a5dcd8",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Sauber/1999_sauber12.veh",
+      "sha256": "d098d9629324308a58eaf5b69ba18945db916b38e5df5a72d94af73c742fc445",
+      "sizeBytes": 2391,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Sauber/engine.ini",
+      "sha256": "847e85649cc6151a4beadd351f23ff8f7f0b3e79449f403128c27a2a0efddfe0",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Sauber/Form.mas",
+      "sha256": "31aa03ca6b933565f364bcf416100ced4e6456e751eab68a13dc3989f472a791",
+      "sizeBytes": 815232,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Stewart/1999_Stewart.hdv",
+      "sha256": "d395ca1df6594aa4975b79252f3b81e03bfda4dd474ca87fd88dc6fa369b6bd3",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Stewart/1999_stewart16.veh",
+      "sha256": "09f75f66fb2b40385422954f625b8ff8312a897182e2be40b984c6102b2f3b73",
+      "sizeBytes": 2420,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Stewart/1999_stewart17.veh",
+      "sha256": "4768195fe79371d8373dd9683a19d654c9195b3ad461cbb3099cde57dcf386d8",
+      "sizeBytes": 2408,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Stewart/engine.ini",
+      "sha256": "242bd6265b6a9d1b4ec34e5fd957854fa09fe02c762523e515f7dbfab83139a7",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Stewart/Form.mas",
+      "sha256": "29031d523039442647c99c4024bb0198354122655bea5f74f7233d2810237339",
+      "sizeBytes": 844956,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Williams/1999_Williams.hdv",
+      "sha256": "aa1334e8d2531f7208ca970c931829fb5f644ed7c66d424d0a5602908ab2bb5a",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Williams/1999_williams05.veh",
+      "sha256": "3048cc74d71687e70ef58fc0f48a3714d31ccee5e505a5defb459b42205adfc4",
+      "sizeBytes": 2429,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Williams/1999_williams06.veh",
+      "sha256": "7cf643b6a3f4ccb80f6dc553917b2a7af5a21bd3d1dc5da710f1f8f6f3eb52d8",
+      "sizeBytes": 2428,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Williams/engine.ini",
+      "sha256": "b8d68a2f81cf3f7f951ecc66755c677909ce8a442ff4e5c9c85afc3b68a14c92",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/1999/Williams/Form.mas",
+      "sha256": "97fd188a1908c0373986c8776fbe63889fc866292dac78977d17e78670d91b67",
+      "sizeBytes": 786701,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/2000_Bridgestone.tbc",
+      "sha256": "1ca0f7d7826c8debe42a6803d7860f3bff2848c5358de76a2db07d0c84d35f9c",
+      "sizeBytes": 16688,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Arrows/2000_Arrows.hdv",
+      "sha256": "061b4a960014211faa5908b33eaa9426ef36c6146ae5d33fc541e6a66e994b32",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Arrows/2000_arrows18.veh",
+      "sha256": "1ebbeec4c900540eb036e297b448568c41eee13463e2c16b6a93a7d4a63349fa",
+      "sizeBytes": 2366,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Arrows/2000_arrows19.veh",
+      "sha256": "e667485fb1e675228945f1eb0fe78d65cb8d1b5fac020f11e5bdad5ce7285f70",
+      "sizeBytes": 2362,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Arrows/engine.ini",
+      "sha256": "07f41030c8e8f3ea714b95fb492af0f5d667174ae1f3f5c040c2e93fec23eff8",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Arrows/Form.mas",
+      "sha256": "1a2e0fd73d50ce35047e96981800b11497ec6102379a184b9dc9642abebbbb7f",
+      "sizeBytes": 864251,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/BAR/2000_BAR.hdv",
+      "sha256": "3501245ab03d36bb669974074f3536edf496a3fd288c717aa83e57cb301f3a53",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/BAR/2000_bar22.veh",
+      "sha256": "caac1c7c624cc1f5aad68aa12f5f0ce4e1c1506b94cb4e2641a485e18bd436b3",
+      "sizeBytes": 2371,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/BAR/2000_bar23.veh",
+      "sha256": "094941648020b824dfbf71d592de08ad26a924f99372d7d658c25d2937132409",
+      "sizeBytes": 2361,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/BAR/engine.ini",
+      "sha256": "27ba27eb76a7c261a73267a5f644d360d15decbfc9172510429b5a2d15be9860",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/BAR/Form.mas",
+      "sha256": "7968d01c27ad4b82609abce5a52b102f93f654280118d939f2c673c5c202dc35",
+      "sizeBytes": 739235,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Benetton/2000_Benetton.hdv",
+      "sha256": "d9b31ecb6549953d99263aa6674dd6d21de9e5b023c86f99f233cd43951d6264",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Benetton/2000_benetton11.veh",
+      "sha256": "a422eb76e67be58ceffcf86c8699fdc5a390478f404b1464a14e2529e180d6bb",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Benetton/2000_benetton12.veh",
+      "sha256": "008d583fe9836797c4715ac10848da5b6b2ccbda9ebbd0d2b81cf1ea06ba3157",
+      "sizeBytes": 2373,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Benetton/engine.ini",
+      "sha256": "9b4a27c918fbd1f447ae6f5975f064cecd26236004fcd0023482be64c0789335",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Benetton/Form.mas",
+      "sha256": "960c6b8ec9bc5e42b6f4f646f0d8459d13536451912408cfd8f4206f09d6729b",
+      "sizeBytes": 822501,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/F1_2000_Std.hdv",
+      "sha256": "a1b06788190df5c02067ce053dffb04a2d7100331bf6ecf449f024073efc9cb8",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/F1_2000_Std_engine.ini",
+      "sha256": "43dc3248424272b8cbb0638e0d12ec7e6ab22bd2a7b83e1a64d26067595932a7",
+      "sizeBytes": 4004,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Ferrari/2000_Ferrari.hdv",
+      "sha256": "7913a8f7e9611c77159096a34937a7a48e2c632ae04f33d41acf3172cece865d",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Ferrari/2000_ferrari03.veh",
+      "sha256": "ea8505bf82d5816c59eaf0c18134c9303173f7dd05e4df764739ea06a9a7a618",
+      "sizeBytes": 2375,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Ferrari/2000_ferrari04.veh",
+      "sha256": "de3711d2ed6286e1fcc73281530b88306690920450f7772408e67947787a2dff",
+      "sizeBytes": 2377,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Ferrari/engine.ini",
+      "sha256": "51a1e9008895e94901e23606a2dab50fe349d48209281f6f0077bfec0cc439fa",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Ferrari/Form.mas",
+      "sha256": "dd5282b6a46348daacf45580f99e9263cf71c6629c67595b43f0b18c2ec42d64",
+      "sizeBytes": 873303,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jaguar/2000_Jaguar.hdv",
+      "sha256": "66e9081229a15b02e66a62d449bfbed4b3ae5364208f0017be935e602573a914",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jaguar/2000_jaguar07.veh",
+      "sha256": "27aae267ff8e9d397da70837f9ece989048c2d5889d59324419b70a51cc75f44",
+      "sizeBytes": 2396,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jaguar/2000_jaguar08.veh",
+      "sha256": "9d15b917658b23e199541068749995f56bd02d1d0ba6fa6be10bba1b3ebba2bf",
+      "sizeBytes": 2401,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jaguar/engine.ini",
+      "sha256": "158f214937784281f5bfb817f2f9dfa61438c3145e45d7e09eb774370dca305a",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jaguar/Form.mas",
+      "sha256": "7ec5be85bc36ca6bccc9be217d7211e16a55b5ba5200314d35a197d550f8cb5f",
+      "sizeBytes": 927784,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jordan/2000_Jordan.hdv",
+      "sha256": "3362ca8d2928cfa4966f13e190f01588e8f63bae14ae40181f0e6d47cd069cf6",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jordan/2000_jordan05.veh",
+      "sha256": "7fa2489b1d6de00689751f3fe2ade5c6087bb907b4e20d3c8333a9feedaa7513",
+      "sizeBytes": 2414,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jordan/2000_jordan06.veh",
+      "sha256": "0970748838237b086a6fd865df7ba006a5a13713a0f951d6703b0aa5685978e3",
+      "sizeBytes": 2394,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jordan/engine.ini",
+      "sha256": "a6317433584aade76bb379df555b88ad91dd4fcf5b2d9640f3fd99c79beb75b8",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Jordan/Form.mas",
+      "sha256": "60f4c4ef1544abf005d46566a5e0ceace74b2d9d21004c32dfbfb9fd0103661b",
+      "sizeBytes": 775755,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/McLaren/2000_McLaren.hdv",
+      "sha256": "4cdf44c46b659b39914baca9e301ecda7147d265b7677b7ff23f8bec06448631",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/McLaren/2000_mclaren01.veh",
+      "sha256": "71e3c8ff348600edf13f4acb94c3101f4b14c3080845f919f15d191bccd649fa",
+      "sizeBytes": 2404,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/McLaren/2000_mclaren02.veh",
+      "sha256": "a22e1692ea82c449983e6fb421f8c3fc3725a9c09dfef3b7dfb2b7451fbf931a",
+      "sizeBytes": 2409,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/McLaren/engine.ini",
+      "sha256": "b3fac5cfa5fb7118e78374454698f16ce04c0b6462f44196ce03b8df3f2c7a54",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/McLaren/Form.mas",
+      "sha256": "961d2b447aa2eb329c9b4d08274e15d096bb08c19f55372c2fbf311c2a0568d1",
+      "sizeBytes": 948774,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Minardi/2000_Minardi.hdv",
+      "sha256": "04077ac3c126647b9a0381bc686f47034fcca74e8a6d5a8114c4279de71afbd6",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Minardi/2000_minardi20.veh",
+      "sha256": "1de4a53ed2dfcc77692d13d875c79e9067f851cb2d2ab94544afe91aac749a4b",
+      "sizeBytes": 2408,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Minardi/2000_minardi21.veh",
+      "sha256": "4dfa90af8ad830f1890bbb5445cc94276ee585c966df3ee97eb4e68aba7ec316",
+      "sizeBytes": 2427,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Minardi/engine.ini",
+      "sha256": "4b68bc356927a13a09bd1b97eb231bf2a254f022bf3f2b24e6f8a03e8826c4c5",
+      "sizeBytes": 3901,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Minardi/Form.mas",
+      "sha256": "16b806d5294d6294d7932681425cddfb582d78bfe84ee74de25c9a6ddc650e7c",
+      "sizeBytes": 912796,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Prost/2000_Prost.hdv",
+      "sha256": "4edf7e9e3b8b5204298b546db8d3e904caeacfbc51a507a4ca03aa926bbf2882",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Prost/2000_prost14.veh",
+      "sha256": "2ae818ee54b0ae4dd976b75cef33f7db5b01af149c30463cfc8e77dc9b02c800",
+      "sizeBytes": 2377,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Prost/2000_prost15.veh",
+      "sha256": "153cca70c12adf9fbc1ef740fafcf3b40edab12a878d06bd4e43a2885f55309e",
+      "sizeBytes": 2386,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Prost/engine.ini",
+      "sha256": "1ab5fa04bcd68f6f28be59766091e07207fb5b093d6091b87fa653cb9ef72bfd",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Prost/Form.mas",
+      "sha256": "06039e2c1f28374714865ba258a8fcfb6efc21a99fbc7ae353d211fd80969cf6",
+      "sizeBytes": 854926,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Sauber/2000_Sauber.hdv",
+      "sha256": "fc39c418dfd07f11a9655c1a12d11a22ccaefe5e631a19f33691da58d16bf391",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Sauber/2000_sauber16.veh",
+      "sha256": "102948827d78250a5059b3bb2626cc510449f4872bdfcf7096b1ae0dd3c255e1",
+      "sizeBytes": 2357,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Sauber/2000_sauber17.veh",
+      "sha256": "688ad446d2b23c020fb47409dc539910dcacf493a29cdf765775bde5e81545ff",
+      "sizeBytes": 2357,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Sauber/engine.ini",
+      "sha256": "d40702439135747a4c1b2c089a29b6332a1598d1205985b51f052676e8f0eb37",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Sauber/Form.mas",
+      "sha256": "9b0df1d0002e0bf695c2b9e500576f02175c3b0b442ab589b7c4aa5ec6c9f973",
+      "sizeBytes": 831834,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Williams/2000_Williams.hdv",
+      "sha256": "dc3b3bd7e6ba6313228aec743745b93ff6a30d537aa2c5577ee49c0ef4ce1973",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Williams/2000_williams09.veh",
+      "sha256": "5c98d5d50bfafcd8fb32a9dc169b03fc8ee7218803c7d33013c1684cb5ba71bb",
+      "sizeBytes": 2420,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Williams/2000_williams10.veh",
+      "sha256": "b37e3579a8b636c8fee6c4b7de2517dcfd42679678c0aec06d173ebfc727f9bc",
+      "sizeBytes": 2415,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Williams/engine.ini",
+      "sha256": "2fa29886f705252bfa43d2b874b7722e9c842a53e25e7f93fc68308809543efe",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2000/Williams/Form.mas",
+      "sha256": "921e033fb3147f0e745c68a81746e6318301bac8d92287c2a4ca464c3f5a074c",
+      "sizeBytes": 936301,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/2001_Bridgestone.tbc",
+      "sha256": "7b67211da7ab2ff1e326488c74d0091a84cf03808d5ef7f963e8f0acd5b37c40",
+      "sizeBytes": 12623,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/2001_Michelin.tbc",
+      "sha256": "13985e8b2041346492a5e83d3c0676cdf521b6768f29450ad378cf3deb2bf97e",
+      "sizeBytes": 16688,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Arrows/2001_Arrows.hdv",
+      "sha256": "6605b6f4b6e85a5911af15c863abd4af212aa25865b2914e558e087d73507d97",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Arrows/2001_arrows14.veh",
+      "sha256": "876b134d598357e51ecd45678bac768a8aa50be2f579e53d9f9914d7822a87bd",
+      "sizeBytes": 2362,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Arrows/2001_arrows15.veh",
+      "sha256": "ff4bdf604e984de11094e80a65ba0011edd3748d96c11023943862078b2d0c54",
+      "sizeBytes": 2366,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Arrows/engine.ini",
+      "sha256": "2667eafb6c1c5b1fc92b52763887a507e86207f8d5eec5285bc8bd1f0c1f7ab4",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Arrows/Form.mas",
+      "sha256": "a64c40706c6fb0429e41d0f4c07719fa8b17ac8398405b927ab0ff7fb966b554",
+      "sizeBytes": 859605,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/BAR/2001_BAR.hdv",
+      "sha256": "fb231635273dfa45a85aa0b01ba897907efb35ebcced517552a504d06828f3b8",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/BAR/2001_bar09.veh",
+      "sha256": "1e900f7a230a3dbe4551dd2fa58bd649f90b2a6271b0120e3b7bf1f2dacd3017",
+      "sizeBytes": 2359,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/BAR/2001_bar10.veh",
+      "sha256": "dd2eeb410090e75fac868189e18dbbd0497bb43602ee0e56adf18bd4fe9ebe60",
+      "sizeBytes": 2370,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/BAR/engine.ini",
+      "sha256": "0c1028c739c81bba157f26bbf428cb71c15c98282cb12a5d66b3f81511045c2c",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/BAR/Form.mas",
+      "sha256": "02ce071f1836806db85cfba8cb4f73e62501bdf9a74e204f537e514e16102397",
+      "sizeBytes": 755396,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Benetton/2001_Benetton.hdv",
+      "sha256": "cb15055ecb0e364cf308c92bffa006f6c33b199c3756c584b3323065b010916a",
+      "sizeBytes": 27413,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Benetton/2001_benetton07.veh",
+      "sha256": "ba2997b131ca772a5553671f69ec9cca32e8755c6991928b31617587472027b7",
+      "sizeBytes": 2424,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Benetton/2001_benetton08.veh",
+      "sha256": "35a610c959f9bdf19985802ca114979912863c4ab3b5bfca3db2222e5c66b91b",
+      "sizeBytes": 2406,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Benetton/engine.ini",
+      "sha256": "aad6259db9292f8bb9f3cfadb22b8a440e0db52c145510b4179761d8a607c093",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Benetton/Form.mas",
+      "sha256": "28fe2bfc9890c07f881634d1562cf9e47a9ebe16085ec4937768680240fbce9e",
+      "sizeBytes": 813232,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/F1_2001_Std.hdv",
+      "sha256": "0034ef6ceac09171183fb9626ff51b6e86297a481145856bde0ae7ec6c57f68f",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/F1_2001_Std_engine.ini",
+      "sha256": "7f78fe0b4521cda1dcae190dd78cf5262ccc42d2ed168449c03dd03363d57881",
+      "sizeBytes": 4005,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Ferrari/2001_Ferrari.hdv",
+      "sha256": "49a098c18c7b40286f1fa21b0c2a22edca72dfcb898683bf29da30278579baf2",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Ferrari/2001_ferrari01.veh",
+      "sha256": "a1616bb45dadd21a0d2dcfdccd9d6bd69bac1cb0c414fd91487a3195630dd1f7",
+      "sizeBytes": 2424,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Ferrari/2001_ferrari02.veh",
+      "sha256": "7cdd3c1f88f777ca8c3a61ab7e5047dc562445a3503569a3fbc466007509945b",
+      "sizeBytes": 2483,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Ferrari/engine.ini",
+      "sha256": "2f96f21c30a39d8ff38a6dad2628d1e78a69f0d171703b435a1acbf3e48f616c",
+      "sizeBytes": 4007,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Ferrari/Form.mas",
+      "sha256": "d0c6181e6241070a04232af15ff06709c86c0c7fb37247155a70980429edb671",
+      "sizeBytes": 867736,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jaguar/2001_Jaguar.hdv",
+      "sha256": "84d708fe5d4b0e50526c1e24b58af8bf72c506262faffcfc21e81945952f3a13",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jaguar/2001_jaguar18.veh",
+      "sha256": "2fdb9687f5d6d7e0f9e0e5e16db6f8787700c066568c912771d4aaad0a42ac54",
+      "sizeBytes": 2366,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jaguar/2001_jaguar19.veh",
+      "sha256": "2ff70f42464ed6cffc6b128b5a0131b59db6a7547b6968f3fb8b8ab8b3942a78",
+      "sizeBytes": 2374,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jaguar/engine.ini",
+      "sha256": "198044015e20cc645987bf7a02b10f9728385f25483f80e0da23dd4601cb73dd",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jaguar/Form.mas",
+      "sha256": "16e00fa8b9491cdc4e118b99533937430f4116fbfba8975cd376a8da81d6d58f",
+      "sizeBytes": 892815,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jordan/2001_Jordan.hdv",
+      "sha256": "e072a37ec24723d35eae4f5cd08114caeef596315a678c020e5ed2af078e60ad",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jordan/2001_jordan11.veh",
+      "sha256": "89cf700cc75c7c089b61d61a936169c2cb7bd1c1b4f5eecc553bdb87d1d2d72b",
+      "sizeBytes": 2409,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jordan/2001_jordan12.veh",
+      "sha256": "d17453f9f5e0472558f47342723023e9bf27958433c0db984b636e72a463e6ef",
+      "sizeBytes": 2389,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jordan/engine.ini",
+      "sha256": "dc35e2b169dbfc986368d4925a4d7ebb8be0e1a4fdf3ad205fc56bebff7c57b6",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Jordan/Form.mas",
+      "sha256": "8483ef6e7bef7f928fd5ec044076a73060b10d72f8812e1224f2f87f58b7408c",
+      "sizeBytes": 766589,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/McLaren/2001_McLaren.hdv",
+      "sha256": "5da9cec4644b734cee36c737ee2f3610ddec762ad00663bd252e5bdc333cee1a",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/McLaren/2001_mclaren03.veh",
+      "sha256": "52e311530687a6cfcc5bf8316bec664ab92d097a78f5702fe87cbdbda7dd972d",
+      "sizeBytes": 2404,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/McLaren/2001_mclaren04.veh",
+      "sha256": "17e7bce21495d3309bad55b90da81141fb8a54f0b40fcdba400aa58767a8d8e5",
+      "sizeBytes": 2409,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/McLaren/engine.ini",
+      "sha256": "a3445bd1a470ee59fddd2e956f6a7111811bca66a53bb808296e6176a8ceac25",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/McLaren/Form.mas",
+      "sha256": "ec63eab9e537d90f8bd1c136291583f87083f739b4b2adb440b5b16c6cbfeace",
+      "sizeBytes": 954862,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Minardi/2001_Minardi.hdv",
+      "sha256": "07bd202a71579fc4d57095c167721a454301021b8d890262b5e23799edc5eb7a",
+      "sizeBytes": 27413,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Minardi/2001_minardi20.veh",
+      "sha256": "883c98f323e893c70abcbeb89de4d4832fddea7c1f8ca19f20746689c45e73e9",
+      "sizeBytes": 2395,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Minardi/2001_minardi21.veh",
+      "sha256": "e25363a670b26636177abd51fe144cce63ccf697f71c2ee9d7d25e8bd968d796",
+      "sizeBytes": 2398,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Minardi/engine.ini",
+      "sha256": "501b130364b862d16abd3798de91bb70c07c5a73fc0783f623eed30616dfd07e",
+      "sizeBytes": 3936,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Minardi/Form.mas",
+      "sha256": "d60f3b6ee8028d45e211f128a16507bbdd493ddb877de6220e3c6e588eb1f1e8",
+      "sizeBytes": 842616,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Prost/2001_Prost.hdv",
+      "sha256": "7391bee887acfda64c9e1e85330b13789eaaa124ec3594eed1860cbccb9e24d7",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Prost/2001_prost22.veh",
+      "sha256": "ee761020eb33bf9317ed54c84ef039cfeae2389a15e3ab0efdffceb647b71574",
+      "sizeBytes": 2379,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Prost/2001_prost23.veh",
+      "sha256": "99abe4fafb34817db11c07b384c8e52a1efb2761e9704c4c0c2b7e64fcde0e49",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Prost/engine.ini",
+      "sha256": "67137873bbf90da6370c8a581f663fa64be4f90e5e3e21d948e8bdb5085cfd8e",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Prost/Form.mas",
+      "sha256": "4600e7e42e68cbca18da1d258fc7ec3dcff1084a276393bfa1a9d477a312b3af",
+      "sizeBytes": 845879,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Sauber/2001_Sauber.hdv",
+      "sha256": "809b37640e135a9bac260d55d9b5d2c8a7c87e59e31cb2744d304b97a1c5b41c",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Sauber/2001_sauber16.veh",
+      "sha256": "871b8b6a1bce1896d2db8ac5574a91eacddd87874ec8680993346effc01c9202",
+      "sizeBytes": 2361,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Sauber/2001_sauber17.veh",
+      "sha256": "d86c5e3b1e010453b07e2e22a8cfc0f23b8ed6648d035aa2fcaa78744439161e",
+      "sizeBytes": 2367,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Sauber/engine.ini",
+      "sha256": "0c89cf2c39189e8929d4f23be7ed78301b9fa6b0132e6eebfdcea1fe64235193",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Sauber/Form.mas",
+      "sha256": "d4d79ba7b54d8e09dad231ffcc18a19e838d1692267f99796c771164c29cc094",
+      "sizeBytes": 804750,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Williams/2001_Williams.hdv",
+      "sha256": "ad619d5e266d050204f90ebdfc75c354b73fe8f0f0b04220367a8d441eaf839b",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Williams/2001_williams05.veh",
+      "sha256": "2298dff6540e1b79d7f49c25bb6863bdfbda71ef3d8a3a0e877afb042ad0bdb9",
+      "sizeBytes": 2384,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Williams/2001_williams06.veh",
+      "sha256": "6518d1153eca471394c9f0a95f112881b4d26884a5e0e952daaae255f89a10ad",
+      "sizeBytes": 2392,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Williams/engine.ini",
+      "sha256": "94c9b861084bf5814f50163e3a0bf5415d12580ca53352dcfd1c688e0eb7c89f",
+      "sizeBytes": 4041,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2001/Williams/Form.mas",
+      "sha256": "3024f03a76fe9effde32f4adcb6ace29debce2482d1af1341b9f8d82979502d4",
+      "sizeBytes": 949728,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/2002_Bridgestone.tbc",
+      "sha256": "cfb2de0659bab97537def70b7e72a9c68720e0ce4cca78279da4f456ef91cc49",
+      "sizeBytes": 12623,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/2002_Michelin.tbc",
+      "sha256": "49bcab52b07ea9624a874c848464a98bbb976a4228d063da17a9e6e1a9cb13c2",
+      "sizeBytes": 16688,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Arrows/2002_Arrows.hdv",
+      "sha256": "0070adc7b67d7c40c5e3faa16523a2d4a0f86c391bf60c3ae50bb04d3602e71b",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Arrows/2002_arrows20.veh",
+      "sha256": "c14912c7084554dfbd2fe7c9be8ebbab8530a34bb2214f463c5df36ce033bfdd",
+      "sizeBytes": 2366,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Arrows/2002_arrows21.veh",
+      "sha256": "62b0d6f668605157dc1c23e1d0fc45f97fdded0dd427745cc9894c8cb31b6d6a",
+      "sizeBytes": 2356,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Arrows/engine.ini",
+      "sha256": "962f9efe22225cf0026ee3adfc2df94e791ca1a6b7210b3870c0a6e1c4465ccf",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Arrows/Form.mas",
+      "sha256": "e64e79ae8a64c89b02ba679650b3fc1e2d24b32dd9bcef7c199113a5945b3ba0",
+      "sizeBytes": 964327,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/BAR/2002_BAR.hdv",
+      "sha256": "d3f41c276d99a275f0bc39866e195ed9ae7a68e678f1d03c5ba5b436b28048d5",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/BAR/2002_bar11.veh",
+      "sha256": "76508ac2f477918c5a76af753aea2c4ce656b94a7f371b14453b6acc4baf76c9",
+      "sizeBytes": 2361,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/BAR/2002_bar12.veh",
+      "sha256": "5b29127d4e444245a1531e4970a4ff08f7f7388d299262fc58c4555cfab0e6d4",
+      "sizeBytes": 2351,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/BAR/engine.ini",
+      "sha256": "152a3a008c9ccb409b533561e30b1af059c01eb83bc7f7885ae7114fa51fc069",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/BAR/Form.mas",
+      "sha256": "90c85d1148d770c5ac4c6aba8f59a3299519b1fe5b88d95331779d0d7e2b2b6d",
+      "sizeBytes": 825260,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/F1_2002_Std.hdv",
+      "sha256": "108f5ef655f028a953c93ae5394c8109d12d11a8447295cce872b9a2234a3423",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/F1_2002_Std_engine.ini",
+      "sha256": "0c3a3506b20e5edcb2192212048c7fab802f4d376584a51eb6ee4c31c58973b3",
+      "sizeBytes": 4044,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Ferrari/2002_Ferrari.hdv",
+      "sha256": "ea70677f6a5c57aae0077cd2e7417f8129000adea7b5026dc70618187024a78d",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Ferrari/2002_ferrari01.veh",
+      "sha256": "dad2a97c9cede7dfeb832a0bf738399efc70ec72e8382f9c48f021bf902a469d",
+      "sizeBytes": 2373,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Ferrari/2002_ferrari02.veh",
+      "sha256": "6e41610b4db84457023533b915a0a35f93e0358689059bdd20a14f29350cff47",
+      "sizeBytes": 2367,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Ferrari/engine.ini",
+      "sha256": "0944eaf2e010191a27dff36f847729294b4499c895aa389e623d5f7acff87eb0",
+      "sizeBytes": 4046,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Ferrari/Form.mas",
+      "sha256": "3f3ecf8c32d0e5a96aed5882a0cef1f3c1d962478c13e67f236be22077090053",
+      "sizeBytes": 938843,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jaguar/2002_Jaguar.hdv",
+      "sha256": "1cadc64b2d6a7f737d293c2b547bb02c69d3b8de1ac173e73aedbfc5a45e7799",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jaguar/2002_jaguar16.veh",
+      "sha256": "7cef8dd5e13071d5fa240c586ef88c7b6e98495ef9fe7d52e18119e8a92323ad",
+      "sizeBytes": 2357,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jaguar/2002_jaguar17.veh",
+      "sha256": "011255b26d0397c722b6780c3adc935d2906f7dee3296bae36338982f644e225",
+      "sizeBytes": 2365,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jaguar/engine.ini",
+      "sha256": "5dc6818f91319b2baa5a570032d93558a5170a01055f91a7346d0ed6241148ed",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jaguar/Form.mas",
+      "sha256": "eea2c86fc6cc9382d52bd38d09019afb52055d16e030073e9123af77e7c41387",
+      "sizeBytes": 927161,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jordan/2002_Jordan.hdv",
+      "sha256": "427283cd672128f2c5a0f74625de6b2fbb98296da71e24d1e7fcda691f9a520d",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jordan/2002_jordan09.veh",
+      "sha256": "16700f8021ff6b8ff3dab3032f2236d3ea59c71b1d26a583b34cee67f7d75bf1",
+      "sizeBytes": 2363,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jordan/2002_jordan10.veh",
+      "sha256": "6a59b6cccb5c15862ae2e5460113ef59dabb53bcfd2d9363de6132a55e50d4ea",
+      "sizeBytes": 2346,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jordan/engine.ini",
+      "sha256": "116af74fb956a981003c61536fda53227ee02ad05307ef3706a373378ffc35fd",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Jordan/Form.mas",
+      "sha256": "cd99361cacf7fd227dfd1e734868515481200637dc1dd88c11a903ed1b927122",
+      "sizeBytes": 850611,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/McLaren/2002_McLaren.hdv",
+      "sha256": "6c14cb8017f2e410ba0f4a2f6952d2616a9d407ec605688636ccfd2ea042f630",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/McLaren/2002_mclaren03.veh",
+      "sha256": "a358ac280c20aa81227fa21f8f09c3f2d824994090cb323caba5af6e30fbc390",
+      "sizeBytes": 2396,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/McLaren/2002_mclaren04.veh",
+      "sha256": "f7462f2f36eabb32ee4eed26cab7055ed6d9404bd646cab5174add9cebc4fb45",
+      "sizeBytes": 2394,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/McLaren/engine.ini",
+      "sha256": "adfbbfb0e84880684b9de6824fe6dafbd198973470fe664b592309ac4e4220e7",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/McLaren/Form.mas",
+      "sha256": "ee60147712014b2b6a47982140477c2b1a0b5dcd07a30d682d7a8ca15c41470a",
+      "sizeBytes": 931531,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Minardi/2002_Minardi.hdv",
+      "sha256": "932040512f4661fd7bfcaf05fab0d905c8760b019b762232f0aeb5d9defda2a9",
+      "sizeBytes": 27413,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Minardi/2002_minardi22.veh",
+      "sha256": "8a0e815c7e8f14dd6ad3eb523b0d8724a9816eb336d378ce519fe3ea27ebc8a7",
+      "sizeBytes": 2373,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Minardi/2002_minardi23.veh",
+      "sha256": "9d785409a1ed770dc86ad8fa8dcff23e69eafb8a04cd995f4d4ba50842336a27",
+      "sizeBytes": 2376,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Minardi/engine.ini",
+      "sha256": "4f7939cdc1cd93b3c48971ace4b444ef013252847825da9dcc94d2201b02bf3d",
+      "sizeBytes": 3971,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Minardi/Form.mas",
+      "sha256": "def5d8070b59445daf98eff5549a2e7d4ced3d65d0da1c5ad24af677703b2d9a",
+      "sizeBytes": 938587,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Renault/2002_Renault.hdv",
+      "sha256": "49db50200e7860d0984b68ceed8c0c6c9dd1c04d43bba1ffcde3ab92b7637238",
+      "sizeBytes": 27413,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Renault/2002_renault14.veh",
+      "sha256": "5da8468b415e3b83118919bdfe2d25f0c2789645bfbfb0d3485ea770c6fc562e",
+      "sizeBytes": 2355,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Renault/2002_renault15.veh",
+      "sha256": "5d274143c2bebdd4e903a19f218816e1209e5c957f1f28a388f1472ed2c373c3",
+      "sizeBytes": 2357,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Renault/engine.ini",
+      "sha256": "c8b8b2015685da5f65f43998d13984f05d7ad526a3f9c7fa722b8eef7a0dfc3f",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Renault/Form.mas",
+      "sha256": "aeaad7a5ac3ca0ce398be58cc96b946b7f2b8f52a6532339dd6e8374aedbed65",
+      "sizeBytes": 903177,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Sauber/2002_Sauber.hdv",
+      "sha256": "33133c5b20eaaeed729d58ca24d1759ac2bd77fee982c99648b8a6b2d7b742b7",
+      "sizeBytes": 27433,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Sauber/2002_sauber07.veh",
+      "sha256": "2904602fda4e12e0d3abe01beebb570096a33ea3c73864692eca3efda10d7f56",
+      "sizeBytes": 2352,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Sauber/2002_sauber08.veh",
+      "sha256": "cca18ef8a83feda218550c8389c6caf328aa480246d774352d81477336aef28e",
+      "sizeBytes": 2354,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Sauber/engine.ini",
+      "sha256": "ec16e9a982b261c34a31d047dee16fe56aa172441fc363fa761b5654c185803b",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Sauber/Form.mas",
+      "sha256": "eeb9745d41af8f7e46870c95833993b7214678c3c561dd6b27340b1598cf9220",
+      "sizeBytes": 839798,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Toyota/2002_Toyota.hdv",
+      "sha256": "e9715967ccf931bc51f5664b5ce41dbad98efee35d0f5a287e3b4c5df8a0bd1a",
+      "sizeBytes": 27416,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Toyota/2002_toyota24.veh",
+      "sha256": "a5e8276ace74134dab747fb4d9013f791593f3b0f68061c900ec585ec7c2b080",
+      "sizeBytes": 2339,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Toyota/2002_toyota25.veh",
+      "sha256": "94e2d054f2436face06b4d90097bf3be86e4f5d3cf360161d7d8f0ed3180490a",
+      "sizeBytes": 2345,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Toyota/engine.ini",
+      "sha256": "068cb4873d99cd45f81ba63c9ca4a5efc0944540402a893f872c507c09756329",
+      "sizeBytes": 4006,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Toyota/Form.mas",
+      "sha256": "9ab73c5ac78786bca772bd2726172015e7157117acc961344e5c43c82a108e51",
+      "sizeBytes": 884792,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Williams/2002_Williams.hdv",
+      "sha256": "25953f3e9c5e03ee31263c0cdf6557799ec22f1c0026b06438bcbbf55fe1b5be",
+      "sizeBytes": 27430,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Williams/2002_williams05.veh",
+      "sha256": "9eb2db48f612b0aaed53983551e68f75d77a9c47704873ddd192bad4482cde8e",
+      "sizeBytes": 2375,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Williams/2002_williams06.veh",
+      "sha256": "ecc2c054b5d9ae9495246098e52c2b8b8586fd99afe206c2a1085cedde06d640",
+      "sizeBytes": 2383,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Williams/engine.ini",
+      "sha256": "1ce7fbd3eaef246a33d125d31c6a855f1ab87fba56c445bc7f5f3b882e3c5499",
+      "sizeBytes": 4077,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/2002/Williams/Form.mas",
+      "sha256": "3d594b4fb62dc1b6fd52e23acf33e51fa919bb7ddc4904096434df15b2b9f8f7",
+      "sizeBytes": 964960,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Bridgestone.tbc",
+      "sha256": "f0a080d7c6fae4b037b5c8e696961f3d59befc4df6c4411234de2604f2cb87c0",
+      "sizeBytes": 12623,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy.hdv",
+      "sha256": "e734fe1b9d8d67905e3083664d0fcc99854eb99e8c231e51ed0bc35620197df1",
+      "sizeBytes": 27447,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy01.veh",
+      "sha256": "9bb27eb8def30bd099fe35cbbf97496fd854898b021fbcc083aa17a537f91d2c",
+      "sizeBytes": 2384,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy02.veh",
+      "sha256": "842ae835ae5639a9c95fb78bc017af3405386a9c239ff08e9d20a21a96a2980e",
+      "sizeBytes": 2376,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy03.veh",
+      "sha256": "8e67a3894e59e3c0753b54cb1fc56968a19cc0b756712d0fa18b68915d10dfad",
+      "sizeBytes": 2378,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy04.veh",
+      "sha256": "9e81462acfaaa18af3f9279249af183290dee2ae3e16358b1c4b385bb8282361",
+      "sizeBytes": 2386,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy05.veh",
+      "sha256": "cab87ff2ebede74c08a04e5a268fcbfa5c02c6dc6a77a20bc9c14297339a8a91",
+      "sizeBytes": 2382,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy06.veh",
+      "sha256": "33aff66a687bb4e74d0780ea8a62c833d687c6c21a487df7e767bf7c3334e776",
+      "sizeBytes": 2379,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy07.veh",
+      "sha256": "887e4dfa05e42fea6a0b8ac406b9168bb6cedf5d30c98da12e455db693f669f7",
+      "sizeBytes": 2388,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy08.veh",
+      "sha256": "305fe5302d2702e88972907a427e05c493623c157810acc122de74d0875e91f8",
+      "sizeBytes": 2380,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy09.veh",
+      "sha256": "65f6d1648717fcfde5bd628f06be9ff14dc718ac26cc00f5fd2c54e27c9e5a09",
+      "sizeBytes": 2382,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy10.veh",
+      "sha256": "ab473d01adf21eb1b3175e83c086d0609f51349dd2a1bd703ac49c09ffe1f128",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy11.veh",
+      "sha256": "eacee5f886bea91263bf65161765d6e16f4e26efa084a7f05cd7d6193632c1f5",
+      "sizeBytes": 2383,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy12.veh",
+      "sha256": "8175b23bb45c9e02bb82b29f22e982ee497bc23a122675276674be85328970e8",
+      "sizeBytes": 2381,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy13.veh",
+      "sha256": "4211b5beda7a3320174edfac616bc495c07c81baa39b746f8e09e6b6122512c0",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy14.veh",
+      "sha256": "23ec3145d54d438b7b657f2b651748f9b326b26cde61681614dc6b59e3217367",
+      "sizeBytes": 2381,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy15.veh",
+      "sha256": "afcf9b3126d30eaa23651b3416cabe664b677c2ac09a444bf89fc7da97dd53dc",
+      "sizeBytes": 2377,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy16.veh",
+      "sha256": "73b879386f408c94e7660d70b8974d8ccb1f8afec1cbdf0f25ce5ed7ca985ade",
+      "sizeBytes": 2383,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy17.veh",
+      "sha256": "982ab826d436069d2e930bd102373c882f6666ae2c682fe7ee432b3f7ae9fcc5",
+      "sizeBytes": 2381,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy18.veh",
+      "sha256": "01265d43c895106b88c7f175a8a39703a7236eb942ac0a13a5d5854c174e6415",
+      "sizeBytes": 2385,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy19.veh",
+      "sha256": "11ce775f2578b0fc4d2a06603857bcaa72c696b8154331a05d34b1bbf2f39c1f",
+      "sizeBytes": 2382,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy20.veh",
+      "sha256": "b8a25e62a296002f5f009bada2ce331d696f4626ff9127a244ecfd077f857500",
+      "sizeBytes": 2382,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy21.veh",
+      "sha256": "11dd55f2a3254c54a167a7fdd8460368ec9a9e506854de094884d33a18ab0d20",
+      "sizeBytes": 2378,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy22.veh",
+      "sha256": "ab9c139da19229e1de1343778a06e172d1c7a60631e939e6708505e5d56444f1",
+      "sizeBytes": 2382,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Academy_engine.ini",
+      "sha256": "484d7038f7484a153ac3cb11dc5f5dde6e2d55e18a0713e1d88805b3d5455976",
+      "sizeBytes": 3969,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/engine.ini",
+      "sha256": "484d7038f7484a153ac3cb11dc5f5dde6e2d55e18a0713e1d88805b3d5455976",
+      "sizeBytes": 3969,
+      "category": "Physics",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Academy/Academy_Racer/Form.mas",
+      "sha256": "31f02544ecc7b62f7be022ef161bfad5bf30004dd55a67e9943b5d1dec63c6a7",
+      "sizeBytes": 852026,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Form.mas",
+      "sha256": "7156db33b2ee39debb0564d3c80f3cf9670e84af76299b5ab6fa5235b7187e80",
+      "sizeBytes": 695551,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Generic_F1.gen",
+      "sha256": "66ce54bffc5e05c5b7583fd825b6901f0f0135b5483e38ff2de36fab6c4aca6d",
+      "sizeBytes": 20738,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Generic_F1_Spinner.gen",
+      "sha256": "e39e0782e492d3b1bdcdfd56ea75be4229c97f3b6b34df5ba9e382d3015be6a2",
+      "sizeBytes": 4877,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/GGirl.mas",
+      "sha256": "a6afb5b5b4782cac7af9115fd700e32e02816503671fb4709f9b5cb23aa1b693",
+      "sizeBytes": 1011187,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/RFE_Tires.mas",
+      "sha256": "114d98396fe94481b859cd37e7cec7e5bc7529e49428cae6e8a751103421568e",
+      "sizeBytes": 476144,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Unique_Logo_Suspension.gen",
+      "sha256": "84a789ace05aeb5fd291d8896e47e6fbad5b1c2773fb3515e8a02b906a212347",
+      "sizeBytes": 20757,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Teams/Unique_Logo_Suspension_Spinner.gen",
+      "sha256": "477601d3cd1934f8594c448ca9d6ecd3658348fe9657d019333bb6b27349c151",
+      "sizeBytes": 4879,
+      "category": "Vehicle",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ModData/F1_Challenge/Vehicles/Vview.scn",
+      "sha256": "434b66615e847f27eabf781e9b78ab544f72090daba057c32f9febd6b7fb0da8",
+      "sizeBytes": 461,
+      "category": "Track",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "mss32.dll",
+      "sha256": "1df244d8edf0a0d85492c9fffcc879ee34796cf27eb494247d9e021cc21abc7d",
+      "sizeBytes": 388096,
+      "category": "RootDll",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/mssdolby.flt",
+      "sha256": "3f640893fcad467abe7f4662d8b53135397572260f95f9fec52a7ffaeec83038",
+      "sizeBytes": 28160,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/mssds3d.flt",
+      "sha256": "5c14436c475a340187eb43abc1536f73594e54f138aa4070e788db24ca560aea",
+      "sizeBytes": 40448,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/mssdsp.flt",
+      "sha256": "9fe0385f4eecb0d9e34329dbda10bf7c1094b667a4b43d1066ac4e98529c1ddc",
+      "sizeBytes": 111104,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/msseax.flt",
+      "sha256": "a61a6f166ce92280b0cd9f45a4391b1949e74c2dfe5e397d0b66cf8ee57497d7",
+      "sizeBytes": 119296,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/mssmp3.asi",
+      "sha256": "41a29dc57fe4648c512441d0d6c08b855b46ccd7b8b5efb6dc580cb08fcc279e",
+      "sizeBytes": 150016,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/msssrs.flt",
+      "sha256": "817c2f8604f4325da11091884b44d7b141adc5c91f0a392293e6be4d9c9ed360",
+      "sizeBytes": 42496,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/Miles/mssvoice.asi",
+      "sha256": "71a4a1e0f8f4bc903c03112f0b8c29db031782e2cfe444e052c2efae5492180f",
+      "sizeBytes": 215040,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/NetCommUtilPlugin.dll",
+      "sha256": "fb1eb6d6273911af829fdce1fad38cad935ed0878e7452c413c017c5a772c270",
+      "sizeBytes": 237568,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RCCPitRecorder.dll",
+      "sha256": "4ff66734b8af3bf00df76f0161471e2b84cbced551f2254b2a9f2b19a0b0c87c",
+      "sizeBytes": 265216,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/rFactorSharedMemoryMap.dll",
+      "sha256": "ee5a9065de009e72632442e3899b3bdddd4d9a1dfcc7658ecc1ed89c6dbc0e23",
+      "sizeBytes": 303616,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/rFactorTrackIRPlugin.dll",
+      "sha256": "df05c8ab03434b0e70dac80f557bdd226c74693e171a2bf9637ec837df82208e",
+      "sizeBytes": 94208,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Config/RFETire.ini",
+      "sha256": "74347b22351a2ffac7b870806ce84110e5024b6e887cddb6449dbe6f91f082d4",
+      "sizeBytes": 3460,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Config/rfetrack.ini",
+      "sha256": "8ab774f66156b1b791992a99b02cefc79b4bd547c7e38c4ada0f64acb6e4de0d",
+      "sizeBytes": 74,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Movies/introISIRFE.bik",
+      "sha256": "8eec79baf0406415572d7a9ed7afd988effe344a1f4c7925b551468f3c812e6f",
+      "sizeBytes": 1381876,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/2001_Spa.wet",
+      "sha256": "e89aed69ecbfd16cfc47e573539bafe6fcc4b1cabfedc8cb21d3f5d14858a270",
+      "sizeBytes": 2108,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/2001_Spa_B.wet",
+      "sha256": "e89aed69ecbfd16cfc47e573539bafe6fcc4b1cabfedc8cb21d3f5d14858a270",
+      "sizeBytes": 2108,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/default.wet",
+      "sha256": "91822034d059ba504261a7989451ffed52e0b1cfa9d9cae2ec17523a3b86b646",
+      "sizeBytes": 3659,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Interlagos2006.wet",
+      "sha256": "30f44bc3fef7fdd2bda71770223e4b68c8d3cedc3f7db87e09465a81380155f0",
+      "sizeBytes": 1829,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Interlagos2006_B.wet",
+      "sha256": "30f44bc3fef7fdd2bda71770223e4b68c8d3cedc3f7db87e09465a81380155f0",
+      "sizeBytes": 1829,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Nuerburgring2006.wet",
+      "sha256": "7743eb95b44d8bc46910728c3e002b4a55d248bbea3c18f5cf70c805f6cf2198",
+      "sizeBytes": 1973,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Nuerburgring2006_B.wet",
+      "sha256": "7743eb95b44d8bc46910728c3e002b4a55d248bbea3c18f5cf70c805f6cf2198",
+      "sizeBytes": 1973,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Nurburgring2001.wet",
+      "sha256": "7743eb95b44d8bc46910728c3e002b4a55d248bbea3c18f5cf70c805f6cf2198",
+      "sizeBytes": 1973,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Nurburgring2001_B.wet",
+      "sha256": "7743eb95b44d8bc46910728c3e002b4a55d248bbea3c18f5cf70c805f6cf2198",
+      "sizeBytes": 1973,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Sepang2006.wet",
+      "sha256": "be60801ccda12eb69b290a5eb0fec27480fe96ed23e7c652e65087c3c3d96ada",
+      "sizeBytes": 2029,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Sepang2006_B.wet",
+      "sha256": "be60801ccda12eb69b290a5eb0fec27480fe96ed23e7c652e65087c3c3d96ada",
+      "sizeBytes": 2029,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Silverstone2006.wet",
+      "sha256": "f06904ea2866e828640f5f755086a9aad029bae403f8139201abcb7881506aef",
+      "sizeBytes": 2035,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Scripts/Weather/Silverstone2006_B.wet",
+      "sha256": "f06904ea2866e828640f5f755086a9aad029bae403f8139201abcb7881506aef",
+      "sizeBytes": 2035,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/License.txt",
+      "sha256": "4f77e4aa9032a3bcb02972b8a1d7fea6e4f9e0cec5fa05c9bb01b8b33d364679",
+      "sizeBytes": 2796,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFE Tire Development.pdf",
+      "sha256": "90024a806610753851cd2a0b64f877ea26e637b2cee54785ad899f31cf30e112",
+      "sizeBytes": 655864,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFE Weather Development.pdf",
+      "sha256": "58241cab6d5701183cd42622704a31ea1c42d56509b0f6c23e41646e6499f913",
+      "sizeBytes": 931023,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFETire-Changelog.txt",
+      "sha256": "103995859b6cfe5fbf68650601630f7bad94bc4c7bc2fe517f399c7ff33cc948",
+      "sizeBytes": 1502,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFETrack-Changelog.txt",
+      "sha256": "02ebeef05ad8d468b14901baae8f259ee99177c03e1b9f43a623c7d5ab541eb2",
+      "sizeBytes": 599,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFEWeather-Changelog.txt",
+      "sha256": "da9b058d066adf49f6316e0cb2ce2d432818daac747b6ff739663ca12e7b8c85",
+      "sizeBytes": 3669,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFE/Support/RFE_Manual_Eng.pdf",
+      "sha256": "a1be1bbbe0e54ac6e40f08572527f6eef40631356369eedcb1b241fb2bf4b59a",
+      "sizeBytes": 321081,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFETire.dll",
+      "sha256": "86cef192112aec8264e331d8510092b008ea8179b4b45300355df604b08f3a06",
+      "sizeBytes": 104448,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFETrack.dll",
+      "sha256": "7010c6d4e1e5d1f42cc09b3c1e0bf574df94812749428945cbd65d27dbcab396",
+      "sizeBytes": 72192,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "Plugins/RFEWeather.dll",
+      "sha256": "4719a29b1644b1f34149f2013329c4d3d5e4fb9ff6690f56e49e8c31c62074bd",
+      "sizeBytes": 123392,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ReplayFridge/Plugins/AudioFilter.dll",
+      "sha256": "c6816bd7b87ca306f43762d908b44be8ee12680e03216fb8c90e2e4f975a4d94",
+      "sizeBytes": 40960,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ReplayFridge/Plugins/AviExport.dll",
+      "sha256": "5244d1350c2c5457861fc0a1e74c224b460fa2db2bafbd3ce711ffbacef016ed",
+      "sizeBytes": 61440,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ReplayFridge/Plugins/ImageFilter.dll",
+      "sha256": "03581e65117e5302660a2425b058b14f0ee32be054f437a19d195728e19344e4",
+      "sizeBytes": 73728,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "ReplayFridge/Plugins/ImageTransitions.dll",
+      "sha256": "7fcf33cfe95afc10a9be48e2250d60c26d9279d625c373be4ce6157cb00ace98",
+      "sizeBytes": 49152,
+      "category": "Plugin",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "rFactor Dedicated.exe",
+      "sha256": "57832a1cbc7ada4516582d98ba26e12b6f08c6d7d5d31deb75a5d3006b2e6108",
+      "sizeBytes": 4116480,
+      "category": "CoreBinary",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "rFactor.exe",
+      "sha256": "90ddaef10084c4ea607da5608f2e19551bdb7c4bba7b3092ebe5a077f31f3a04",
+      "sizeBytes": 4838112,
+      "category": "CoreBinary",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "rFm/ANY_DEV_ONLY.rfm",
+      "sha256": "417b8cce36f8a395c0577e9b554e387ceada0f390a55fd671ea880d97a0eb5e0",
+      "sizeBytes": 5882,
+      "category": "ModConfig",
+      "lockDuringSession": true
+    },
+    {
+      "relativePath": "rFm/F1_Challenge.rfm",
+      "sha256": "8224cac68e8e406cb834a74bd33b998ceada8d27e280df8f9e95583bf26b2c0d",
+      "sizeBytes": 8838,
+      "category": "ModConfig",
+      "lockDuringSession": true
+    }
+  ]
+}

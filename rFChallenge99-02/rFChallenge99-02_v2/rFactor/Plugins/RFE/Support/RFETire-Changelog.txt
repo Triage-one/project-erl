@@ -1,0 +1,38 @@
+RFETire version 0.110
+- Increased debug information
+- Improved overall performance.
+- Option to show tire compounds on class column.
+
+0.109 Changelog
+- Updated to work with Windows 8.x
+- Fixed a security attribute on injected code causing crash on Windows Server 2012
+- Forced end of string on drivers name when broadcasting tire information
+- Fixed a bug when changing tire visibility of vehicles not yet loaded (multi-network car is loaded instead).
+- Fixed a bug when the server sends tire information to clients of joined clients (sometimes sent as rfetire plugin version network packet).
+
+0.108 Changelog
+- Updated to work with 1.255g version
+- Removed vc++ 2010 redistributable dependency
+- Additional error checking controls.
+
+0.107 Changelog
+- broadcast tires information on every event of players and AI.	
+
+0.106 Changelog
+- Saved session information log.
+- Fixed race condition for version mismatch on session restart.
+
+0.105 Changelog
+- Tire information is now broadcasted so other plugins can make use of this.
+- Different messages for missing plugin or incorrect plugin version 
+  when server has version check enabled.
+- Tire information is reset between sessions, so new players joining a 
+  previously used slot (without the plugin) do not get the latest user
+  tire configuration.
+- Fix for wrong version mismatch. 
+
+0.104 Changelog
+- Fixed issues with other rfactor plugins using or sharing socket control.
+
+0.103 changelog
+- First testing version

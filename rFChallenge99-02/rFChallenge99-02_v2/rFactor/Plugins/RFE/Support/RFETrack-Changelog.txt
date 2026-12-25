@@ -1,0 +1,21 @@
+RFETrack version 0.006
+- Updated to work with Windows 8.x
+- Fixed a security attribute on injected code causing crash on Windows Server 2012
+
+0.005 changelog
+- Removed VC++ redistributable dependency.
+- Included replay of introISIRFE.bik file at program startup.
+- Updated to work with rfactor 1.255g version.
+- Removed groove cleaning functionality.
+
+0.004 changelog
+- Removed track material changes because of weather.
+
+0.003 changelog
+- Overall performance improvements
+
+0.002 changelog
+- Fixed missing wetgroove reaction crash rfactor
+
+0.001 changelog
+- First testing version

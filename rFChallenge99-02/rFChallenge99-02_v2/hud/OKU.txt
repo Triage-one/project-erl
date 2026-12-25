@@ -1,0 +1,21 @@
+rFactor Oyun İçi Paneller (Taşınabilir Paket)
+=============================================
+
+Kurulum gerekmez (Python paketin içindedir).
+
+1. Bu ZIP dosyasını bir klasöre çıkar (ZIP içinden doğrudan çalıştırma).
+2. "Baslat.cmd" dosyasına çift tıkla.
+3. İlk açılışta rFactor.exe dosyasının bulunduğu oyun klasörünü seç.
+4. Oyun kapalıyken "Eklentileri kur ve yeniden başlat" düğmesine bas.
+   (Gerekli rFactorSharedMemoryMap.dll ve RCCPitRecorder.dll eklentileri
+   oyunun Plugins klasörüne çevrimdışı olarak kurulur.)
+5. rFactor'ı açıp piste çıktığında paneller otomatik görünür.
+
+İpuçları:
+- Panellerin oyun üzerinde görünmesi için rFactor pencereli veya çerçevesiz (borderless)
+  modda çalışmalıdır (Config.ini içinde WindowedMode=1). Özel tam ekran (WindowedMode=0)
+  modunda paneller oyunun arkasında kalır.
+- Çalışan herhangi bir rFactor 1 sürümü / modu otomatik algılanır.
+- Panelleri sürükleyerek istediğin yere taşıyabilirsin (konum otomatik kaydolur).
+- Bir paneli kapatmak için sağ tıkla veya sağ üstteki × simgesine bas.
+- Tüm konumları başlangıca döndürmek için ana pencerede "Panel konumlarını sıfırla"ya bas.

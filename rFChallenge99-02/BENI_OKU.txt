@@ -1,0 +1,21 @@
+============================================================
+  rFChallenge 1999-2002 - Arkadas Paketi (v2.1.0)
+============================================================
+
+[TR - HIZLI BASLANGIC]
+1. Bu klasoru istediginiz bir yere cikarin (ornek: C:\Games\rFChallenge99-02).
+2. Rf1Launcher.exe dosyasini calistirin (.NET veya Python kurmaniza gerek yoktur).
+3. Ilk acilista Ayarlar sekmesinden "rF Config.exe Calistir" butonuna basip ekran cozunurlugunuzu secin.
+   (HUD acikken oyun otomatik kenarsiz tam ekran calisir.)
+4. Ayarlar sekmesindeki "Surucu Profili Olusturucu" ile 6 hazir grafik profilinden (Alperen KISI Varsayilanlari dahil)
+   biriyle hemen kendi surucu profilinizi olusturabilir veya mevcut rFactor .plr / profil klasorunuzu ice aktarabilirsiniz.
+5. Sunucuya katilmak icin ustteki Hizli Baglan kutusuna arkadasinizin IP adresini yazin (ornek: 26.x.x.x veya 26.x.x.x:34297) ve KATIL'a basin.
+
+[EN - QUICK START]
+1. Extract this folder anywhere (e.g. C:\Games\rFChallenge99-02).
+2. Double-click Rf1Launcher.exe (no .NET or Python installation required).
+3. On first run, open Settings -> "Launch rF Config.exe" once to pick your display resolution.
+   (With HUD enabled, the game automatically runs in borderless fullscreen.)
+4. Open Settings -> "Driver Profile Creator & Importer" to instantly create a driver profile with one of 6 presets
+   (including Alperen KISI Defaults) or import your existing rFactor .plr file / profile folder.
+5. To join a friend's server, enter their IP in Quick-Connect (e.g. 26.x.x.x or 26.x.x.x:34297) and click JOIN.
