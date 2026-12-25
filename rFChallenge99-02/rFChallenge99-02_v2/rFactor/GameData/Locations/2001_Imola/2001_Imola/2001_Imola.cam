@@ -1,0 +1,254 @@
+.........patrickramirez....GTR2GTL............................
+
+TrackingCam=TRACKING000
+{
+  Position=(164.0, 7.0, -348.0)
+  Orientation=(0.05, -1.75, 0.0)
+  Fov=(0.0, 28.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(12.0)
+  Flags1=(1)
+  ActivationLocation=(203.0, 0.0, -432.0)7
+  ActivationRadius=(27.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING000
+{
+  Position=(164.0, 7.0, -348.0)
+  Orientation=(0.0, 1.4, 0.0)
+  Fov=(0.0, 28.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(12.0)
+  Flags1=(1)
+  ActivationLocation=(78.0, 0.0, -408.0)
+  ActivationRadius=(27.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING001
+{
+  Position=(328.0, 24.75, -416.0)
+  Orientation=(0.02, -1.98, 0.0)
+  Fov=(0.0, 30.0)
+  ClipPlanes=(3.0, 1000.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(91.0, 0.0, -350.0)
+  ActivationRadius=(30.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING001
+{
+  Position=(328.0, 24.75, -416.0)
+  Orientation=(0.02, -1.98, 0.0)
+  Fov=(0.0, 30.0)
+  ClipPlanes=(3.0, 1000.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(218.0, 0.0, -373.0)
+  ActivationRadius=(30.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING001
+{
+  Position=(328.0, 24.75, -416.0)
+  Orientation=(0.02, -1.98, 0.0)
+  Fov=(0.0, 30.0)
+  ClipPlanes=(3.0, 1000.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(286.0, 0.0, -416.0)
+  ActivationRadius=(50.0)
+  TrackingRate=(0.04)
+}
+TrackingCam=TRACKING002
+{
+  Position=(575.0, 25.0, -398.0)
+  Orientation=(0.02, -1.60, 0.0)
+  Fov=(0.0, 30.0)
+  ClipPlanes=(3.0, 850.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(499.0, 0.0, -411.0)
+  ActivationRadius=(120.0)
+  TrackingRate=(0.04)
+}
+TrackingCam=TRACKING003
+{
+  Position=(902.0, 22.0, -192.0)
+  Fov=(0.0, 28.0)
+  ClipPlanes=(3.0, 1250.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(751.0, 0.0, -295.0)
+  ActivationRadius=(130.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING004
+{
+  Position=(1045.0, 17.0, 259.0)
+  Fov=(0.0, 27.0)
+  ClipPlanes=(3.0, 900.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(940.0, 9.0, -8.0)
+  ActivationRadius=(30.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING004
+{
+  Position=(1045.0, 17.0, 259.0)
+  Fov=(0.0, 27.0)
+  ClipPlanes=(3.0, 900.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(996.0, 9.0, 163.0)
+  ActivationRadius=(100.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING005
+{
+  Position=(1223.0, 16.0, 494.0)
+  Fov=(0.0, 26.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(1019.0, 0.0, 302.0)
+  ActivationRadius=(30.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING005
+{
+  Position=(1223.0, 16.0, 494.0)
+  Fov=(0.0, 26.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(1140.0, 0.0, 390.0)
+  ActivationRadius=(110.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING006
+{
+  Position=(879.0, 0.5, 456.0)
+  Fov=(0.0, 35.0)
+  ClipPlanes=(3.0, 1150.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(1021.0, 0.0, 482.0)
+  ActivationRadius=(60.0)
+  TrackingRate=(0.02)
+}
+TrackingCam=TRACKING007
+{
+  Position=(535.0, -7.5, 469.0)
+  Fov=(0.0, 26.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(630.0, 0.0, 479.0)
+  ActivationRadius=(145.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING009
+{
+  Position=(562.5, 16.2, 15.0)
+  Fov=(0.0, 27.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(532.0, 0.0, 137.0)
+  ActivationRadius=(175.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING010
+{
+  Position=(115.0, -0.5, -11.0)
+  Fov=(0.0, 27.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(260.0, 0.0, 1.0)
+  ActivationRadius=(120.0)
+  TrackingRate=(5.0)
+}
+TrackingCam=TRACKING011
+{
+  Position=(-64.0, -3.0, 24.0)
+  Fov=(0.0, 26.0)
+  ClipPlanes=(5.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-44.0, 0.0, -8.7)
+  ActivationRadius=(70.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING012
+{
+  Position=(-379.0, 4.0, -192.0)
+  Fov=(0.0, 29.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-247.0, 0.0, -93.0)
+  ActivationRadius=(145.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING013
+{
+  Position=(-678.0, 21.0, -413.0)
+  Fov=(0.0, 30.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-520.0, 0.0, -330.0)
+  ActivationRadius=(105.0)
+  TrackingRate=(0.0)
+}
+StaticCam=STATIC014
+{
+  Position=(-501.0, 27.75, -496.0)
+  Orientation=(0.06, -1.63, -0.03)
+  Fov=(0.0, 27.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(12.0)
+  Flags1=(1)
+  ActivationLocation=(-500.0, 0.0, -487.0)
+  ActivationRadius=(45.0)
+  TrackingRate=(0.0)
+}
+StaticCam=STATIC015
+{
+  Position=(-415.0, 27.75, -437.0)
+  Orientation=(0.05, 1.67, 0.0)
+  Fov=(0.0, 29.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-416.0, 0.0, -440.0)
+  ActivationRadius=(55.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING016
+{
+  Position=(-12.0, 24.0, -369.0)
+  Fov=(0.0, 28.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-237.0, 0.0, -382.0)
+  ActivationRadius=(40.0)
+  TrackingRate=(0.0)
+}
+TrackingCam=TRACKING016
+{
+  Position=(-12.0, 24.0, -372.0)
+  Fov=(0.0, 28.0)
+  ClipPlanes=(3.0, 840.0)
+  LODMultiplier=(15.0)
+  Flags1=(1)
+  ActivationLocation=(-44.0, 0.0, -363.0)
+  ActivationRadius=(55.0)
+  TrackingRate=(0.0)
+}
+
+
