@@ -1,4 +1,4 @@
-# rFChallenge 99-02 (Friends Pack v3.0.2)
+# rFChallenge 99-02 (Friends Pack v3.0.3)
 
 rFactor tabanlı **rFChallenge 1999-2002** arkadaş paketi, özel HUD ve Launcher içeren tek parça (LFS'siz) Private Git reposudur.
 

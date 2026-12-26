@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modId": "F1_Challenge_1999_2002_v3-3.0.0",
-  "generatedUtc": "2026-12-26T01:08:36.9782144+00:00",
+  "modId": "F1_Challenge_1999_2002_v3-3.0.3",
+  "generatedUtc": "2026-12-26T16:49:05.5649641+00:00",
   "signerKeyId": "09992f20149e94ca",
   "policy": {
     "requireX86": true,
@@ -45,8 +45,8 @@
     },
     {
       "relativePath": "d3d9.dll",
-      "sha256": "3ee9ba012457d25e702b827c8f998a815a64c7c766252b2239223ce06bbb5b85",
-      "sizeBytes": 209920,
+      "sha256": "03833f5808ffab908c5a63f26cc8756fc3796d7db1d05831cbcf5661dd09fbe5",
+      "sizeBytes": 210432,
       "category": "RootDll",
       "lockDuringSession": true
     },
