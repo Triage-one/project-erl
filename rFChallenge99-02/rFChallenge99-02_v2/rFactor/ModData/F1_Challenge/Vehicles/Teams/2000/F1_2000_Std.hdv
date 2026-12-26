@@ -231,7 +231,7 @@ BrakePressureSetting=6
 HandbrakePressRange=(0.00, 0.05, 1) // disabled for F1 ... intended for rally-type cars
 HandbrakePressSetting=0
 AutoUpshiftGripThresh=0.63          // auto upshift waits until all driven wheels have this much grip (reasonable range: 0.4-0.9)
-AutoDownshiftGripThresh=0.63        // auto downshift waits until all driven wheels have this much grip (reasonable range: 0.4-0.9)
+AutoDownshiftGripThresh=0.82        // auto downshift waits until all driven wheels have this much grip (reasonable range: 0.4-0.9)
 TractionControlGrip=(1.00, 0.20)    // average driven wheel grip multiplied by 1st number, then added to 2nd
 TractionControlLevel=(0.30, 0.90)   // effect of grip on throttle for low TC and high TC
 ABS4Wheel=1                         // 0 = old-style single brake pulse, 1 = more effective 4-wheel ABS
