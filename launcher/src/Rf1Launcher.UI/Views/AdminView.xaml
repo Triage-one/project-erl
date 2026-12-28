@@ -1,0 +1,128 @@
+<UserControl x:Class="Rf1Launcher.UI.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Rf1Launcher.UI.Services">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 1. Ed25519 Keypair Generator -->
+            <Border Grid.Row="0" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="{Binding [Adm_SectionKeyGen], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" Margin="0" />
+                        <Button Content="{Binding [Adm_GenerateSaveKey], Source={x:Static svc:LocalizationService.Instance}}"
+                                Command="{Binding GenerateAndSaveKeyPairCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                HorizontalAlignment="Right" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Adm_GeneratedKeyId], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding GeneratedKeyId, Mode=OneWay}" Style="{StaticResource CopyableMonoTextBoxStyle}" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Adm_PublicKeyBase64], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding GeneratedPublicKeyBase64, Mode=OneWay}" Style="{StaticResource CopyableMonoTextBoxStyle}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Adm_KeySaveStatus], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding KeySaveStatus}" Style="{StaticResource MonoValueStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Manifest Builder & Signer -->
+            <Border Grid.Row="1" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Adm_SectionManifest], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="36" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Adm_AdminKeyFile], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SigningKeyPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,8,3" />
+                        <Button Grid.Row="0" Grid.Column="2" Content="{Binding [Common_Browse], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BrowseSigningKeyCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Adm_ModIdentifier], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ModId, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,8,3" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="{Binding [Adm_BuildAndSign], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BuildAndSignManifestCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <CheckBox Content="{Binding [Adm_AllowLaa], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding AllowLargeAddressAware}" Margin="0,0,20,0" />
+                        <CheckBox Content="{Binding [Adm_IncludeVehicleMas], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding IncludeVehicleMas}" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding ManifestBuildStatus}" Style="{StaticResource MonoValueStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- 3. PE LAA Inspector -->
+            <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Adm_SectionPe], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding [Adm_TargetExe], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Column="1" Text="{Binding PeTargetPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" />
+                        <Button Grid.Column="2" Content="{Binding [Common_Browse], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BrowsePeFileCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                        <Button Grid.Column="3" Content="{Binding [Adm_InspectPe], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding InspectGameExeCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="165" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                            <RowDefinition Height="24" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Adm_PeValidity], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding PeValidText}" Style="{StaticResource MonoValueStyle}" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Adm_PeArch], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding PeArchText}" Style="{StaticResource MonoValueStyle}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Adm_PeLaaFlag], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PeLaaText}" Style="{StaticResource MonoValueStyle}" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Adm_PeFileSize], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding PeFileSizeText}" Style="{StaticResource MonoValueStyle}" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Adm_PeSha256], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding PeSha256Text, Mode=OneWay}" Style="{StaticResource CopyableMonoTextBoxStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

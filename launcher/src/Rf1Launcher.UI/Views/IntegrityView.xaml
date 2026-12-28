@@ -1,0 +1,119 @@
+<UserControl x:Class="Rf1Launcher.UI.Views.IntegrityView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Rf1Launcher.UI.Services">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="14" />
+            <RowDefinition Height="175" />
+        </Grid.RowDefinitions>
+
+        <!-- Action Bar -->
+        <Border Grid.Row="0" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [Int_SectionTitle], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding SummaryText}" Style="{StaticResource MonoValueStyle}" />
+                    <TextBlock Text="{Binding RepairStatusText}" Style="{StaticResource MonoValueStyle}" Foreground="{StaticResource AccentOrangeBrush}" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox ItemsSource="{Binding CategoryFilters}"
+                              SelectedIndex="{Binding SelectedCategoryIndex}"
+                              Width="145"
+                              Margin="0,0,10,0" />
+                    <Button Content="{Binding [Int_RepairFromVault], Source={x:Static svc:LocalizationService.Instance}}"
+                            Command="{Binding RepairFromVaultCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="0,0,10,0" />
+                    <Button Content="{Binding [Int_VerifyNow], Source={x:Static svc:LocalizationService.Instance}}"
+                            Command="{Binding VerifyNowCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="18,8" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Categorized Manifest File Verification List -->
+        <Border Grid.Row="1" Style="{StaticResource PanelBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding [Int_SectionTracked], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredEntries}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{Binding [Int_ColCategory], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Category}" Width="95" />
+                        <DataGridTextColumn Header="{Binding [Int_ColRelativePath], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding RelativePath}" Width="*" />
+                        <DataGridTextColumn Header="{Binding [Int_ColSizeBytes], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding SizeBytes, StringFormat=N0}" Width="105" />
+                        <DataGridCheckBoxColumn Header="{Binding [Int_ColLock], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding LockDuringSession}" Width="50" />
+                        <DataGridTextColumn Header="{Binding [Int_ColSha256], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Sha256}" Width="210" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Bottom Split: Allowlist Viewer & Mismatch Breakdown -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.9*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="1.1*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Approved Plugins & Root DLL Allowlist -->
+            <Border Grid.Column="0" Style="{StaticResource PanelBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Int_ApprovedRootDlls], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                    <ListBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding ApprovedRootDlls}" />
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding [Int_ApprovedPlugins], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                    <ListBox Grid.Row="1" Grid.Column="2" ItemsSource="{Binding ApprovedPlugins}" />
+                </Grid>
+            </Border>
+
+            <!-- Mismatch Breakdown -->
+            <Border Grid.Column="2" Style="{StaticResource PanelBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{Binding [Int_ViolationBreakdown], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Violations}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{Binding [Int_ColKind], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Kind}" Width="125" />
+                            <DataGridTextColumn Header="{Binding [Int_ColPath], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding RelativePath}" Width="135" />
+                            <DataGridTextColumn Header="{Binding [Int_ColMessage], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Message}" Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                        <Setter Property="ToolTip" Value="{Binding Message}" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

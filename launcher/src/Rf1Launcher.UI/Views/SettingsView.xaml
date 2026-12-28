@@ -1,0 +1,1621 @@
+<UserControl x:Class="Rf1Launcher.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Rf1Launcher.UI.Services">
+    <UserControl.Resources>
+        <!-- Category Sidebar Group Label -->
+        <Style x:Key="SettingsGroupLabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="14,14,12,6" />
+        </Style>
+
+        <!-- Category Sidebar Item Button (rF2 Sharp Theme) -->
+        <Style x:Key="SettingsCategoryButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="3,0,0,0" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="12,10,12,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="GroupName" Value="SettingsCategoryNav" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BgElevatedBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BgPrimaryBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentOrangeBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Category Page Header -->
+        <Style x:Key="CategoryPageTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+
+        <Style x:Key="CategoryPageSubtitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,4,0,16" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Settings Category Sidebar -->
+        <Border Grid.Column="0"
+                Background="{StaticResource BgPanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,6,0,14">
+                    <!-- GROUP: GAME -->
+                    <TextBlock Text="{Binding [Set_GroupGame], Source={x:Static svc:LocalizationService.Instance}}"
+                               Style="{StaticResource SettingsGroupLabelStyle}" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatHudLang], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="0" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatDisplayGraphics], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="1" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatControls], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="2" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatDifficulty], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=3, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="3" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatProfile], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=4, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="4" />
+
+                    <!-- GROUP: SYSTEM -->
+                    <TextBlock Text="{Binding [Set_GroupSystem], Source={x:Static svc:LocalizationService.Instance}}"
+                               Style="{StaticResource SettingsGroupLabelStyle}" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatPaths], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=5, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="5" />
+
+                    <RadioButton Style="{StaticResource SettingsCategoryButtonStyle}"
+                                 Content="{Binding [Set_CatLaunchSec], Source={x:Static svc:LocalizationService.Instance}}"
+                                 IsChecked="{Binding SelectedCategoryIndex, Converter={StaticResource IntEqualsConverter}, ConverterParameter=6, Mode=OneWay}"
+                                 Command="{Binding SelectCategoryCommand}"
+                                 CommandParameter="6" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Right Pane: Category Content + Pinned Save Footer -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TabControl Grid.Row="0"
+                        SelectedIndex="{Binding SelectedCategoryIndex}"
+                        Background="{StaticResource BgPrimaryBrush}"
+                        BorderThickness="0"
+                        Padding="0">
+                <TabControl.ItemContainerStyle>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </Style>
+                </TabControl.ItemContainerStyle>
+
+                <!-- CATEGORY 0: IN-GAME & LANGUAGE (OPTIONAL SETTINGS) -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <TextBlock Text="{Binding [Set_CatHudLang], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageTitleStyle}" />
+                            <TextBlock Text="{Binding [Set_CatHudLangDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageSubtitleStyle}" />
+
+                            <!-- Optional Settings Card (HUD & Language) -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16">
+                                <StackPanel>
+                                    <Border BorderBrush="{StaticResource BorderBrush}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="0,0,0,10"
+                                            Margin="0,0,0,14">
+                                        <TextBlock Text="{Binding [Home_InGameOptionsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                   Foreground="{StaticResource AccentOrangeBrush}"
+                                                   FontFamily="{StaticResource UiFont}"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   HorizontalAlignment="Center" />
+                                    </Border>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.25*" />
+                                            <ColumnDefinition Width="18" />
+                                            <ColumnDefinition Width="0.85*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left: In-Game HUD Panels -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding [Home_HudSubSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                       Style="{StaticResource SectionHeaderStyle}"
+                                                       Margin="0,0,0,8" />
+                                            <Grid Margin="0,0,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox Grid.Column="0"
+                                                          Content="{Binding [Home_EnableHudCheckbox], Source={x:Static svc:LocalizationService.Instance}}"
+                                                          IsChecked="{Binding EnableInGameHud}"
+                                                          FontWeight="SemiBold"
+                                                          VerticalAlignment="Center" />
+                                                <Button Grid.Column="1"
+                                                        Content="{Binding [Home_ConfigureHudBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                        Command="{Binding ConfigureHudCommand}"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Padding="12,5" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding [Home_HudWindowedNote], Source={x:Static svc:LocalizationService.Instance}}"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       FontSize="11"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,0,0,10" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="130" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="22" />
+                                                    <RowDefinition Height="22" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Home_HudBundleLabel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                                           Text="{Binding HudBundleStatusText}"
+                                                           Foreground="{Binding HudAvailable, Converter={StaticResource BoolToStatusBrushConverter}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding HudBundleStatusText}" />
+
+                                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Home_HudPluginsLabel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                                           Text="{Binding HudPluginsStatusText}"
+                                                           Foreground="{Binding HudPluginsInstalled, Converter={StaticResource BoolToStatusBrushConverter}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding HudPluginsStatusText}" />
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <!-- Right: Game Language -->
+                                        <Border Grid.Column="2"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1,0,0,0"
+                                                Padding="16,0,0,0">
+                                            <StackPanel VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding [Home_LanguageSubSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           Style="{StaticResource SectionHeaderStyle}"
+                                                           Margin="0,0,0,8" />
+                                                <CheckBox Content="{Binding [Home_TurkishGameCheckbox], Source={x:Static svc:LocalizationService.Instance}}"
+                                                          IsChecked="{Binding UseTurkishGameTranslation}"
+                                                          FontWeight="SemiBold"
+                                                          Margin="0,4,0,10" />
+                                                <TextBlock Text="{Binding [Home_TurkishDictLabel], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           Style="{StaticResource FieldLabelStyle}"
+                                                           Margin="0,0,0,3" />
+                                                <TextBlock Text="{Binding TurkishDictionaryStatusText}"
+                                                           Foreground="{Binding TurkishDictionaryPresent, Converter={StaticResource BoolToStatusBrushConverter}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 1: DISPLAY & GRAPHICS (TWO-WAY SYNCED WITH CONFIG.INI & .PLR) -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding [Set_CatDisplayGraphics], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource CategoryPageTitleStyle}" />
+                                    <TextBlock Text="{Binding [Set_CatDisplayGraphicsDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource CategoryPageSubtitleStyle}" />
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="{Binding [Common_Refresh], Source={x:Static svc:LocalizationService.Instance}}"
+                                        Command="{Binding ReloadDisplayAndGraphicsCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        VerticalAlignment="Top"
+                                        Padding="12,6" />
+                            </Grid>
+
+                            <!-- Live Sync Status Bar -->
+                            <Border Background="{StaticResource BgInputBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    Padding="12,8"
+                                    Margin="0,0,0,14">
+                                <TextBlock Text="{Binding DisplayGraphicsSyncStatus}"
+                                           Style="{StaticResource MonoValueStyle}"
+                                           Foreground="{StaticResource StatusVerifiedBrush}"
+                                           FontSize="11"
+                                           TextWrapping="Wrap" />
+                            </Border>
+
+                            <!-- Quick Quality Presets -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="16,14" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_PresetsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <UniformGrid Columns="4">
+                                        <Button Content="{Binding [Set_PresetLow], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ApplyGraphicsPresetCommand}"
+                                                CommandParameter="Low"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,0"
+                                                Padding="10,8" />
+                                        <Button Content="{Binding [Set_PresetMedium], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ApplyGraphicsPresetCommand}"
+                                                CommandParameter="Medium"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,0"
+                                                Padding="10,8" />
+                                        <Button Content="{Binding [Set_PresetHigh], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ApplyGraphicsPresetCommand}"
+                                                CommandParameter="High"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,8,0"
+                                                Padding="10,8" />
+                                        <Button Content="{Binding [Set_PresetUltra], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ApplyGraphicsPresetCommand}"
+                                                CommandParameter="Ultra"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Padding="10,8" />
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Display Settings (Config.ini) -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding [Set_DisplayConfigSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                   Style="{StaticResource SectionHeaderStyle}"
+                                                   Margin="0" />
+                                        <Button Grid.Column="1"
+                                                Content="{Binding [Set_LaunchRfConfig], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding LaunchRfConfigCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Padding="12,5" />
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding [Set_Dx7Warning], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Visibility="{Binding ShowDx7Warning, Converter={StaticResource BoolToVisibilityConverter}}"
+                                               Foreground="{StaticResource StatusWarningBrush}"
+                                               FontSize="11"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10" />
+
+                                    <Grid IsEnabled="{Binding ConfigIniExists}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="32" />
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Left Column -->
+                                        <Grid Grid.Row="0" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_ShaderLevel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1"
+                                                      ItemsSource="{Binding ShaderLevelOptions}"
+                                                      DisplayMemberPath="Label"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding DisplayShaderLevel, Mode=TwoWay}"
+                                                      Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_Fsaa], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1"
+                                                      ItemsSource="{Binding FsaaOptions}"
+                                                      DisplayMemberPath="Label"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding DisplayFsaa, Mode=TwoWay}"
+                                                      Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_RefreshRate], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1"
+                                                      ItemsSource="{Binding RefreshRateOptions}"
+                                                      DisplayMemberPath="Label"
+                                                      SelectedValuePath="Value"
+                                                      SelectedValue="{Binding DisplayVideoRefresh, Mode=TwoWay}"
+                                                      Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_ResolutionMode], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding DisplayVideoModeText}" Style="{StaticResource MonoValueStyle}" Foreground="{StaticResource TextSecondaryBrush}" />
+                                        </Grid>
+
+                                        <!-- Right Column Checkboxes -->
+                                        <CheckBox Grid.Row="0" Grid.Column="2"
+                                                  Content="{Binding [Set_WindowedMode], Source={x:Static svc:LocalizationService.Instance}}"
+                                                  IsChecked="{Binding DisplayWindowedMode}"
+                                                  VerticalAlignment="Center" />
+
+                                        <CheckBox Grid.Row="1" Grid.Column="2"
+                                                  Content="{Binding [Set_VSync], Source={x:Static svc:LocalizationService.Instance}}"
+                                                  IsChecked="{Binding DisplayVSync}"
+                                                  VerticalAlignment="Center" />
+
+                                        <CheckBox Grid.Row="2" Grid.Column="2"
+                                                  Content="{Binding [Set_WidescreenUI], Source={x:Static svc:LocalizationService.Instance}}"
+                                                  IsChecked="{Binding DisplayWidescreenUi}"
+                                                  VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- In-Game Graphics Settings (.PLR) -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_PlrGraphicsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+
+                                    <TextBlock Text="{Binding [Set_NoPlrWarning], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Visibility="{Binding PlrGraphicsExists, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"
+                                               Foreground="{StaticResource StatusWarningBrush}"
+                                               FontSize="11"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10" />
+
+                                    <Grid IsEnabled="{Binding PlrGraphicsExists}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Left Column -->
+                                        <Grid Grid.Row="0" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_TrackDetail], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Detail4Options}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrTrackDetail, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_PlayerDetail], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Detail4Options}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrPlayerDetail, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_OpponentDetail], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Detail4Options}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrOpponentDetail, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_TextureDetail], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Detail4Options}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrTextureDetail, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="4" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_TextureFilter], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding TextureFilterOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrTextureFilter, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="5" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="155" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_SpecialFx], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding SpecialFxOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrSpecialFx, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <!-- Right Column -->
+                                        <Grid Grid.Row="0" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_Shadows], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ShadowsOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrShadows, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_ShadowBlur], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ShadowBlurOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrShadowBlur, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_Rearview], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding RearviewOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PlrRearview, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="3" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_MaxVisibleVehicles], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <TextBox Grid.Column="1" Text="{Binding PlrMaxVisibleVehiclesText, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="4" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_VerticalFov], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <TextBox Grid.Column="1" Text="{Binding PlrVerticalFovText, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="5" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="165" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_MaxFramerate], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <TextBox Grid.Column="1" Text="{Binding PlrMaxFramerateText, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="0,3" />
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 2: CONTROLS (LIVE STEERING & PEDALS TELEMETRY) -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <TextBlock Text="{Binding [Set_CatControls], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageTitleStyle}" />
+                            <TextBlock Text="{Binding [Set_CatControlsDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageSubtitleStyle}" />
+
+                            <!-- Device Selection Bar -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="16,14" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_CtrlDeviceSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding [Set_CtrlDeviceLabel], Source={x:Static svc:LocalizationService.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}" />
+                                        <ComboBox Grid.Column="1"
+                                                  ItemsSource="{Binding ControllerDevices}"
+                                                  DisplayMemberPath="DisplayName"
+                                                  SelectedItem="{Binding SelectedControllerDevice, Mode=TwoWay}"
+                                                  Margin="0,0,10,0" />
+                                        <Button Grid.Column="2"
+                                                Content="{Binding [Set_CtrlScanBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ScanControllersCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Padding="14,6" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding ControllerStatusText}"
+                                               Foreground="{Binding IsControllerConnected, Converter={StaticResource BoolToStatusBrushConverter}}"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="11"
+                                               Margin="0,10,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Live In-Game Style Steering & Pedals Card -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_CtrlLiveInputsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.25*" />
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="1*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left: Steering Wheel & Bi-Directional Bar -->
+                                        <Border Grid.Column="0"
+                                                Background="{StaticResource BgInputBrush}"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1"
+                                                Padding="16,14">
+                                            <StackPanel VerticalAlignment="Center">
+                                                <Grid Margin="0,0,0,12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="{Binding [Set_CtrlSteering], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontWeight="Bold"
+                                                               FontSize="11.5" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding SteeringDisplayText}"
+                                                               Foreground="{StaticResource AccentOrangeBrush}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontWeight="Bold"
+                                                               FontSize="14" />
+                                                </Grid>
+
+                                                <!-- Rotating Minimal Steering Wheel Vector -->
+                                                <Grid Width="86" Height="86" HorizontalAlignment="Center" Margin="0,2,0,14">
+                                                    <Grid RenderTransformOrigin="0.5,0.5">
+                                                        <Grid.RenderTransform>
+                                                            <RotateTransform Angle="{Binding SteeringWheelAngle}" />
+                                                        </Grid.RenderTransform>
+                                                        <Ellipse Stroke="{StaticResource BorderLightBrush}" StrokeThickness="7" />
+                                                        <!-- Top Center Orange Marker -->
+                                                        <Rectangle Width="8" Height="10" Fill="{StaticResource AccentOrangeBrush}" VerticalAlignment="Top" HorizontalAlignment="Center" />
+                                                        <!-- Spokes -->
+                                                        <Rectangle Height="6" Fill="{StaticResource BorderLightBrush}" VerticalAlignment="Center" Margin="6,0" />
+                                                        <Rectangle Width="6" Height="36" Fill="{StaticResource BorderLightBrush}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                                                        <Ellipse Width="18" Height="18" Fill="{StaticResource BgPanelBrush}" Stroke="{StaticResource AccentOrangeBrush}" StrokeThickness="2" />
+                                                    </Grid>
+                                                </Grid>
+
+                                                <!-- Bi-directional Steering Bar -->
+                                                <Grid Height="18">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="2" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <ProgressBar Grid.Column="0"
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding SteeringLeftPercent, Mode=OneWay}"
+                                                                 FlowDirection="RightToLeft"
+                                                                 Background="{StaticResource BgElevatedBrush}"
+                                                                 Foreground="{StaticResource AccentOrangeBrush}"
+                                                                 BorderThickness="0" />
+                                                    <Rectangle Grid.Column="1" Fill="{StaticResource TextPrimaryBrush}" />
+                                                    <ProgressBar Grid.Column="2"
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding SteeringRightPercent, Mode=OneWay}"
+                                                                 Background="{StaticResource BgElevatedBrush}"
+                                                                 Foreground="{StaticResource AccentOrangeBrush}"
+                                                                 BorderThickness="0" />
+                                                </Grid>
+
+                                                <Grid Margin="0,6,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlLeft], Source={x:Static svc:LocalizationService.Instance}}" Foreground="{StaticResource TextMutedBrush}" FontFamily="{StaticResource MonoFont}" FontSize="10" HorizontalAlignment="Left" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding [Set_CtrlCenter], Source={x:Static svc:LocalizationService.Instance}}" Foreground="{StaticResource TextMutedBrush}" FontFamily="{StaticResource MonoFont}" FontSize="10" HorizontalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding [Set_CtrlRight], Source={x:Static svc:LocalizationService.Instance}}" Foreground="{StaticResource TextMutedBrush}" FontFamily="{StaticResource MonoFont}" FontSize="10" HorizontalAlignment="Right" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Right: Vertical Pedal Bars (Clutch / Brake / Throttle) -->
+                                        <Border Grid.Column="2"
+                                                Background="{StaticResource BgInputBrush}"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1"
+                                                Padding="16,14">
+                                            <UniformGrid Columns="3">
+                                                <!-- Clutch -->
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding ClutchDisplayText}"
+                                                               Foreground="{StaticResource StatusLockedBrush}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontWeight="Bold"
+                                                               FontSize="12"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,0,0,6" />
+                                                    <ProgressBar Orientation="Vertical"
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding ClutchPercent, Mode=OneWay}"
+                                                                 Width="34" Height="130"
+                                                                 Background="{StaticResource BgElevatedBrush}"
+                                                                 Foreground="{StaticResource StatusLockedBrush}"
+                                                                 BorderBrush="{StaticResource BorderBrush}"
+                                                                 BorderThickness="1" />
+                                                    <TextBlock Text="{Binding [Set_CtrlClutch], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontWeight="Bold"
+                                                               FontSize="10.5"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,8,0,0" />
+                                                </StackPanel>
+
+                                                <!-- Brake -->
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding BrakeDisplayText}"
+                                                               Foreground="{StaticResource StatusMismatchBrush}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontWeight="Bold"
+                                                               FontSize="12"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,0,0,6" />
+                                                    <ProgressBar Orientation="Vertical"
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding BrakePercent, Mode=OneWay}"
+                                                                 Width="34" Height="130"
+                                                                 Background="{StaticResource BgElevatedBrush}"
+                                                                 Foreground="{StaticResource StatusMismatchBrush}"
+                                                                 BorderBrush="{StaticResource BorderBrush}"
+                                                                 BorderThickness="1" />
+                                                    <TextBlock Text="{Binding [Set_CtrlBrake], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontWeight="Bold"
+                                                               FontSize="10.5"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,8,0,0" />
+                                                </StackPanel>
+
+                                                <!-- Throttle -->
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding ThrottleDisplayText}"
+                                                               Foreground="{StaticResource StatusVerifiedBrush}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontWeight="Bold"
+                                                               FontSize="12"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,0,0,6" />
+                                                    <ProgressBar Orientation="Vertical"
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding ThrottlePercent, Mode=OneWay}"
+                                                                 Width="34" Height="130"
+                                                                 Background="{StaticResource BgElevatedBrush}"
+                                                                 Foreground="{StaticResource StatusVerifiedBrush}"
+                                                                 BorderBrush="{StaticResource BorderBrush}"
+                                                                 BorderThickness="1" />
+                                                    <TextBlock Text="{Binding [Set_CtrlThrottle], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontWeight="Bold"
+                                                               FontSize="10.5"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,8,0,0" />
+                                                </StackPanel>
+                                            </UniformGrid>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- WinMM DirectInput Axis Mapping (Shown for Wheels/Joysticks) -->
+                            <Border Style="{StaticResource PanelBorderStyle}"
+                                    Padding="16,14"
+                                    Margin="0,0,0,14"
+                                    Visibility="{Binding IsWinMmControllerSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_CtrlAxisMappingSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="34" />
+                                            <RowDefinition Height="34" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="90" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlSteering], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding AxisChoiceOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MapSteeringAxis, Mode=TwoWay}" Margin="0,2,8,2" />
+                                            <CheckBox Grid.Column="2" Content="{Binding [Set_CtrlInvert], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding InvertSteeringAxis}" VerticalAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="0" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="90" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlThrottle], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding AxisChoiceOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MapThrottleAxis, Mode=TwoWay}" Margin="0,2,8,2" />
+                                            <CheckBox Grid.Column="2" Content="{Binding [Set_CtrlInvert], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding InvertThrottleAxis}" VerticalAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="90" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlBrake], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding AxisChoiceOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MapBrakeAxis, Mode=TwoWay}" Margin="0,2,8,2" />
+                                            <CheckBox Grid.Column="2" Content="{Binding [Set_CtrlInvert], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding InvertBrakeAxis}" VerticalAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="90" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlClutch], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding AxisChoiceOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MapClutchAxis, Mode=TwoWay}" Margin="0,2,8,2" />
+                                            <CheckBox Grid.Column="2" Content="{Binding [Set_CtrlInvert], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding InvertClutchAxis}" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Raw Axes & Pressed Buttons Readout -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="16,12" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_CtrlRawSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}"
+                                               Margin="0,0,0,6" />
+                                    <TextBlock Text="{Binding RawAxesDisplayText}"
+                                               Style="{StaticResource MonoValueStyle}"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               FontSize="11"
+                                               Margin="0,0,0,4" />
+                                    <TextBlock Text="{Binding PressedButtonsDisplayText}"
+                                               Style="{StaticResource MonoValueStyle}"
+                                               Foreground="{StaticResource AccentOrangeBrush}"
+                                               FontSize="11" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Sensitivity & Deadzone Settings (Controller.ini) -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding [Set_CtrlSensitivitySection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                   Style="{StaticResource SectionHeaderStyle}"
+                                                   Margin="0" />
+                                        <Button Grid.Column="1"
+                                                Content="{Binding [Set_CtrlSensApplyBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ApplyControllerSensitivityCommand}"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Padding="14,5" />
+                                    </Grid>
+
+                                    <StackPanel IsEnabled="{Binding ControllerIniExists}">
+                                        <!-- Top 2-Column Split: Left = Analog Gamepad/Wheel Axes, Right = Keyboard Digital Rates -->
+                                        <Grid Margin="0,0,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.35*" />
+                                                <ColumnDefinition Width="14" />
+                                                <ColumnDefinition Width="1*" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- SUB-CARD 1: GAMEPAD / WHEEL ANALOG AXES -->
+                                            <Border Grid.Column="0"
+                                                    Background="{StaticResource BgInputBrush}"
+                                                    BorderBrush="{StaticResource BorderBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="14,12">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding [Set_CtrlAnalogSubHeader], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource AccentOrangeBrush}"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Margin="0,0,0,4" />
+                                                    <TextBlock Text="{Binding [Set_CtrlAnalogNote], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontSize="10.5"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,0,0,10" />
+
+                                                    <!-- Column Headers -->
+                                                    <Grid Margin="0,0,0,6">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="105" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="0.85*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="1" Text="{Binding [Set_CtrlSensCol], Source={x:Static svc:LocalizationService.Instance}}" Foreground="{StaticResource TextMutedBrush}" FontSize="10" FontWeight="Bold" />
+                                                        <TextBlock Grid.Column="3" Text="{Binding [Set_CtrlDeadCol], Source={x:Static svc:LocalizationService.Instance}}" Foreground="{StaticResource TextMutedBrush}" FontSize="10" FontWeight="Bold" />
+                                                    </Grid>
+
+                                                    <!-- Axis X (Steering) -->
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="105" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="38" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="0.85*" />
+                                                            <ColumnDefinition Width="34" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlAxisXName], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensAxisX, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensAxisX, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                        <Slider Grid.Column="4" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DeadAxisX, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="5" Text="{Binding DeadAxisX, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <!-- Axis Y (Throttle) -->
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="105" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="38" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="0.85*" />
+                                                            <ColumnDefinition Width="34" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlAxisYName], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensAxisY, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensAxisY, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                        <Slider Grid.Column="4" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DeadAxisY, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="5" Text="{Binding DeadAxisY, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <!-- Axis Z (Brake) -->
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="105" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="38" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="0.85*" />
+                                                            <ColumnDefinition Width="34" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlAxisZName], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensAxisZ, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensAxisZ, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                        <Slider Grid.Column="4" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DeadAxisZ, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="5" Text="{Binding DeadAxisZ, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <!-- Axis RZ (Clutch) -->
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="105" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="38" />
+                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="0.85*" />
+                                                            <ColumnDefinition Width="34" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlAxisRzName], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensAxisRz, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensAxisRz, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                        <Slider Grid.Column="4" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DeadAxisRz, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="5" Text="{Binding DeadAxisRz, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- SUB-CARD 2: KEYBOARD DIGITAL RATES -->
+                                            <Border Grid.Column="2"
+                                                    Background="{StaticResource BgInputBrush}"
+                                                    BorderBrush="{StaticResource BorderBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="14,12">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding [Set_CtrlKbSubHeader], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource AccentOrangeBrush}"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Margin="0,0,0,4" />
+                                                    <TextBlock Text="{Binding [Set_CtrlKbNote], Source={x:Static svc:LocalizationService.Instance}}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontSize="10.5"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,0,0,16" />
+
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="115" /><ColumnDefinition Width="*" /><ColumnDefinition Width="38" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlKbSteer], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensKeyboardSteering, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensKeyboardSteering, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="115" /><ColumnDefinition Width="*" /><ColumnDefinition Width="38" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlKbThrottle], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensKeyboardThrottle, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensKeyboardThrottle, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="115" /><ColumnDefinition Width="*" /><ColumnDefinition Width="38" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlKbBrake], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensKeyboardBrake, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensKeyboardBrake, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+
+                                                    <Grid Height="32">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="115" /><ColumnDefinition Width="*" /><ColumnDefinition Width="38" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlKbClutch], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensKeyboardClutch, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding SensKeyboardClutch, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" FontSize="11" HorizontalAlignment="Right" />
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+
+                                        <!-- SUB-CARD 3: GENERAL STEERING BEHAVIOR -->
+                                        <Border Background="{StaticResource BgInputBrush}"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1"
+                                                Padding="14,12">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding [Set_CtrlGeneralSubHeader], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           Foreground="{StaticResource AccentOrangeBrush}"
+                                                           FontSize="11"
+                                                           FontWeight="Bold"
+                                                           Margin="0,0,0,8" />
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="1.5*" />
+                                                        <ColumnDefinition Width="22" />
+                                                        <ColumnDefinition Width="1*" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <StackPanel Grid.Column="0">
+                                                        <Grid Height="28">
+                                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /><ColumnDefinition Width="42" /></Grid.ColumnDefinitions>
+                                                            <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlSpeedSens], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                            <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding SensSpeedSensitiveSteering, Mode=TwoWay}" VerticalAlignment="Center" Margin="6,0" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding SensSpeedSensitiveSteering, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" HorizontalAlignment="Right" />
+                                                        </Grid>
+                                                        <TextBlock Text="{Binding [Set_CtrlSpeedSensHint], Source={x:Static svc:LocalizationService.Instance}}"
+                                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                                   FontSize="10.5"
+                                                                   TextWrapping="Wrap"
+                                                                   Margin="0,2,0,0" />
+                                                    </StackPanel>
+
+                                                    <Grid Grid.Column="2" VerticalAlignment="Top" Height="32">
+                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding [Set_CtrlWheelRange], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                        <TextBox Grid.Column="1" Text="{Binding SensSteeringWheelRangeText, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="6,2,0,2" />
+                                                    </Grid>
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Key & Button Bindings (Controller.ini) -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding [Set_CtrlBindingsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                                   Style="{StaticResource SectionHeaderStyle}"
+                                                   Margin="0" />
+                                        <Button Grid.Column="1"
+                                                Content="{Binding [Common_Refresh], Source={x:Static svc:LocalizationService.Instance}}"
+                                                Command="{Binding ReloadControlBindingsCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Padding="10,4" />
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding BindingsStatusText}"
+                                               Style="{StaticResource MonoValueStyle}"
+                                               Foreground="{StaticResource StatusWarningBrush}"
+                                               FontSize="11"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10" />
+
+                                    <ItemsControl ItemsSource="{Binding ControlBindings}" IsEnabled="{Binding ControllerIniExists}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{StaticResource BgInputBrush}"
+                                                        BorderBrush="{StaticResource BorderBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="12,7"
+                                                        Margin="0,0,0,6">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="115" />
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="210" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="{Binding GroupLabel}"
+                                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                                   FontSize="10.5"
+                                                                   FontWeight="Bold"
+                                                                   VerticalAlignment="Center" />
+
+                                                        <TextBlock Grid.Column="1"
+                                                                   Text="{Binding ActionLabel}"
+                                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                                   FontSize="12"
+                                                                   FontWeight="SemiBold"
+                                                                   VerticalAlignment="Center" />
+
+                                                        <Border Grid.Column="2"
+                                                                Background="{StaticResource BgElevatedBrush}"
+                                                                BorderBrush="{StaticResource BorderBrush}"
+                                                                BorderThickness="1"
+                                                                Padding="8,4"
+                                                                Margin="0,0,8,0"
+                                                                VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding DisplayValue}"
+                                                                       FontFamily="{StaticResource MonoFont}"
+                                                                       FontSize="11"
+                                                                       Foreground="{StaticResource AccentOrangeBrush}"
+                                                                       TextTrimming="CharacterEllipsis" />
+                                                        </Border>
+
+                                                        <Button Grid.Column="3"
+                                                                Content="{Binding [Set_CtrlBindBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                                Command="{Binding DataContext.StartBindControlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                                Padding="12,4"
+                                                                Margin="0,0,6,0" />
+
+                                                        <Button Grid.Column="4"
+                                                                Content="{Binding [Set_CtrlClearBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                                Command="{Binding DataContext.ClearBindControlCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                                Padding="10,4" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 3: DIFFICULTY & DRIVING ASSISTS (.PLR) -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding [Set_CatDifficulty], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource CategoryPageTitleStyle}" />
+                                    <TextBlock Text="{Binding [Set_CatDifficultyDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource CategoryPageSubtitleStyle}" />
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="{Binding [Set_DiffApplyBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                        Command="{Binding ApplyDifficultySettingsCommand}"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        VerticalAlignment="Top"
+                                        Padding="14,6" />
+                            </Grid>
+
+                            <TextBlock Text="{Binding [Set_NoPlrWarning], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Visibility="{Binding PlrGraphicsExists, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"
+                                       Foreground="{StaticResource StatusWarningBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,12" />
+
+                            <!-- Driving Assists Card -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" Margin="0,0,0,14" IsEnabled="{Binding PlrGraphicsExists}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_DiffAidsSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="22" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                            <RowDefinition Height="36" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0" Grid.Column="0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffTc], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Assist4LevelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffTractionControl, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffAbs], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Assist3LevelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffAntilockBrakes, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.Column="0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffStability], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Assist3LevelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffStabilityControl, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="0" Grid.Column="2">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffSteeringHelp], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Assist4LevelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffSteeringHelp, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="1" Grid.Column="2">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffBrakeHelp], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Assist3LevelOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffBrakeHelp, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+
+                                        <Grid Grid.Row="2" Grid.Column="2">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="165" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [Set_DiffShiftMode], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ShiftModeOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding DiffShiftMode, Mode=TwoWay}" Margin="0,3" />
+                                        </Grid>
+                                    </Grid>
+
+                                    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                                        <WrapPanel>
+                                            <CheckBox Content="{Binding [Set_DiffAutoClutch], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding DiffAutoClutch}" Margin="0,0,20,8" />
+                                            <CheckBox Content="{Binding [Set_DiffOppositeLock], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding DiffOppositeLock}" Margin="0,0,20,8" />
+                                            <CheckBox Content="{Binding [Set_DiffSpinRecovery], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding DiffSpinRecovery}" Margin="0,0,20,8" />
+                                            <CheckBox Content="{Binding [Set_DiffAutoPit], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding DiffAutoPit}" Margin="0,0,20,8" />
+                                            <CheckBox Content="{Binding [Set_DiffInvulnerability], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="{Binding DiffInvulnerability}" Margin="0,0,0,8" />
+                                        </WrapPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Single Player AI & Damage Card -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" IsEnabled="{Binding PlrGraphicsExists}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_DiffSingleSection], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+
+                                    <Grid Height="34" Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175" /><ColumnDefinition Width="*" /><ColumnDefinition Width="48" /></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding [Set_DiffAiStrength], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                        <Slider Grid.Column="1" Minimum="70" Maximum="120" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding DiffAiStrength, Mode=TwoWay}" VerticalAlignment="Center" Margin="6,0" />
+                                        <TextBlock Grid.Column="2" Text="{Binding DiffAiStrength, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" HorizontalAlignment="Right" />
+                                    </Grid>
+
+                                    <Grid Height="34">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="175" /><ColumnDefinition Width="*" /><ColumnDefinition Width="48" /></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding [Set_DiffDamage], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                        <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding DiffDamageMultiplier, Mode=TwoWay}" VerticalAlignment="Center" Margin="6,0" />
+                                        <TextBlock Grid.Column="2" Text="{Binding DiffDamageMultiplier, StringFormat={}{0:0}%}" Style="{StaticResource MonoValueStyle}" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 4: DRIVER PROFILE -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <TextBlock Text="{Binding [Set_CatProfile], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageTitleStyle}" />
+                            <TextBlock Text="{Binding [Set_CatProfileDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageSubtitleStyle}" />
+
+                            <!-- Active Profile Selector -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="16,14" Margin="0,0,0,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="165" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding [Set_DriverProfile], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}" />
+                                    <ComboBox Grid.Column="1"
+                                              ItemsSource="{Binding AvailableProfiles}"
+                                              Text="{Binding SelectedProfile, UpdateSourceTrigger=PropertyChanged}"
+                                              IsEditable="True"
+                                              Margin="0,0,8,0" />
+                                    <Button Grid.Column="2"
+                                            Content="{Binding [Set_ScanProfiles], Source={x:Static svc:LocalizationService.Instance}}"
+                                            Command="{Binding RefreshProfilesCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Driver Profile Creator & Importer -->
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="16,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Prof_SectionTitle], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.25*" />
+                                            <ColumnDefinition Width="18" />
+                                            <ColumnDefinition Width="0.85*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left: Create New Profile -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding [Prof_CreateHeading], Source={x:Static svc:LocalizationService.Instance}}"
+                                                       Foreground="{StaticResource AccentOrangeBrush}"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       Margin="0,0,0,8" />
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="140" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="36" />
+                                                    <RowDefinition Height="36" />
+                                                </Grid.RowDefinitions>
+
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Prof_DriverNameLabel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding NewProfileDriverName, UpdateSourceTrigger=PropertyChanged}" Margin="0,3">
+                                                    <TextBox.Style>
+                                                        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsNewProfileNameInvalid}" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="{StaticResource StatusMismatchBrush}" />
+                                                                    <Setter Property="BorderThickness" Value="1.5" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBox.Style>
+                                                </TextBox>
+
+                                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Prof_PresetLabel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                                <ComboBox Grid.Row="1" Grid.Column="1"
+                                                          ItemsSource="{Binding ProfilePresets}"
+                                                          DisplayMemberPath="Label"
+                                                          SelectedItem="{Binding SelectedPreset}"
+                                                          Margin="0,3" />
+                                            </Grid>
+
+                                            <TextBlock Text="{Binding NewProfileNameError}"
+                                                       Visibility="{Binding IsNewProfileNameInvalid, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       Foreground="{StaticResource StatusMismatchBrush}"
+                                                       FontSize="11"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,4,0,0" />
+
+                                            <Border Background="{StaticResource BgElevatedBrush}"
+                                                    BorderBrush="{StaticResource BorderBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="10,8"
+                                                    Margin="0,8,0,8">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding SelectedPresetSummary}"
+                                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                                               FontWeight="SemiBold"
+                                                               FontSize="11.5"
+                                                               TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding SelectedPresetDetails}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontSize="11"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,3,0,4" />
+                                                    <TextBlock Text="{Binding SelectedPresetConfigHint}"
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontSize="10.5"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <CheckBox IsChecked="{Binding ApplyPresetToConfigIni}" Margin="0,0,0,10">
+                                                <TextBlock Text="{Binding [Prof_ApplyConfigIni], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           TextWrapping="Wrap" />
+                                            </CheckBox>
+
+                                            <Button Content="{Binding [Prof_CreateBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                    Command="{Binding CreateProfileCommand}"
+                                                    Style="{StaticResource PrimaryButtonStyle}"
+                                                    HorizontalAlignment="Left"
+                                                    Padding="18,7" />
+                                        </StackPanel>
+
+                                        <!-- Right: Import Existing Profile -->
+                                        <Border Grid.Column="2"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1,0,0,0"
+                                                Padding="16,0,0,0">
+                                            <StackPanel VerticalAlignment="Top">
+                                                <TextBlock Text="{Binding [Prof_ImportHeading], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           Foreground="{StaticResource AccentOrangeBrush}"
+                                                           FontSize="11"
+                                                           FontWeight="Bold"
+                                                           Margin="0,0,0,8" />
+
+                                                <TextBlock Text="{Binding [Prof_ImportDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                                           FontSize="11"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,0,0,10" />
+
+                                                <TextBlock Text="{Binding DetectedProfilesInfoText}"
+                                                           Style="{StaticResource MonoValueStyle}"
+                                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                                           FontSize="11"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,0,0,12" />
+
+                                                <WrapPanel>
+                                                    <Button Content="{Binding [Prof_ImportPlrBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                            Command="{Binding ImportPlrFileCommand}"
+                                                            Style="{StaticResource SecondaryButtonStyle}"
+                                                            Margin="0,0,8,8" />
+                                                    <Button Content="{Binding [Prof_ImportFolderBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                                            Command="{Binding ImportProfileFolderCommand}"
+                                                            Style="{StaticResource SecondaryButtonStyle}"
+                                                            Margin="0,0,0,8" />
+                                                </WrapPanel>
+
+                                                <TextBlock Text="{Binding ProfileOperationStatus}"
+                                                           Foreground="{Binding ProfileOperationSuccess, Converter={StaticResource BoolToStatusBrushConverter}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,8,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 3: DIRECTORY PATHS -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <TextBlock Text="{Binding [Set_CatPaths], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageTitleStyle}" />
+                            <TextBlock Text="{Binding [Set_CatPathsDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageSubtitleStyle}" />
+
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="165" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="38" />
+                                        <RowDefinition Height="38" />
+                                        <RowDefinition Height="38" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Set_GameRoot], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding GameDir, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,8,3" />
+                                    <Button Grid.Row="0" Grid.Column="2" Content="{Binding [Common_Browse], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BrowseGameDirCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Set_VaultPath], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding VaultDir, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,8,3" />
+                                    <Button Grid.Row="1" Grid.Column="2" Content="{Binding [Common_Browse], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BrowseVaultDirCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Set_HudPath], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HudDirectory, UpdateSourceTrigger=PropertyChanged}" Margin="0,3,8,3" />
+                                    <Button Grid.Row="2" Grid.Column="2" Content="{Binding [Common_Browse], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding BrowseHudDirCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- CATEGORY 4: LAUNCH & SECURITY -->
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="22,18,22,18">
+                            <TextBlock Text="{Binding [Set_CatLaunchSec], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageTitleStyle}" />
+                            <TextBlock Text="{Binding [Set_CatLaunchSecDesc], Source={x:Static svc:LocalizationService.Instance}}"
+                                       Style="{StaticResource CategoryPageSubtitleStyle}" />
+
+                            <Border Style="{StaticResource PanelBorderStyle}" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_SectionCli], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <CheckBox Content="{Binding [Set_FullProc], Source={x:Static svc:LocalizationService.Instance}}"
+                                              IsChecked="{Binding UseFullProc}"
+                                              Margin="0,0,0,10" />
+                                    <CheckBox Content="{Binding [Set_HighPrio], Source={x:Static svc:LocalizationService.Instance}}"
+                                              IsChecked="{Binding UseHighPrio}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorderStyle}"
+                                    Padding="18,16"
+                                    Visibility="{Binding IsAdminMode, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding [Set_SectionMonitor], Source={x:Static svc:LocalizationService.Instance}}"
+                                               Style="{StaticResource SectionHeaderStyle}" />
+                                    <CheckBox Content="{Binding [Set_ScanSuspicious], Source={x:Static svc:LocalizationService.Instance}}"
+                                              IsChecked="{Binding EnableSuspiciousProcessScan}"
+                                              Margin="0,0,0,10" />
+                                    <CheckBox Content="{Binding [Set_TerminateOnTamper], Source={x:Static svc:LocalizationService.Instance}}"
+                                              IsChecked="{Binding TerminateOnRuntimeViolation}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <!-- Pinned Bottom Save Bar -->
+            <Border Grid.Row="1"
+                    Background="{StaticResource BgPanelBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="22,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding SettingsStatus}"
+                               Style="{StaticResource MonoValueStyle}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="11"
+                               Margin="0,0,12,0" />
+                    <Button Grid.Column="1"
+                            Content="{Binding [Set_SaveSettings], Source={x:Static svc:LocalizationService.Instance}}"
+                            Command="{Binding SaveSettingsCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="22,8" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,180 @@
+<UserControl x:Class="Rf1Launcher.UI.Views.MultiplayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:Rf1Launcher.UI.Services">
+    <Grid Margin="18">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.95*" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="1.15*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Clean Player Join Server Card -->
+        <Border Grid.Column="0" Style="{StaticResource PanelBorderStyle}" Padding="18,16">
+            <StackPanel>
+                <TextBlock Text="{Binding [Mp_SectionDirect], Source={x:Static svc:LocalizationService.Instance}}"
+                           Style="{StaticResource SectionHeaderStyle}" />
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="135" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                        <RowDefinition Height="38" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Mp_HostIp], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ServerHost, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="0,3" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Mp_Port], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ServerPort, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" Margin="0,3" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Mp_PasswordOptional], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                    <PasswordBox x:Name="JoinPasswordBox"
+                                 Grid.Row="2"
+                                 Grid.Column="1"
+                                 Margin="0,3"
+                                 PasswordChanged="JoinPasswordBox_OnPasswordChanged" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Mp_ServerLabel], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding ServerName, UpdateSourceTrigger=PropertyChanged}" Margin="0,3" />
+                </Grid>
+
+                <!-- Online Verification Gate Notice -->
+                <Border Background="{StaticResource BgElevatedBrush}"
+                        BorderBrush="{StaticResource StatusWarningBrush}"
+                        BorderThickness="1"
+                        Padding="10,8"
+                        Margin="0,0,0,10"
+                        Visibility="{Binding IsOnlineGateBlocked, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="{Binding OnlineGateBlockReason}"
+                               Foreground="{StaticResource StatusWarningBrush}"
+                               FontFamily="{StaticResource MonoFont}"
+                               FontSize="11"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Primary Join Button -->
+                <Button Content="{Binding [Mp_JoinServer], Source={x:Static svc:LocalizationService.Instance}}"
+                        Command="{Binding JoinServerCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Height="44"
+                        FontSize="13.5"
+                        FontWeight="Bold"
+                        Margin="0,4,0,12" />
+
+                <!-- Secondary Actions: Test Connection & Save Favorite -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0"
+                            Content="{Binding [Mp_PingProbe], Source={x:Static svc:LocalizationService.Instance}}"
+                            Command="{Binding ProbeServerCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="10,7" />
+                    <Button Grid.Column="2"
+                            Content="{Binding [Mp_SaveFavorite], Source={x:Static svc:LocalizationService.Instance}}"
+                            Command="{Binding AddFavoriteCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="10,7" />
+                </Grid>
+
+                <TextBlock Text="{Binding ProbeResultText}"
+                           Style="{StaticResource MonoValueStyle}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="11"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Right: Top = Live LAN / Radmin Server Scanner, Bottom = Saved Favorites -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1.15*" />
+                <RowDefinition Height="14" />
+                <RowDefinition Height="0.85*" />
+            </Grid.RowDefinitions>
+
+            <!-- Live LAN / Virtual LAN Server Scanner -->
+            <Border Grid.Row="0" Style="{StaticResource PanelBorderStyle}" Padding="16,14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding [Mp_SectionLanScan], Source={x:Static svc:LocalizationService.Instance}}"
+                                   Style="{StaticResource SectionHeaderStyle}"
+                                   Margin="0"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Content="{Binding [Mp_ScanLanBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                Command="{Binding ScanLanServersCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="14,5" />
+                    </Grid>
+
+                    <TextBlock Grid.Row="1"
+                               Text="{Binding LanScanStatusText}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,8" />
+
+                    <DataGrid Grid.Row="2"
+                              ItemsSource="{Binding DiscoveredServers}"
+                              SelectedItem="{Binding SelectedDiscoveredServer}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{Binding [Mp_ColNetwork], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding NetworkLabel}" Width="88" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColHost], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Host}" Width="115" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColMod], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding ModName}" Width="*" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColPort], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding QueryPort}" Width="58" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColPing], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding PingText}" Width="62" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Saved Favorites -->
+            <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}" Padding="16,14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="{Binding [Mp_SectionFavorites], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Favorites}"
+                              SelectedItem="{Binding SelectedFavorite}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{Binding [Mp_ColName], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColHost], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Host}" Width="115" />
+                            <DataGridTextColumn Header="{Binding [Mp_ColPort], Source={x:Static svc:LocalizationService.Instance}}" Binding="{Binding Port}" Width="58" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="{Binding [Mp_RemoveSelected], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding RemoveFavoriteCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

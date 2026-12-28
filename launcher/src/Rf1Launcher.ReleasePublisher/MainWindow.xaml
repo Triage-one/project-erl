@@ -1,0 +1,352 @@
+<Window x:Class="Rf1Launcher.ReleasePublisher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RF1 Launcher — Release Publisher (Triage-one/project-erl)"
+        Width="1040"
+        Height="820"
+        MinWidth="860"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgPrimaryBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource UiFont}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Bar -->
+        <Border Grid.Row="0"
+                Background="{StaticResource BgPanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentOrangeBrush}" Width="8" Height="20" Margin="0,0,10,0" />
+                    <TextBlock Text="RF1 LAUNCHER RELEASE PUBLISHER"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" />
+                    <Border Background="{StaticResource BgElevatedBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            Padding="8,2"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="SHA-256 + Ed25519 + GitHub Releases"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Step Status Indicators -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="Step1Badge" Background="{StaticResource BgElevatedBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8,3" Margin="0,0,6,0">
+                        <TextBlock x:Name="Step1BadgeText" Text="1. HASH/MANIFEST: PENDING" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Border>
+                    <Border x:Name="Step2Badge" Background="{StaticResource BgElevatedBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8,3" Margin="0,0,6,0">
+                        <TextBlock x:Name="Step2BadgeText" Text="2. ED25519 SIG: PENDING" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Border>
+                    <Border x:Name="Step3Badge" Background="{StaticResource BgElevatedBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="8,3">
+                        <TextBlock x:Name="Step3BadgeText" Text="3. GITHUB: READY" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Body -->
+        <Grid Grid.Row="1" Margin="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Row: Release Metadata & Sources -->
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="1.25*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Release Metadata Panel -->
+                <Border Grid.Column="0" Style="{StaticResource PanelBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="RELEASE METADATA" Style="{StaticResource SectionHeaderStyle}" />
+
+                        <TextBlock Text="Target GitHub Repository (owner/repo)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <TextBox x:Name="RepoTextBox" Text="Triage-one/project-erl" FontFamily="{StaticResource MonoFont}" Margin="0,0,0,8" />
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="1.3*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Version / Tag" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                                <TextBox x:Name="VersionTagTextBox" Text="v4.0.0" FontFamily="{StaticResource MonoFont}" TextChanged="VersionTagTextBox_TextChanged" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Mod ID" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                                <TextBox x:Name="ModIdTextBox" Text="F1_Challenge_1999_2002_v3" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Release Title" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <TextBox x:Name="ReleaseTitleTextBox" Text="F1 Challenge 99-02 v4.0.0" Margin="0,0,0,8" />
+
+                        <TextBlock Text="Release Notes" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <TextBox x:Name="ReleaseNotesTextBox"
+                                 Height="78"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto"
+                                 Text="Launcher &amp; mod delta update package verified with SHA-256 and Ed25519."
+                                 Margin="0,0,0,10" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <CheckBox x:Name="DraftCheckBox" Content="Draft (Recommended: verify before publishing live)" IsChecked="True" Margin="0,0,16,0" />
+                            <CheckBox x:Name="PreReleaseCheckBox" Content="Pre-release" IsChecked="False" />
+                        </StackPanel>
+                        <CheckBox x:Name="ForceModZipCheckBox"
+                                  Content="Always bundle Game/Mod patch as ModPatch-&lt;tag&gt;.zip (auto if &gt;10 files)"
+                                  IsChecked="False" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Source Paths & Credentials Panel -->
+                <Border Grid.Column="2" Style="{StaticResource PanelBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="ASSETS, SIGNING KEY &amp; CREDENTIALS" Style="{StaticResource SectionHeaderStyle}" />
+
+                        <!-- Launcher Output -->
+                        <TextBlock Text="Launcher Build Output Folder or Package (.zip / .exe)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="LauncherPathTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Folder..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowseLauncherFolder_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Zip/Exe..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowseLauncherFile_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="3" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearLauncher_Click" />
+                        </Grid>
+
+                        <!-- Mod Patch Folder -->
+                        <TextBlock Text="Game / Mod Patch Folder (for ModDeltaManifest)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ModFolderTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Folder..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowseModFolder_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearModFolder_Click" />
+                        </Grid>
+
+                        <!-- Extra Zip Assets -->
+                        <TextBlock Text="Additional Release Assets (.zip, optional)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ExtraAssetsSummaryTextBox" Grid.Column="0" IsReadOnly="True" FontFamily="{StaticResource MonoFont}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,6,0" Text="(none)" />
+                            <Button Grid.Column="1" Content="Add .zip..." Style="{StaticResource SecondaryButtonStyle}" Click="AddExtraAssets_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearExtraAssets_Click" />
+                        </Grid>
+
+                        <!-- Staging Output Directory -->
+                        <TextBlock Text="Local Staging Output Folder (excluded from Git)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="StagingDirTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowseStagingDir_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Open" Style="{StaticResource SecondaryButtonStyle}" Click="OpenStagingDir_Click" />
+                        </Grid>
+
+                        <!-- Ed25519 Private Key JSON -->
+                        <TextBlock Text="Local Ed25519 Private Key JSON (AdminKeyFile — loaded only in memory)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PrivateKeyPathTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Key JSON..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowsePrivateKey_Click" />
+                        </Grid>
+
+                        <!-- GitHub PAT -->
+                        <TextBlock Text="GitHub Personal Access Token (PAT — in-memory or Windows Credential Manager)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <PasswordBox x:Name="GitHubPatBox" Grid.Column="0" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Save CredMgr" Style="{StaticResource SecondaryButtonStyle}" Click="SavePatCredMgr_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Load" Style="{StaticResource SecondaryButtonStyle}" Click="LoadPatCredMgr_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="3" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearPat_Click" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 3 Action Buttons -->
+            <Border Grid.Row="1" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="GenerateButton"
+                            Grid.Column="0"
+                            Content="1. Generate SHA-256 &amp; Delta Manifest"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            FontWeight="SemiBold"
+                            Padding="12,9"
+                            Click="GenerateButton_Click" />
+
+                    <Button x:Name="SignButton"
+                            Grid.Column="2"
+                            Content="2. Sign Manifest with Ed25519 (+ Verify)"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            FontWeight="SemiBold"
+                            Padding="12,9"
+                            Click="SignButton_Click" />
+
+                    <Button x:Name="PublishButton"
+                            Grid.Column="4"
+                            Content="3. Publish / Upload to GitHub Releases"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="12,9"
+                            Click="PublishButton_Click" />
+
+                    <Button x:Name="CancelButton"
+                            Grid.Column="6"
+                            Content="Cancel"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="14,9"
+                            IsEnabled="False"
+                            Click="CancelButton_Click" />
+                </Grid>
+            </Border>
+
+            <!-- Upload Progress -->
+            <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="6" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ProgressStatusText"
+                                   Grid.Column="0"
+                                   Text="Idle — Select inputs and click Step 1."
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="ProgressPercentText"
+                                   Grid.Column="1"
+                                   Text="0%"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Grid>
+                    <ProgressBar x:Name="UploadProgressBar" Grid.Row="2" Minimum="0" Maximum="100" Value="0" />
+                </Grid>
+            </Border>
+
+            <!-- Live Log Console -->
+            <Border Grid.Row="3" Style="{StaticResource PanelBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="LIVE LOG CONSOLE" Style="{StaticResource SectionHeaderStyle}" Margin="0" />
+                        <Button Grid.Column="1" Content="Clear Log" Style="{StaticResource SecondaryButtonStyle}" Padding="8,2" Click="ClearLog_Click" />
+                    </Grid>
+                    <TextBox x:Name="LogConsoleTextBox"
+                             Grid.Row="1"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="11.5" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Status Footer -->
+        <Border Grid.Row="2"
+                Background="{StaticResource BgPanelBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="FooterStatusText"
+                           Grid.Column="0"
+                           Text="Guardrails active: secrets, .git, &gt;2 GiB assets blocked; Config.ini, UserData/, logs &amp; caches auto-excluded."
+                           FontSize="11"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock x:Name="PatStatusText"
+                           Grid.Column="1"
+                           Text="PAT: In-memory only"
+                           FontFamily="{StaticResource MonoFont}"
+                           FontSize="10.5"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
