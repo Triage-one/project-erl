@@ -98,7 +98,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Version / Tag" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
-                                <TextBox x:Name="VersionTagTextBox" Text="v4.0.2" FontFamily="{StaticResource MonoFont}" TextChanged="VersionTagTextBox_TextChanged" />
+                                <TextBox x:Name="VersionTagTextBox" Text="v4.1.0" FontFamily="{StaticResource MonoFont}" TextChanged="VersionTagTextBox_TextChanged" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Mod ID" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
@@ -107,7 +107,7 @@
                         </Grid>
 
                         <TextBlock Text="Release Title" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
-                        <TextBox x:Name="ReleaseTitleTextBox" Text="F1 Challenge 99-02 v4.0.2" Margin="0,0,0,8" />
+                        <TextBox x:Name="ReleaseTitleTextBox" Text="F1 Challenge 99-02 v4.1.0" Margin="0,0,0,8" />
 
                         <TextBlock Text="Release Notes" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
                         <TextBox x:Name="ReleaseNotesTextBox"
@@ -125,6 +125,10 @@
                         </StackPanel>
                         <CheckBox x:Name="ForceModZipCheckBox"
                                   Content="Always bundle Game/Mod patch as ModPatch-&lt;tag&gt;.zip (auto if &gt;10 files)"
+                                  IsChecked="False"
+                                  Margin="0,0,0,4" />
+                        <CheckBox x:Name="BaseGameReleaseCheckBox"
+                                  Content="Base Game Full Release (BaseGame-&lt;tag&gt;-partN.zip, auto-split &lt;1.85 GB)"
                                   IsChecked="False" />
                     </StackPanel>
                 </Border>
@@ -160,6 +164,19 @@
                             <TextBox x:Name="ModFolderTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
                             <Button Grid.Column="1" Content="Folder..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowseModFolder_Click" Margin="0,0,4,0" />
                             <Button Grid.Column="2" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearModFolder_Click" />
+                        </Grid>
+
+                        <!-- Previous Baseline Manifest (Optional Delta-Only Mode) -->
+                        <TextBlock Text="Previous Baseline Manifest (optional: carry forward unchanged files, tiny delta patch)" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PreviousManifestPathTextBox" Grid.Column="0" FontFamily="{StaticResource MonoFont}" Margin="0,0,6,0" />
+                            <Button Grid.Column="1" Content="Manifest..." Style="{StaticResource SecondaryButtonStyle}" Click="BrowsePreviousManifest_Click" Margin="0,0,4,0" />
+                            <Button Grid.Column="2" Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Click="ClearPreviousManifest_Click" />
                         </Grid>
 
                         <!-- Extra Zip Assets -->

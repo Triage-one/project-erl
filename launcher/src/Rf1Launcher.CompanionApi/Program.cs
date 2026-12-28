@@ -104,7 +104,7 @@ app.MapPost("/api/v1/join-ticket", async (
 
     var opts = options.CurrentValue;
     var endpoint = $"{opts.GameHost}:{opts.GamePort}";
-    var ticket = sessionStore.CreateTicket(request.DriverName, endpoint, passwordService.CurrentPassword);
+    var ticket = sessionStore.CreateTicket(request.DriverName, endpoint, passwordService.CurrentPassword, request.RfeMismatches);
     return Results.Ok(ticket);
 });
 
@@ -114,6 +114,11 @@ app.MapPost("/api/v1/heartbeat", (
 {
     var response = sessionStore.ProcessHeartbeat(request);
     return Results.Ok(response);
+});
+
+app.MapGet("/api/v1/admin/alerts", (CompanionSessionStore sessionStore) =>
+{
+    return Results.Ok(sessionStore.GetAdminAlerts());
 });
 
 app.Run();

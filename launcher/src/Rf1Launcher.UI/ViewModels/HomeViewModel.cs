@@ -60,13 +60,13 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     private string _latestAuditSummary = string.Empty;
 
     [ObservableProperty]
-    private string _activeProfileText = "Player";
+    private string _activeProfileText = string.Empty;
 
     [ObservableProperty]
     private bool _hasValidProfile;
 
     [ObservableProperty]
-    private string _selectedProfile = string.Empty;
+    private string? _selectedProfile = string.Empty;
 
     public ObservableCollection<string> AvailableProfiles { get; } = new();
 
@@ -116,6 +116,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _laaFlagDisplayText = _loc["Common_Disabled"];
         _replayCountText = _loc["Home_ReplaysZero"];
         _latestAuditSummary = _loc["Home_NoAuditLogs"];
+        _activeProfileText = _loc["Home_ProfileEmptyStatus"];
 
         SyncOptionsFromSettings();
 
@@ -289,7 +290,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         _ = SaveQuickOptionAsync();
     }
 
-    partial void OnSelectedProfileChanged(string value)
+    partial void OnSelectedProfileChanged(string? value)
     {
         if (_syncingOptions || string.IsNullOrWhiteSpace(value))
         {
@@ -373,27 +374,43 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
         });
     }
 
-    private void RefreshDriverProfiles()
+    public void RefreshDriverProfiles()
     {
-        var gameDir = _context.Settings.GameDir;
+        var gameDir = _context.Settings.GameDir ?? string.Empty;
+        var gameDirExists = !string.IsNullOrWhiteSpace(gameDir) && Directory.Exists(gameDir);
         EnsureProfileWatcher(gameDir);
 
-        var profiles = Directory.Exists(gameDir)
-            ? _context.ProfileService.ListProfiles(gameDir)
-                .Where(p => p.IsValid)
-                .OrderByDescending(p => p.LastModifiedUtc)
-                .Select(p => p.ProfileName)
-                .ToList()
-            : new List<string>();
+        List<string> profiles;
+        if (gameDirExists)
+        {
+            try
+            {
+                profiles = _context.ProfileService.ListProfiles(gameDir)
+                    .Where(p => p.IsValid)
+                    .OrderByDescending(p => p.LastModifiedUtc)
+                    .Select(p => p.ProfileName)
+                    .ToList();
+            }
+            catch
+            {
+                profiles = new List<string>();
+            }
+        }
+        else
+        {
+            profiles = new List<string>();
+        }
 
-        if (profiles.Count > 0 && !profiles.Any(p => string.Equals(p, _context.Settings.DriverProfile, StringComparison.OrdinalIgnoreCase)))
+        var currentDriverProfile = _context.Settings.DriverProfile ?? string.Empty;
+        if (profiles.Count > 0 && !profiles.Any(p => string.Equals(p, currentDriverProfile, StringComparison.OrdinalIgnoreCase)))
         {
             _context.Settings.DriverProfile = profiles[0];
+            currentDriverProfile = profiles[0];
             _ = LauncherSettingsStore.SaveAsync(_context.Settings);
         }
 
         var hasValid = profiles.Count > 0
-            && profiles.Any(p => string.Equals(p, _context.Settings.DriverProfile, StringComparison.OrdinalIgnoreCase));
+            && profiles.Any(p => string.Equals(p, currentDriverProfile, StringComparison.OrdinalIgnoreCase));
 
         _syncingOptions = true;
         try
@@ -405,11 +422,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             }
 
             HasValidProfile = hasValid;
-            ShowCreateProfileBanner = Directory.Exists(gameDir) && !hasValid;
-            SelectedProfile = hasValid ? _context.Settings.DriverProfile : string.Empty;
+            ShowCreateProfileBanner = !hasValid;
+            SelectedProfile = hasValid ? currentDriverProfile : string.Empty;
             ActiveProfileText = hasValid
-                ? _context.Settings.DriverProfile
-                : _loc["Home_ProfileEmptyStatus"];
+                ? currentDriverProfile
+                : (gameDirExists ? _loc["Home_ProfileEmptyStatus"] : _loc["Home_ProfileGameDirNotSet"]);
         }
         finally
         {
@@ -667,9 +684,15 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand]
+    private void OpenProfileSettings()
+    {
+        _context.RequestOpenProfileSettings();
+    }
+
+    [RelayCommand]
     private void OpenProfileCreator()
     {
-        _context.RequestNavigateToSettingsCategory(4);
+        _context.RequestOpenProfileSettings();
     }
 
     [RelayCommand(CanExecute = nameof(CanConfigureHud))]

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Rf1Launcher.Core.Companion;
 using Rf1Launcher.Core.Crypto;
+using Rf1Launcher.Core.Graphics;
 
 namespace Rf1Launcher.UI.Services;
 
@@ -18,6 +19,8 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
 {
     private readonly SemaphoreSlim _lifecycleLock = new(1, 1);
     private readonly CompanionEventLogger _logger;
+    private readonly AdminAlertStore _alertStore;
+    private readonly ActiveDriverTracker _driverTracker = new(TimeSpan.FromMinutes(10));
     private readonly ConcurrentDictionary<string, ChallengeEntry> _challenges = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, TicketEntry> _tickets = new(StringComparer.Ordinal);
 
@@ -32,9 +35,14 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
     public BuiltInCompanionService()
     {
         _logger = new CompanionEventLogger(LauncherSettingsStore.CompanionLogsDirectory);
+        _alertStore = new AdminAlertStore(LauncherSettingsStore.CompanionLogsDirectory);
     }
 
     public bool IsRunning => _app is not null;
+
+    public IReadOnlyList<AdminAlertRecord> GetAdminAlerts() => _driverTracker.GetAdminAlerts();
+
+    public IReadOnlyList<JoinedDriverInfo> GetTrackedDrivers() => _driverTracker.GetActiveDrivers();
 
     public IReadOnlyList<string> GetActiveDrivers()
     {
@@ -143,7 +151,49 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
 
                 var ticketId = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
                 var expiresUtc = DateTimeOffset.UtcNow.AddHours(6);
-                _tickets[ticketId] = new TicketEntry(request.DriverName.Trim(), expiresUtc);
+                var nowUtc = DateTimeOffset.UtcNow;
+                var driverName = request.DriverName.Trim();
+                _tickets[ticketId] = new TicketEntry(driverName, expiresUtc);
+
+                var hashMatched = !_manifestVerified ||
+                    string.Equals(request.ManifestSha256.Trim(), _manifestSha256, StringComparison.OrdinalIgnoreCase);
+                _driverTracker.RegisterJoin(
+                    ticketId,
+                    driverName,
+                    ip,
+                    hashMatch: hashMatched,
+                    status: hashMatched ? "Matched" : "Mismatch",
+                    warningNote: null,
+                    expiresUtc: expiresUtc,
+                    nowUtc: nowUtc,
+                    rfeMismatches: request.RfeMismatches);
+
+                if (request.RfeMismatches is { Count: > 0 })
+                {
+                    var alerts = request.RfeMismatches.Select(m => new AdminAlertRecord(
+                        AlertId: Guid.NewGuid().ToString("N")[..12],
+                        TimestampUtc: nowUtc,
+                        DriverName: driverName,
+                        Category: "RFE_SETTINGS",
+                        Parameter: m.Parameter,
+                        ExpectedValue: m.ExpectedValue,
+                        ActualValue: m.ActualValue,
+                        Message: $"[ADMIN ALERT - NO AUTO-KICK] Driver '{driverName}' RFE setting mismatch: {m.Parameter} (expected {m.ExpectedValue}, actual {m.ActualValue}).",
+                        AutoKicked: false)).ToArray();
+                    _alertStore.AppendAlerts(alerts);
+
+                    foreach (var m in request.RfeMismatches)
+                    {
+                        _logger.Log(
+                            "RFE_MISMATCH_ALERT",
+                            ("Driver", driverName),
+                            ("IP", ip),
+                            ("Parameter", m.Parameter),
+                            ("Expected", m.ExpectedValue),
+                            ("Actual", m.ActualValue),
+                            ("AutoKicked", "false"));
+                    }
+                }
 
                 // Use the exact host the client connected to + rFactor 1's UDP Query Port (GamePort - 100, e.g. 34297).
                 var connectHost = string.IsNullOrWhiteSpace(httpContext.Request.Host.Host)
@@ -152,7 +202,7 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
                 var queryPort = Math.Clamp(_gamePort - 100, 1025, 65535);
                 var connectEndpoint = $"{connectHost}:{queryPort}";
 
-                _logger.Log("JOIN_OK", ("Driver", request.DriverName.Trim()), ("IP", ip), ("Files", request.VerifiedFileCount), ("LAA", request.PeLargeAddressAware), ("Endpoint", connectEndpoint));
+                _logger.Log("JOIN_OK", ("Driver", driverName), ("IP", ip), ("Files", request.VerifiedFileCount), ("LAA", request.PeLargeAddressAware), ("RfeAlerts", request.RfeMismatches?.Count ?? 0), ("Endpoint", connectEndpoint));
                 return Results.Ok(new JoinTicketResponse(
                     TicketId: ticketId,
                     ConnectEndpoint: connectEndpoint,
@@ -164,26 +214,59 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
             app.MapPost("/api/v1/heartbeat", (HttpContext httpContext, HeartbeatRequest request) =>
             {
                 var ip = httpContext.Connection.RemoteIpAddress?.MapToIPv4().ToString() ?? "unknown";
+                var nowUtc = DateTimeOffset.UtcNow;
                 if (string.IsNullOrWhiteSpace(request.TicketId) ||
                     !_tickets.TryGetValue(request.TicketId, out var ticket) ||
-                    ticket.ExpiresUtc < DateTimeOffset.UtcNow)
+                    ticket.ExpiresUtc < nowUtc)
                 {
                     return Results.Ok(new HeartbeatResponse(false, "Unknown or expired ticket."));
                 }
 
-                var clean = request.LeaseActive &&
-                            request.Wow64Clean &&
-                            request.UnauthorizedModules.Count == 0 &&
-                            request.SuspiciousProcesses.Count == 0;
-
-                if (!clean)
+                if (request.RfeMismatches is { Count: > 0 })
                 {
-                    _tickets.TryRemove(request.TicketId, out _);
-                    _logger.Log("VIOLATION", ("Driver", ticket.DriverName), ("IP", ip), ("Lease", request.LeaseActive), ("Wow64Clean", request.Wow64Clean));
-                    return Results.Ok(new HeartbeatResponse(false, "Client integrity violation."));
+                    var alerts = request.RfeMismatches.Select(m => new AdminAlertRecord(
+                        AlertId: Guid.NewGuid().ToString("N")[..12],
+                        TimestampUtc: nowUtc,
+                        DriverName: ticket.DriverName,
+                        Category: "RFE_SETTINGS",
+                        Parameter: m.Parameter,
+                        ExpectedValue: m.ExpectedValue,
+                        ActualValue: m.ActualValue,
+                        Message: $"[ADMIN ALERT - NO AUTO-KICK] Driver '{ticket.DriverName}' RFE setting mismatch: {m.Parameter} (expected {m.ExpectedValue}, actual {m.ActualValue}).",
+                        AutoKicked: false)).ToArray();
+                    _alertStore.AppendAlerts(alerts);
+
+                    foreach (var m in request.RfeMismatches)
+                    {
+                        _logger.Log(
+                            "RFE_MISMATCH_ALERT",
+                            ("Driver", ticket.DriverName),
+                            ("IP", ip),
+                            ("Parameter", m.Parameter),
+                            ("Expected", m.ExpectedValue),
+                            ("Actual", m.ActualValue),
+                            ("AutoKicked", "false"));
+                    }
                 }
 
-                return Results.Ok(new HeartbeatResponse(true));
+                // Non-blocking tracking: record warnings/alerts for server admin review without auto-kicking the player.
+                var response = _driverTracker.RecordHeartbeat(request, ip, nowUtc);
+                if (!request.LeaseActive || !request.Wow64Clean || request.UnauthorizedModules.Count > 0 || request.SuspiciousProcesses.Count > 0)
+                {
+                    _logger.Log("VIOLATION_ALERT", ("Driver", ticket.DriverName), ("IP", ip), ("Lease", request.LeaseActive), ("Wow64Clean", request.Wow64Clean), ("AutoKicked", "false"));
+                }
+
+                return Results.Ok(response);
+            });
+
+            app.MapGet("/api/v1/admin/alerts", () =>
+            {
+                return Results.Ok(_driverTracker.GetAdminAlerts());
+            });
+
+            app.MapGet("/api/v1/admin/drivers", () =>
+            {
+                return Results.Ok(_driverTracker.GetActiveDrivers());
             });
 
             await app.StartAsync(ct);
@@ -230,6 +313,7 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
             _app = null;
             _challenges.Clear();
             _tickets.Clear();
+            _driverTracker.Clear();
             _logger.Log("companion_stopped", ("reason", "server_stopped"));
         }
     }

@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.2";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.0";
     }
 
     public bool IsTurkish => Loc.IsTurkish;
@@ -112,8 +112,12 @@ public sealed partial class MainViewModel : ObservableObject
         Context.NavigationRequested += (_, tabIndex) => SelectedTabIndex = tabIndex;
         Context.SettingsCategoryRequested += (_, categoryIndex) =>
         {
-            SelectedTabIndex = 4;
+            SelectedTabIndex = LauncherContext.SettingsTabIndex;
             Settings.SelectedCategoryIndex = categoryIndex;
+            if (categoryIndex == LauncherContext.ProfileSettingsCategoryIndex)
+            {
+                Settings.RefreshProfiles();
+            }
         };
 
         Context.PropertyChanged += (_, e) =>
@@ -144,9 +148,18 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnSelectedTabIndexChanged(int value)
     {
-        if (value == 1 && Multiplayer.ScanLanServersCommand.CanExecute(null))
+        if (value == 0)
+        {
+            Home.RefreshDriverProfiles();
+        }
+        else if (value == 1 && Multiplayer.ScanLanServersCommand.CanExecute(null))
         {
             _ = Multiplayer.ScanLanServersCommand.ExecuteAsync(null);
+        }
+        else if (value == LauncherContext.SettingsTabIndex &&
+                 Settings.SelectedCategoryIndex == LauncherContext.ProfileSettingsCategoryIndex)
+        {
+            Settings.RefreshProfiles();
         }
     }
 

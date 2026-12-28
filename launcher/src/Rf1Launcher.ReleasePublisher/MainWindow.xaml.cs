@@ -114,6 +114,25 @@ public partial class MainWindow : Window
         ModFolderTextBox.Clear();
     }
 
+    private void BrowsePreviousManifest_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Select Previous Baseline mod-update-manifest.json",
+            Filter = "Manifest JSON (*.json)|*.json|All Files (*.*)|*.*"
+        };
+        if (dialog.ShowDialog(this) == true)
+        {
+            PreviousManifestPathTextBox.Text = dialog.FileName;
+            AppendLog($"Selected previous baseline manifest for delta-only patch: {dialog.FileName}");
+        }
+    }
+
+    private void ClearPreviousManifest_Click(object sender, RoutedEventArgs e)
+    {
+        PreviousManifestPathTextBox.Clear();
+    }
+
     private void AddExtraAssets_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFileDialog
@@ -268,7 +287,9 @@ public partial class MainWindow : Window
         StagingDirectory = StagingDirTextBox.Text.Trim(),
         IsDraft = DraftCheckBox.IsChecked == true,
         IsPreRelease = PreReleaseCheckBox.IsChecked == true,
-        ForcePackageModAsZip = ForceModZipCheckBox.IsChecked == true
+        ForcePackageModAsZip = ForceModZipCheckBox.IsChecked == true,
+        PreviousManifestPath = string.IsNullOrWhiteSpace(PreviousManifestPathTextBox.Text) ? null : PreviousManifestPathTextBox.Text.Trim(),
+        IsBaseGameRelease = BaseGameReleaseCheckBox.IsChecked == true
     };
 
     private async void GenerateButton_Click(object sender, RoutedEventArgs e)

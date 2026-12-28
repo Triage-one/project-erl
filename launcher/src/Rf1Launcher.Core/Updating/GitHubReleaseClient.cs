@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
@@ -6,6 +7,14 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Rf1Launcher.Core.Updating;
+
+/// <summary>
+/// Transfer metrics returned after downloading a file with optional HTTP Range resume.
+/// </summary>
+public sealed record DownloadTransferResult(
+    long NetworkBytesTransferred,
+    long FinalFileSize,
+    bool ResumedFromPartial);
 
 /// <summary>
 /// Structured outcome of querying GitHub Releases API for a single repository.
@@ -20,12 +29,12 @@ public sealed record GitHubReleaseFetchResult(
 /// <summary>
 /// Lightweight client for GitHub Releases (/repos/{owner}/{repo}/releases/latest)
 /// with offline/timeout resilience, ETag (If-None-Match / 304 Not Modified) caching,
-/// rate-limit header parsing, streaming download progress,
-/// exponential backoff retries, and dry-run/mock support.
+/// rate-limit header parsing, streaming download progress with HTTP Range resume,
+/// speed/ETA calculation, exponential backoff retries, and dry-run/mock support.
 /// </summary>
 public sealed class GitHubReleaseClient : IDisposable
 {
-    public const string DefaultUserAgent = "Rf1Launcher/3.0";
+    public const string DefaultUserAgent = "Rf1Launcher/4.0";
     public const string GitHubAcceptHeader = "application/vnd.github+json";
 
     private sealed record CachedReleaseEntry(string ETag, GitHubReleaseInfo Release);
@@ -34,14 +43,22 @@ public sealed class GitHubReleaseClient : IDisposable
     private readonly bool _ownsHttpClient;
     private readonly Func<string, string, GitHubReleaseInfo?>? _dryRunReleaseFactory;
     private readonly ConcurrentDictionary<string, CachedReleaseEntry> _etagCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly TimeSpan _apiTimeout;
 
     public bool IsDryRun { get; set; }
+
+    /// <summary>
+    /// Per-read stall timeout for large streaming downloads so multi-GB files never fail
+    /// on a fixed whole-request timeout while stalled connections still retry cleanly.
+    /// </summary>
+    public TimeSpan DownloadStallTimeout { get; set; } = TimeSpan.FromSeconds(60);
 
     public GitHubReleaseClient(
         HttpClient? httpClient = null,
         bool isDryRun = false,
         Func<string, string, GitHubReleaseInfo?>? dryRunReleaseFactory = null)
     {
+        _apiTimeout = TimeSpan.FromSeconds(15);
         if (httpClient is not null)
         {
             _httpClient = httpClient;
@@ -51,7 +68,7 @@ public sealed class GitHubReleaseClient : IDisposable
         {
             _httpClient = new HttpClient
             {
-                Timeout = TimeSpan.FromSeconds(15)
+                Timeout = Timeout.InfiniteTimeSpan
             };
             _ownsHttpClient = true;
         }
@@ -67,9 +84,10 @@ public sealed class GitHubReleaseClient : IDisposable
         TimeSpan? timeout = null)
     {
         ArgumentNullException.ThrowIfNull(handler);
+        _apiTimeout = timeout ?? TimeSpan.FromSeconds(15);
         _httpClient = new HttpClient(handler, disposeHandler: false)
         {
-            Timeout = timeout ?? TimeSpan.FromSeconds(15)
+            Timeout = Timeout.InfiniteTimeSpan
         };
         _ownsHttpClient = true;
         IsDryRun = isDryRun;
@@ -112,13 +130,17 @@ public sealed class GitHubReleaseClient : IDisposable
 
         try
         {
+            using var apiTimeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            apiTimeoutCts.CancelAfter(_apiTimeout);
+            var reqCt = apiTimeoutCts.Token;
+
             using var request = CreateGitHubApiRequest(HttpMethod.Get, url);
             if (_etagCache.TryGetValue(cacheKey, out var cached) && !string.IsNullOrWhiteSpace(cached.ETag))
             {
                 request.Headers.TryAddWithoutValidation("If-None-Match", cached.ETag);
             }
 
-            using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct);
+            using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead, reqCt);
 
             var rateRemaining = TryParseIntHeader(response.Headers, "X-RateLimit-Remaining");
             var rateResetUtc = TryParseUnixTimestampHeader(response.Headers, "X-RateLimit-Reset");
@@ -254,7 +276,7 @@ public sealed class GitHubReleaseClient : IDisposable
                 null,
                 $"Offline or network unreachable while checking {cleanOwner}/{cleanRepo}: {ex.Message}");
         }
-        catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             return new GitHubReleaseFetchResult(
                 UpdateCheckStatus.Offline,
@@ -264,10 +286,38 @@ public sealed class GitHubReleaseClient : IDisposable
     }
 
     /// <summary>
-    /// Downloads a file to <paramref name="destinationPath"/> with streaming progress and exponential backoff retries.
-    /// Cleans up partial files if all retries fail.
+    /// Downloads a file to <paramref name="destinationPath"/> with streaming progress, HTTP Range resume
+    /// across transient failures, speed/ETA telemetry, and exponential backoff retries.
+    /// Cleans up partial files if cancelled or if all retries fail.
     /// </summary>
     public async Task DownloadFileAsync(
+        string url,
+        string destinationPath,
+        IProgress<UpdateProgress>? progress = null,
+        int maxRetries = 3,
+        TimeSpan? initialBackoff = null,
+        string? displayFileName = null,
+        int fileIndex = 0,
+        int totalFiles = 1,
+        CancellationToken ct = default)
+    {
+        _ = await DownloadFileWithResultAsync(
+            url,
+            destinationPath,
+            progress,
+            maxRetries,
+            initialBackoff,
+            displayFileName,
+            fileIndex,
+            totalFiles,
+            ct);
+    }
+
+    /// <summary>
+    /// Downloads a file to <paramref name="destinationPath"/> with HTTP Range resume and returns
+    /// exact network transfer metrics.
+    /// </summary>
+    public async Task<DownloadTransferResult> DownloadFileWithResultAsync(
         string url,
         string destinationPath,
         IProgress<UpdateProgress>? progress = null,
@@ -296,17 +346,47 @@ public sealed class GitHubReleaseClient : IDisposable
 
         var fileName = string.IsNullOrWhiteSpace(displayFileName) ? Path.GetFileName(fullDest) : displayFileName;
         var baseDelay = initialBackoff ?? TimeSpan.FromMilliseconds(400);
+        var partPath = $"{fullDest}.part";
         Exception? lastException = null;
+        long cumulativeNetworkBytes = 0;
+        var resumedAnyAttempt = false;
+        var transferClock = Stopwatch.StartNew();
 
         for (var attempt = 0; attempt <= maxRetries; attempt++)
         {
             ct.ThrowIfCancellationRequested();
-            var partPath = $"{fullDest}.{Guid.NewGuid():N}.part";
 
             try
             {
+                long existingPartBytes = 0;
+                if (File.Exists(partPath))
+                {
+                    existingPartBytes = new FileInfo(partPath).Length;
+                }
+
                 using var request = CreateDownloadRequest(uri);
-                using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+                if (existingPartBytes > 0)
+                {
+                    request.Headers.Range = new RangeHeaderValue(existingPartBytes, null);
+                }
+
+                using var headerCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                if (DownloadStallTimeout > TimeSpan.Zero && DownloadStallTimeout != Timeout.InfiniteTimeSpan)
+                {
+                    headerCts.CancelAfter(DownloadStallTimeout);
+                }
+
+                using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, headerCts.Token);
+
+                if (response.StatusCode == HttpStatusCode.RequestedRangeNotSatisfiable && existingPartBytes > 0)
+                {
+                    TryDeleteFile(partPath);
+                    existingPartBytes = 0;
+                    throw new HttpRequestException(
+                        $"Server returned HTTP 416 for resume offset on '{fileName}'; restarting cleanly.",
+                        null,
+                        response.StatusCode);
+                }
 
                 if (IsTransientStatus(response.StatusCode))
                 {
@@ -318,24 +398,66 @@ public sealed class GitHubReleaseClient : IDisposable
 
                 response.EnsureSuccessStatusCode();
 
-                var totalBytes = response.Content.Headers.ContentLength ?? -1L;
-                await using var networkStream = await response.Content.ReadAsStreamAsync(ct);
+                var canAppend = response.StatusCode == HttpStatusCode.PartialContent
+                    && existingPartBytes > 0
+                    && IsMatchingContentRangeStart(response.Content.Headers.ContentRange, existingPartBytes);
+
+                long totalBytes;
+                long received;
+                FileMode fileMode;
+
+                if (canAppend)
+                {
+                    resumedAnyAttempt = true;
+                    fileMode = FileMode.Append;
+                    received = existingPartBytes;
+                    totalBytes = response.Content.Headers.ContentRange?.Length
+                        ?? (response.Content.Headers.ContentLength.HasValue
+                            ? existingPartBytes + response.Content.Headers.ContentLength.Value
+                            : -1L);
+                }
+                else
+                {
+                    fileMode = FileMode.Create;
+                    received = 0;
+                    totalBytes = response.Content.Headers.ContentLength ?? -1L;
+                }
+
+                await using var networkStream = await response.Content.ReadAsStreamAsync(headerCts.Token);
                 await using (var fileStream = new FileStream(
                     partPath,
-                    FileMode.Create,
+                    fileMode,
                     FileAccess.Write,
                     FileShare.None,
                     bufferSize: 64 * 1024,
                     useAsync: true))
                 {
                     var buffer = new byte[64 * 1024];
-                    long received = 0;
                     int read;
 
-                    while ((read = await networkStream.ReadAsync(buffer.AsMemory(0, buffer.Length), ct)) > 0)
+                    while (true)
                     {
+                        using var readCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                        if (DownloadStallTimeout > TimeSpan.Zero && DownloadStallTimeout != Timeout.InfiniteTimeSpan)
+                        {
+                            readCts.CancelAfter(DownloadStallTimeout);
+                        }
+
+                        read = await networkStream.ReadAsync(buffer.AsMemory(0, buffer.Length), readCts.Token);
+                        if (read <= 0)
+                        {
+                            break;
+                        }
+
                         await fileStream.WriteAsync(buffer.AsMemory(0, read), ct);
                         received += read;
+                        cumulativeNetworkBytes += read;
+
+                        var elapsedSec = Math.Max(0.001, transferClock.Elapsed.TotalSeconds);
+                        var bytesPerSec = cumulativeNetworkBytes / elapsedSec;
+                        double? etaSeconds = totalBytes > 0 && bytesPerSec > 1.0 && totalBytes >= received
+                            ? (totalBytes - received) / bytesPerSec
+                            : null;
 
                         var pct = totalBytes > 0
                             ? Math.Clamp(received * 100.0 / totalBytes, 0, 100)
@@ -349,14 +471,23 @@ public sealed class GitHubReleaseClient : IDisposable
                             fileIndex,
                             Math.Max(1, totalFiles),
                             pct,
-                            $"Downloading {fileName}..."));
+                            $"Downloading {fileName}...",
+                            BytesPerSecond: bytesPerSec,
+                            EstimatedRemainingSeconds: etaSeconds));
                     }
 
                     await fileStream.FlushAsync(ct);
                 }
 
+                if (totalBytes > 0 && received < totalBytes)
+                {
+                    throw new IOException(
+                        $"Truncated download for '{fileName}': received {received} of {totalBytes} bytes.");
+                }
+
                 File.Move(partPath, fullDest, overwrite: true);
-                return;
+                var finalSize = new FileInfo(fullDest).Length;
+                return new DownloadTransferResult(cumulativeNetworkBytes, finalSize, resumedAnyAttempt);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
@@ -365,7 +496,7 @@ public sealed class GitHubReleaseClient : IDisposable
             }
             catch (Exception ex) when (attempt < maxRetries && IsRetryableException(ex, ct))
             {
-                TryDeleteFile(partPath);
+                // Preserve partPath on retryable errors so the next attempt can resume via HTTP Range!
                 lastException = ex;
                 var delay = TimeSpan.FromMilliseconds(baseDelay.TotalMilliseconds * Math.Pow(2, attempt));
                 if (delay > TimeSpan.Zero)
@@ -381,6 +512,7 @@ public sealed class GitHubReleaseClient : IDisposable
             }
         }
 
+        TryDeleteFile(partPath);
         throw new IOException(
             $"Failed to download '{fileName}' after {maxRetries + 1} attempt(s): {lastException?.Message}",
             lastException);
@@ -422,8 +554,10 @@ public sealed class GitHubReleaseClient : IDisposable
             ct.ThrowIfCancellationRequested();
             try
             {
+                using var reqCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                reqCts.CancelAfter(_apiTimeout);
                 using var request = CreateDownloadRequest(uri);
-                using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct);
+                using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseContentRead, reqCts.Token);
 
                 if (IsTransientStatus(response.StatusCode))
                 {
@@ -434,7 +568,7 @@ public sealed class GitHubReleaseClient : IDisposable
                 }
 
                 response.EnsureSuccessStatusCode();
-                return await response.Content.ReadAsByteArrayAsync(ct);
+                return await response.Content.ReadAsByteArrayAsync(reqCts.Token);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
@@ -513,6 +647,16 @@ public sealed class GitHubReleaseClient : IDisposable
         return false;
     }
 
+    private static bool IsMatchingContentRangeStart(ContentRangeHeaderValue? contentRange, long expectedStart)
+    {
+        if (contentRange is null || !contentRange.HasRange || !contentRange.From.HasValue)
+        {
+            return false;
+        }
+
+        return contentRange.From.Value == expectedStart;
+    }
+
     private static bool IsTransientStatus(HttpStatusCode code) =>
         code == HttpStatusCode.RequestTimeout
         || code == (HttpStatusCode)429
@@ -520,7 +664,8 @@ public sealed class GitHubReleaseClient : IDisposable
 
     private static bool IsRetryableException(Exception ex, CancellationToken ct) =>
         ex is HttpRequestException
-        || (ex is TaskCanceledException && !ct.IsCancellationRequested);
+        || ex is IOException
+        || (ex is OperationCanceledException && !ct.IsCancellationRequested);
 
     private static int? TryParseIntHeader(HttpResponseHeaders headers, string name)
     {

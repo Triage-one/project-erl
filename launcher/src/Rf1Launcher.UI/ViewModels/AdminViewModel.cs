@@ -1,8 +1,13 @@
+using System.Collections.ObjectModel;
 using System.IO;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
+using Rf1Launcher.Core.Companion;
 using Rf1Launcher.Core.Crypto;
+using Rf1Launcher.Core.Dedicated;
+using Rf1Launcher.Core.Graphics;
 using Rf1Launcher.Core.Manifest;
 using Rf1Launcher.Core.Pe;
 using Rf1Launcher.UI.Services;
@@ -13,7 +18,35 @@ public sealed partial class AdminViewModel : ObservableObject
 {
     private readonly LauncherContext _context;
     private readonly LocalizationService _loc = LocalizationService.Instance;
+    private readonly AdminAlertStore _companionAlertStore = new(LauncherSettingsStore.CompanionLogsDirectory);
+    private readonly AdminAlertStore _auditAlertStore = new(LauncherSettingsStore.AuditLogsDirectory);
     private string _trackedGameDir;
+
+    public ObservableCollection<AdminAlertRecord> AdminAlerts { get; } = new();
+
+    [ObservableProperty]
+    private AdminAlertRecord? _selectedAdminAlert;
+
+    [ObservableProperty]
+    private string _adminAlertsStatus = string.Empty;
+
+    [ObservableProperty]
+    private string _adminAlertsHeader = string.Empty;
+
+    [ObservableProperty]
+    private string _adminAlertsSubtitle = string.Empty;
+
+    [ObservableProperty]
+    private string _refreshAlertsLabel = string.Empty;
+
+    [ObservableProperty]
+    private string _clearAlertsLabel = string.Empty;
+
+    [ObservableProperty]
+    private string _copyNoticeLabel = string.Empty;
+
+    [ObservableProperty]
+    private string _copyManualKickLabel = string.Empty;
 
     [ObservableProperty]
     private string _generatedKeyId = "-";
@@ -65,6 +98,8 @@ public sealed partial class AdminViewModel : ObservableObject
         _peTargetPath = Path.Combine(context.Settings.GameDir, "rFactor.exe");
         _keySaveStatus = _loc["Adm_KeyOutsideRepoHint"];
         _manifestBuildStatus = _loc["Adm_SelectKeyHint"];
+        UpdateAdminAlertLabels();
+        LoadLocalAdminAlerts();
 
         _context.SettingsChanged += async (_, _) =>
         {
@@ -105,6 +140,8 @@ public sealed partial class AdminViewModel : ObservableObject
                 ManifestBuildStatus = _loc["Adm_SelectKeyHint"];
             }
 
+            UpdateAdminAlertLabels();
+
             try
             {
                 await InspectGameExeAsync();
@@ -114,6 +151,153 @@ public sealed partial class AdminViewModel : ObservableObject
                 // Ignore non-fatal UI refresh error
             }
         };
+    }
+
+    private bool IsTurkish => string.Equals(_loc.CurrentLanguage, "tr", StringComparison.OrdinalIgnoreCase);
+
+    private void UpdateAdminAlertLabels()
+    {
+        if (IsTurkish)
+        {
+            AdminAlertsHeader = "RFE VE OTURUM YÖNETİCİ UYARILARI (OTOMATİK ATMA KAPALI)";
+            AdminAlertsSubtitle = "RFE grafik/performans uyumsuzlukları oyuncuyu asla otomatik atmaz; loglanır ve manuel yönetici incelemesi için burada listelenir.";
+            RefreshAlertsLabel = "Uyarıları Yenile";
+            ClearAlertsLabel = "Temizle";
+            CopyNoticeLabel = "Uyarı Mesajını Kopyala";
+            CopyManualKickLabel = "Manuel /kick Kopyala";
+        }
+        else
+        {
+            AdminAlertsHeader = "RFE & SESSION ADMIN ALERTS (NO AUTO-KICK)";
+            AdminAlertsSubtitle = "RFE graphics/performance mismatches never auto-kick players; they are logged and listed here for manual server admin review.";
+            RefreshAlertsLabel = "Refresh Alerts";
+            ClearAlertsLabel = "Clear";
+            CopyNoticeLabel = "Copy Alert Notice";
+            CopyManualKickLabel = "Copy Manual /kick";
+        }
+
+        UpdateAlertStatusSummary();
+    }
+
+    private void UpdateAlertStatusSummary()
+    {
+        AdminAlertsStatus = AdminAlerts.Count == 0
+            ? (IsTurkish ? "Kayıtlı RFE yönetici uyarısı yok." : "No RFE admin alerts recorded.")
+            : (IsTurkish
+                ? $"{AdminAlerts.Count} yönetici uyarısı yüklendi (otomatik atma yok; tüm işlemler manuel)."
+                : $"{AdminAlerts.Count} admin alert(s) loaded (no auto-kick; all actions remain manual).");
+    }
+
+    private void LoadLocalAdminAlerts()
+    {
+        var merged = new List<AdminAlertRecord>();
+        try { merged.AddRange(_companionAlertStore.LoadRecent(150)); } catch { }
+        try { merged.AddRange(_auditAlertStore.LoadRecent(150)); } catch { }
+
+        AdminAlerts.Clear();
+        foreach (var item in merged
+            .GroupBy(a => a.AlertId, StringComparer.OrdinalIgnoreCase)
+            .Select(g => g.First())
+            .OrderByDescending(a => a.TimestampUtc)
+            .Take(200))
+        {
+            AdminAlerts.Add(item);
+        }
+
+        UpdateAlertStatusSummary();
+    }
+
+    [RelayCommand]
+    public async Task RefreshAdminAlertsAsync()
+    {
+        var merged = new List<AdminAlertRecord>();
+        try { merged.AddRange(_companionAlertStore.LoadRecent(150)); } catch { }
+        try { merged.AddRange(_auditAlertStore.LoadRecent(150)); } catch { }
+
+        var companionUrl = _context.Settings.CompanionUrl?.Trim();
+        if (!string.IsNullOrWhiteSpace(companionUrl))
+        {
+            try
+            {
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+                var liveAlerts = await _context.CompanionClient.GetAdminAlertsAsync(companionUrl, cts.Token);
+                merged.AddRange(liveAlerts);
+            }
+            catch
+            {
+                // Companion API may be offline; local persisted alerts remain available.
+            }
+        }
+
+        AdminAlerts.Clear();
+        foreach (var item in merged
+            .GroupBy(a => a.AlertId, StringComparer.OrdinalIgnoreCase)
+            .Select(g => g.First())
+            .OrderByDescending(a => a.TimestampUtc)
+            .Take(200))
+        {
+            AdminAlerts.Add(item);
+        }
+
+        UpdateAlertStatusSummary();
+    }
+
+    [RelayCommand]
+    private void ClearAdminAlerts()
+    {
+        try { _companionAlertStore.Clear(); } catch { }
+        try { _auditAlertStore.Clear(); } catch { }
+        AdminAlerts.Clear();
+        SelectedAdminAlert = null;
+        UpdateAlertStatusSummary();
+    }
+
+    [RelayCommand]
+    private void CopySelectedAlertNotice()
+    {
+        if (SelectedAdminAlert is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var notice = RfactorAdminCommandBuilder.BuildRfeMismatchAlertMessage(
+                SelectedAdminAlert.DriverName,
+                SelectedAdminAlert.Parameter,
+                SelectedAdminAlert.ExpectedValue,
+                SelectedAdminAlert.ActualValue);
+            Clipboard.SetText(notice);
+            _context.StatusMessage = IsTurkish
+                ? $"Uyarı mesajı kopyalandı: {SelectedAdminAlert.DriverName}"
+                : $"Copied admin alert notice for {SelectedAdminAlert.DriverName}.";
+        }
+        catch (Exception ex)
+        {
+            _context.StatusMessage = ex.Message;
+        }
+    }
+
+    [RelayCommand]
+    private void CopySelectedManualKick()
+    {
+        if (SelectedAdminAlert is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var cmd = RfactorAdminCommandBuilder.BuildKickCommand(SelectedAdminAlert.DriverName);
+            Clipboard.SetText(cmd);
+            _context.StatusMessage = IsTurkish
+                ? $"Manuel sohbet komutu kopyalandı: {cmd}"
+                : $"Copied manual chat command: {cmd}";
+        }
+        catch (Exception ex)
+        {
+            _context.StatusMessage = ex.Message;
+        }
     }
 
     [RelayCommand]

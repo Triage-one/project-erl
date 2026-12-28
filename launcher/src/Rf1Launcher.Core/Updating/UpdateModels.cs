@@ -96,7 +96,9 @@ public sealed record UpdateProgress(
     int FilesCompleted,
     int TotalFiles,
     double Percent,
-    string Message);
+    string Message,
+    double BytesPerSecond = 0,
+    double? EstimatedRemainingSeconds = null);
 
 /// <summary>
 /// Describes a staged launcher update and the generated external helper script plan.
@@ -136,7 +138,8 @@ public sealed record ModDeltaApplyResult(
     int FilesDeleted,
     long BytesDownloaded,
     string Message,
-    IReadOnlyList<string>? UpdatedRelativePaths = null);
+    IReadOnlyList<string>? UpdatedRelativePaths = null,
+    long NetworkBytesDownloaded = 0);
 
 /// <summary>
 /// Parsed Semantic Version (major.minor.patch[-prerelease][+build]) supporting optional leading 'v'.

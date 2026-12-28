@@ -14,7 +14,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
     private static readonly Dictionary<string, string> Turkish = new(StringComparer.Ordinal)
     {
         // Window & Header
-        ["Window_Title"] = "rFChallenge99-02 v4.0.2 Başlatıcı",
+        ["Window_Title"] = "rFChallenge99-02 v4.1.0 Başlatıcı",
         ["SingleInstance_AlreadyRunning"] = "rFChallenge99-02 Başlatıcı zaten çalışıyor.",
         ["Header_Brand"] = "RF1 BAŞLATICI",
         ["Header_QuickConnect"] = "HIZLI BAĞLAN",
@@ -49,14 +49,17 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Common_Offline"] = "Çevrimdışı",
 
         // Home View
-        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.2 // RFACTOR 1 LİG SÜRÜMÜ",
+        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.1.0 // RFACTOR 1 LİG SÜRÜMÜ",
         ["Home_DriverProfileLabel"] = "SÜRÜCÜ PROFİLİ: ",
         ["Home_StatusLabel"] = "DURUM: ",
         ["Home_VerifyFiles"] = "DOSYALARI DOĞRULA",
         ["Home_PlaySinglePlayer"] = "TEK OYUNCULU OYNA",
         ["Home_PlayMultiPlayer"] = "ÇOK OYUNCULU OYNA",
         ["Home_ProfileSelectorLabel"] = "AKTİF SÜRÜCÜ PROFİLİ",
-        ["Home_ProfileEmptyStatus"] = "Henüz profil oluşturulmadı (oyuna girip oluşturduğunuzda otomatik güncellenir)",
+        ["Home_ProfileEmptyStatus"] = "Henüz profil oluşturulmadı — Profil Ayarları'ndan oluşturabilir veya içe aktarabilirsiniz",
+        ["Home_ProfileGameDirNotSet"] = "Oyun klasörü henüz yapılandırılmadı — Profil Ayarları'ndan devam edin",
+        ["Home_ProfileSettingsBtn"] = "PROFİL AYARLARI",
+        ["Home_ProfileSettingsTooltip"] = "Sürücü profili oluşturmak, içe aktarmak veya değiştirmek için Profil Ayarları'nı açın",
         ["Home_UpdateSection"] = "OYUN VE BAŞLATICI GÜNCELLEME DURUMU (GITHUB)",
         ["Home_UpdateBtnGo"] = "GÜNCELLEMELER",
         ["Home_UpdateBtnUpdateNow"] = "GÜNCELLEMEYİ AÇ",
@@ -520,7 +523,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
     private static readonly Dictionary<string, string> English = new(StringComparer.Ordinal)
     {
         // Window & Header
-        ["Window_Title"] = "rFChallenge99-02 v4.0.2 Launcher",
+        ["Window_Title"] = "rFChallenge99-02 v4.1.0 Launcher",
         ["SingleInstance_AlreadyRunning"] = "rFChallenge99-02 Launcher is already running.",
         ["Header_Brand"] = "RF1 LAUNCHER",
         ["Header_QuickConnect"] = "QUICK-CONNECT",
@@ -555,14 +558,17 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Common_Offline"] = "Offline",
 
         // Home View
-        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.2 // RFACTOR 1 LEAGUE EDITION",
+        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.1.0 // RFACTOR 1 LEAGUE EDITION",
         ["Home_DriverProfileLabel"] = "DRIVER PROFILE: ",
         ["Home_StatusLabel"] = "STATUS: ",
         ["Home_VerifyFiles"] = "VERIFY FILES",
         ["Home_PlaySinglePlayer"] = "PLAY SINGLE PLAYER",
         ["Home_PlayMultiPlayer"] = "PLAY MULTIPLAYER",
         ["Home_ProfileSelectorLabel"] = "ACTIVE DRIVER PROFILE",
-        ["Home_ProfileEmptyStatus"] = "No profile created yet (updates automatically after creating one in-game)",
+        ["Home_ProfileEmptyStatus"] = "No profile created yet — click Profile Settings to create or import one",
+        ["Home_ProfileGameDirNotSet"] = "Game folder not configured yet — open Profile Settings to get started",
+        ["Home_ProfileSettingsBtn"] = "PROFILE SETTINGS",
+        ["Home_ProfileSettingsTooltip"] = "Open Profile Settings to create, import, or configure your driver profile",
         ["Home_UpdateSection"] = "GAME & LAUNCHER UPDATE STATUS (GITHUB)",
         ["Home_UpdateBtnGo"] = "UPDATES",
         ["Home_UpdateBtnUpdateNow"] = "OPEN UPDATES",

@@ -56,7 +56,7 @@ RoadWetGrip=0.70
 RoadBumpAmp=0.0000
 RoadBumpLen=0.0
 RumbleDryGrip=0.98
-RumbleWetGrip=0.52
+RumbleWetGrip=0.75
 RumbleBumpAmp=0.000
 RumbleBumpLen=4.0
 

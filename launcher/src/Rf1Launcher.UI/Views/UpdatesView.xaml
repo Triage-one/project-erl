@@ -95,20 +95,32 @@
                     </StackPanel>
 
                     <!-- Simple 2-Button Action Row -->
-                    <StackPanel Grid.Row="2" Orientation="Horizontal">
-                        <Button Content="{Binding Strings[Upd_PlayerUpdateNow]}"
-                                Command="{Binding UpdateAllNowCommand}"
-                                Visibility="{Binding HasAnyUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}"
-                                Style="{StaticResource PrimaryButtonStyle}"
-                                Padding="24,11"
-                                FontSize="13"
-                                FontWeight="Bold"
-                                Margin="0,0,10,0" />
-                        <Button Content="{Binding Strings[Upd_PlayerCheckBtn]}"
-                                Command="{Binding CheckAllUpdatesCommand}"
-                                Style="{StaticResource SecondaryButtonStyle}"
-                                Padding="18,11"
-                                FontSize="12.5" />
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Visibility="{Binding IsFullGameInstallNeeded, Converter={StaticResource BoolToVisibilityConverter}}"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,0,0,10">
+                            <Run Text="{Binding Strings[Upd_PlayerInstallLocation], Mode=OneWay}" />
+                            <Run Text=": " />
+                            <Run Text="{Binding InstallTargetPathText, Mode=OneWay}" />
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{Binding UnifiedPrimaryActionText}"
+                                    Command="{Binding UpdateAllNowCommand}"
+                                    Visibility="{Binding HasAnyUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="24,11"
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Margin="0,0,10,0" />
+                            <Button Content="{Binding Strings[Upd_PlayerCheckBtn]}"
+                                    Command="{Binding CheckAllUpdatesCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="18,11"
+                                    FontSize="12.5" />
+                        </StackPanel>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -162,18 +174,26 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0"
                                    Text="{Binding CurrentFileLabel}"
                                    Style="{StaticResource MonoValueStyle}"
                                    Foreground="{StaticResource TextSecondaryBrush}"
-                                   FontSize="11" />
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis" />
                         <TextBlock Grid.Column="1"
+                                   Text="{Binding TransferStatsText}"
+                                   Style="{StaticResource MonoValueStyle}"
+                                   Foreground="{StaticResource AccentOrangeBrush}"
+                                   FontSize="11"
+                                   Margin="12,0" />
+                        <TextBlock Grid.Column="2"
                                    Text="{Binding BytesProgressText}"
                                    Style="{StaticResource MonoValueStyle}"
                                    FontSize="11"
-                                   Margin="16,0" />
-                        <TextBlock Grid.Column="2"
+                                   Margin="12,0" />
+                        <TextBlock Grid.Column="3"
                                    Text="{Binding FilesProgressText}"
                                    Style="{StaticResource MonoValueStyle}"
                                    FontSize="11" />

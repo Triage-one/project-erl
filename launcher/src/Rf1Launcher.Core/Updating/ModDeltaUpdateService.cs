@@ -27,6 +27,7 @@ public sealed class ModDeltaUpdateService
 
     private readonly GitHubReleaseClient _releaseClient;
     private readonly Func<GitHubReleaseInfo, ModDeltaManifest?>? _dryRunManifestFactory;
+    private readonly Func<string, long?> _availableFreeSpaceProvider;
 
     /// <summary>
     /// When true (default), per-PC/runtime files (Config.ini, *.bak, *.log, *.dxvk-cache, UserData/, etc.)
@@ -36,10 +37,25 @@ public sealed class ModDeltaUpdateService
 
     public ModDeltaUpdateService(
         GitHubReleaseClient releaseClient,
-        Func<GitHubReleaseInfo, ModDeltaManifest?>? dryRunManifestFactory = null)
+        Func<GitHubReleaseInfo, ModDeltaManifest?>? dryRunManifestFactory = null,
+        Func<string, long?>? availableFreeSpaceProvider = null)
     {
         _releaseClient = releaseClient ?? throw new ArgumentNullException(nameof(releaseClient));
         _dryRunManifestFactory = dryRunManifestFactory;
+        _availableFreeSpaceProvider = availableFreeSpaceProvider ?? GetDriveAvailableFreeSpace;
+    }
+
+    /// <summary>
+    /// Returns true when the game is not installed yet (empty path, missing directory, or missing rFactor.exe).
+    /// </summary>
+    public static bool IsFullGameInstallRequired(string? gameDir)
+    {
+        if (string.IsNullOrWhiteSpace(gameDir) || !Directory.Exists(gameDir))
+        {
+            return true;
+        }
+
+        return !File.Exists(Path.Combine(gameDir, "rFactor.exe"));
     }
 
     public async Task<ModDeltaCheckResult> CheckForModDeltaAsync(
@@ -206,7 +222,8 @@ public sealed class ModDeltaUpdateService
             }
             else
             {
-                Directory.CreateDirectory(gameDir);
+                // Side-effect-free check: ComputeLocalDiffAsync handles non-existent gameDir cleanly
+                // (marks all non-excluded files missing for Zero-to-Play full install) without mutating disk.
                 diff = await ModDeltaManifestHelper.ComputeLocalDiffAsync(
                     manifest,
                     gameDir,
@@ -402,11 +419,28 @@ public sealed class ModDeltaUpdateService
             Path.GetTempPath(),
             "Rf1LauncherModDelta",
             Guid.NewGuid().ToString("N"));
+
+        // Disk-space pre-check BEFORE creating staging artifacts or downloading any bytes
+        var diskCheckError = ValidateDiskSpaceForUpdate(release, diff, gameDir, stagingRoot);
+        if (!string.IsNullOrWhiteSpace(diskCheckError))
+        {
+            return new ModDeltaApplyResult(
+                false,
+                0,
+                diff.SkippedUnchangedCount,
+                0,
+                0,
+                diskCheckError,
+                Array.Empty<string>(),
+                NetworkBytesDownloaded: 0);
+        }
+
         Directory.CreateDirectory(stagingRoot);
 
         var updatedPaths = new List<string>();
-        var downloadedZipsByUrl = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        long totalBytesDownloaded = 0;
+        var openedZipsByUrl = new Dictionary<string, CachedPackageZip>(StringComparer.OrdinalIgnoreCase);
+        long totalBytesWritten = 0;
+        long totalNetworkBytesDownloaded = 0;
         var totalExpectedBytes = Math.Max(1, diff.TotalDownloadBytes);
         var totalFiles = Math.Max(1, diff.ChangedFiles.Count);
 
@@ -428,7 +462,7 @@ public sealed class ModDeltaUpdateService
                     allowProtectedPaths: false);
 
                 var stagedFilePath = Path.Combine(stagingRoot, $"{i}_{Path.GetFileName(targetPath)}.stage");
-                var completedBytesBeforeThisFile = totalBytesDownloaded;
+                var completedBytesBeforeThisFile = totalBytesWritten;
                 var fileIndex = i;
 
                 var perFileProgress = progress is null
@@ -436,25 +470,28 @@ public sealed class ModDeltaUpdateService
                     : new Progress<UpdateProgress>(p =>
                     {
                         var cumulativeBytes = completedBytesBeforeThisFile + p.BytesReceived;
-                        var overallPct = totalExpectedBytes > 0
-                            ? Math.Clamp(cumulativeBytes * 100.0 / totalExpectedBytes, 0, 100)
+                        var denom = Math.Max(totalExpectedBytes, p.TotalBytes > 0 ? completedBytesBeforeThisFile + p.TotalBytes : cumulativeBytes);
+                        var overallPct = denom > 0
+                            ? Math.Clamp(cumulativeBytes * 100.0 / denom, 0, 100)
                             : Math.Clamp((fileIndex + (p.Percent / 100.0)) * 100.0 / totalFiles, 0, 100);
 
                         progress.Report(new UpdateProgress(
                             UpdateStage.Downloading,
-                            entry.RelativePath,
+                            p.CurrentFile,
                             cumulativeBytes,
-                            Math.Max(totalExpectedBytes, cumulativeBytes),
+                            Math.Max(denom, cumulativeBytes),
                             fileIndex,
                             diff.ChangedFiles.Count,
                             overallPct,
-                            $"Downloading {entry.RelativePath} ({fileIndex + 1}/{diff.ChangedFiles.Count})..."));
+                            $"Downloading {p.CurrentFile} ({fileIndex + 1}/{diff.ChangedFiles.Count})...",
+                            BytesPerSecond: p.BytesPerSecond,
+                            EstimatedRemainingSeconds: p.EstimatedRemainingSeconds));
                     });
 
                 var individualUrl = ResolveIndividualEntryDownloadUrl(release, entry);
                 if (!string.IsNullOrWhiteSpace(individualUrl))
                 {
-                    await _releaseClient.DownloadFileAsync(
+                    var transfer = await _releaseClient.DownloadFileWithResultAsync(
                         individualUrl,
                         stagedFilePath,
                         perFileProgress,
@@ -464,6 +501,7 @@ public sealed class ModDeltaUpdateService
                         fileIndex: i,
                         totalFiles: diff.ChangedFiles.Count,
                         ct: ct);
+                    totalNetworkBytesDownloaded += transfer.NetworkBytesTransferred;
                 }
                 else
                 {
@@ -483,15 +521,16 @@ public sealed class ModDeltaUpdateService
                             updatedPaths.Count,
                             diff.SkippedUnchangedCount,
                             0,
-                            totalBytesDownloaded,
+                            totalBytesWritten,
                             $"No release asset or mod package .zip found on '{release.TagName}' for '{entry.RelativePath}' (expected '{expectedName}').",
-                            updatedPaths);
+                            updatedPaths,
+                            NetworkBytesDownloaded: totalNetworkBytesDownloaded);
                     }
 
-                    if (!downloadedZipsByUrl.TryGetValue(packageAsset.BrowserDownloadUrl, out var cachedZipPath))
+                    if (!openedZipsByUrl.TryGetValue(packageAsset.BrowserDownloadUrl, out var cachedZip))
                     {
-                        cachedZipPath = Path.Combine(stagingRoot, $"pkg_{downloadedZipsByUrl.Count}_{Path.GetFileName(packageAsset.Name)}");
-                        await _releaseClient.DownloadFileAsync(
+                        var cachedZipPath = Path.Combine(stagingRoot, $"pkg_{openedZipsByUrl.Count}_{Path.GetFileName(packageAsset.Name)}");
+                        var transfer = await _releaseClient.DownloadFileWithResultAsync(
                             packageAsset.BrowserDownloadUrl,
                             cachedZipPath,
                             perFileProgress,
@@ -501,11 +540,41 @@ public sealed class ModDeltaUpdateService
                             fileIndex: i,
                             totalFiles: diff.ChangedFiles.Count,
                             ct: ct);
-                        downloadedZipsByUrl[packageAsset.BrowserDownloadUrl] = cachedZipPath;
+                        totalNetworkBytesDownloaded += transfer.NetworkBytesTransferred;
+
+                        // Verify zip SHA-256 digest when published by GitHub API on the release asset
+                        if (!string.IsNullOrWhiteSpace(packageAsset.Digest))
+                        {
+                            var expectedZipSha = packageAsset.Digest.Trim();
+                            if (expectedZipSha.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                            {
+                                expectedZipSha = expectedZipSha["sha256:".Length..].Trim();
+                            }
+
+                            if (UpdatePathGuard.IsValidSha256Hex(expectedZipSha))
+                            {
+                                var actualZipSha = await ModDeltaManifestHelper.ComputeFileSha256Async(cachedZipPath, ct);
+                                if (!string.Equals(actualZipSha, expectedZipSha, StringComparison.OrdinalIgnoreCase))
+                                {
+                                    TryDeleteFile(cachedZipPath);
+                                    return new ModDeltaApplyResult(
+                                        false,
+                                        updatedPaths.Count,
+                                        diff.SkippedUnchangedCount,
+                                        0,
+                                        totalBytesWritten,
+                                        $"SHA-256 mismatch for downloaded archive '{packageAsset.Name}' (expected {expectedZipSha}, got {actualZipSha}).",
+                                        updatedPaths,
+                                        NetworkBytesDownloaded: totalNetworkBytesDownloaded);
+                                }
+                            }
+                        }
+
+                        cachedZip = CachedPackageZip.Open(cachedZipPath);
+                        openedZipsByUrl[packageAsset.BrowserDownloadUrl] = cachedZip;
                     }
 
-                    using var archive = ZipFile.OpenRead(cachedZipPath);
-                    var zipEntry = FindZipEntryForRelativePath(archive, entry.RelativePath);
+                    var zipEntry = cachedZip.FindEntry(entry.RelativePath);
                     if (zipEntry is null)
                     {
                         if (entry.Optional)
@@ -518,9 +587,10 @@ public sealed class ModDeltaUpdateService
                             updatedPaths.Count,
                             diff.SkippedUnchangedCount,
                             0,
-                            totalBytesDownloaded,
+                            totalBytesWritten,
                             $"File '{entry.RelativePath}' was not found inside release package '{packageAsset.Name}'.",
-                            updatedPaths);
+                            updatedPaths,
+                            NetworkBytesDownloaded: totalNetworkBytesDownloaded);
                     }
 
                     zipEntry.ExtractToFile(stagedFilePath, overwrite: true);
@@ -531,10 +601,10 @@ public sealed class ModDeltaUpdateService
                     entry.RelativePath,
                     completedBytesBeforeThisFile + new FileInfo(stagedFilePath).Length,
                     Math.Max(totalExpectedBytes, completedBytesBeforeThisFile),
-                    i,
+                    i + 1,
                     diff.ChangedFiles.Count,
                     Math.Clamp((i + 1) * 100.0 / totalFiles, 0, 100),
-                    $"Verifying SHA-256 for {entry.RelativePath}..."));
+                    $"Verifying SHA-256 for {entry.RelativePath} ({i + 1}/{diff.ChangedFiles.Count})..."));
 
                 var actualSha = await ModDeltaManifestHelper.ComputeFileSha256Async(stagedFilePath, ct);
                 if (!string.Equals(actualSha, entry.Sha256.Trim(), StringComparison.OrdinalIgnoreCase))
@@ -545,9 +615,10 @@ public sealed class ModDeltaUpdateService
                         updatedPaths.Count,
                         diff.SkippedUnchangedCount,
                         0,
-                        totalBytesDownloaded,
+                        totalBytesWritten,
                         $"SHA-256 mismatch for downloaded file '{entry.RelativePath}' (expected {entry.Sha256}, got {actualSha}). Staged file discarded.",
-                        updatedPaths);
+                        updatedPaths,
+                        NetworkBytesDownloaded: totalNetworkBytesDownloaded);
                 }
 
                 var targetDir = Path.GetDirectoryName(targetPath);
@@ -569,7 +640,7 @@ public sealed class ModDeltaUpdateService
                     throw;
                 }
 
-                totalBytesDownloaded += new FileInfo(targetPath).Length;
+                totalBytesWritten += new FileInfo(targetPath).Length;
                 updatedPaths.Add(entry.RelativePath);
                 TryDeleteFile(stagedFilePath);
             }
@@ -592,8 +663,8 @@ public sealed class ModDeltaUpdateService
             progress?.Report(new UpdateProgress(
                 UpdateStage.Completed,
                 string.Empty,
-                totalBytesDownloaded,
-                Math.Max(totalExpectedBytes, totalBytesDownloaded),
+                totalBytesWritten,
+                Math.Max(totalExpectedBytes, totalBytesWritten),
                 diff.ChangedFiles.Count,
                 diff.ChangedFiles.Count,
                 100,
@@ -604,9 +675,10 @@ public sealed class ModDeltaUpdateService
                 updatedPaths.Count,
                 diff.SkippedUnchangedCount,
                 deletedCount,
-                totalBytesDownloaded,
+                totalBytesWritten,
                 $"Updated {updatedPaths.Count} file(s), skipped {diff.SkippedUnchangedCount} unchanged, removed {deletedCount}.",
-                updatedPaths);
+                updatedPaths,
+                NetworkBytesDownloaded: totalNetworkBytesDownloaded);
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -619,12 +691,18 @@ public sealed class ModDeltaUpdateService
                 updatedPaths.Count,
                 diff.SkippedUnchangedCount,
                 0,
-                totalBytesDownloaded,
+                totalBytesWritten,
                 ex.Message,
-                updatedPaths);
+                updatedPaths,
+                NetworkBytesDownloaded: totalNetworkBytesDownloaded);
         }
         finally
         {
+            foreach (var opened in openedZipsByUrl.Values)
+            {
+                opened.Dispose();
+            }
+            openedZipsByUrl.Clear();
             TryDeleteDirectory(stagingRoot);
         }
     }
@@ -821,6 +899,182 @@ public sealed class ModDeltaUpdateService
         {
             return raw;
         }
+    }
+
+    private string? ValidateDiskSpaceForUpdate(
+        GitHubReleaseInfo release,
+        ModDeltaDiffResult diff,
+        string gameDir,
+        string stagingRoot)
+    {
+        if (diff.ChangedFiles.Count == 0)
+        {
+            return null;
+        }
+
+        var targetExtractedBytes = Math.Max(0L, diff.TotalDownloadBytes);
+
+        // Estimate staging footprint: distinct archive sizes (if known) or fallback to extracted size
+        long stagingArchiveBytes = 0;
+        var seenZipUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in diff.ChangedFiles)
+        {
+            var individualUrl = ResolveIndividualEntryDownloadUrl(release, entry);
+            if (!string.IsNullOrWhiteSpace(individualUrl))
+            {
+                stagingArchiveBytes += Math.Max(0L, entry.Size);
+                continue;
+            }
+
+            var pkg = ResolvePackageZipAsset(release, entry);
+            if (pkg is not null && seenZipUrls.Add(pkg.BrowserDownloadUrl))
+            {
+                stagingArchiveBytes += pkg.Size > 0 ? pkg.Size : Math.Max(0L, entry.Size);
+            }
+        }
+
+        // Include modest safety buffer (up to 64 MB for large installs; 10% for small updates)
+        var safetyBuffer = Math.Min(64L * 1024 * 1024, Math.Max(1024L, (targetExtractedBytes + stagingArchiveBytes) / 10));
+
+        var gameRoot = GetVolumeRootKey(gameDir);
+        var stagingVolRoot = GetVolumeRootKey(stagingRoot);
+
+        var gameFree = _availableFreeSpaceProvider(gameDir);
+        var stagingFree = _availableFreeSpaceProvider(stagingRoot);
+
+        if (string.Equals(gameRoot, stagingVolRoot, StringComparison.OrdinalIgnoreCase))
+        {
+            var combinedRequired = targetExtractedBytes + stagingArchiveBytes + safetyBuffer;
+            if (gameFree.HasValue && gameFree.Value < combinedRequired)
+            {
+                return $"Insufficient disk space on '{gameRoot}': need at least {FormatSizeShort(combinedRequired)}, only {FormatSizeShort(gameFree.Value)} available.";
+            }
+        }
+        else
+        {
+            var targetRequired = targetExtractedBytes + safetyBuffer;
+            if (gameFree.HasValue && gameFree.Value < targetRequired)
+            {
+                return $"Insufficient disk space on target drive '{gameRoot}': need at least {FormatSizeShort(targetRequired)}, only {FormatSizeShort(gameFree.Value)} available.";
+            }
+
+            var stagingRequired = stagingArchiveBytes + safetyBuffer;
+            if (stagingFree.HasValue && stagingFree.Value < stagingRequired)
+            {
+                return $"Insufficient temp disk space on '{stagingVolRoot}': need at least {FormatSizeShort(stagingRequired)}, only {FormatSizeShort(stagingFree.Value)} available.";
+            }
+        }
+
+        return null;
+    }
+
+    private static string GetVolumeRootKey(string path)
+    {
+        try
+        {
+            var full = Path.GetFullPath(path);
+            return Path.GetPathRoot(full) ?? full;
+        }
+        catch
+        {
+            return path;
+        }
+    }
+
+    private static long? GetDriveAvailableFreeSpace(string path)
+    {
+        try
+        {
+            var root = Path.GetPathRoot(Path.GetFullPath(path));
+            if (string.IsNullOrWhiteSpace(root))
+            {
+                return null;
+            }
+
+            var drive = new DriveInfo(root);
+            return drive.IsReady ? drive.AvailableFreeSpace : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string FormatSizeShort(long bytes)
+    {
+        if (bytes >= 1024L * 1024 * 1024) return $"{bytes / (1024.0 * 1024 * 1024):F2} GB";
+        if (bytes >= 1024L * 1024) return $"{bytes / (1024.0 * 1024):F1} MB";
+        if (bytes >= 1024L) return $"{bytes / 1024.0:F1} KB";
+        return $"{bytes} B";
+    }
+
+    private sealed class CachedPackageZip : IDisposable
+    {
+        private readonly ZipArchive _archive;
+        private readonly Dictionary<string, ZipArchiveEntry> _exactIndex;
+
+        private CachedPackageZip(ZipArchive archive, Dictionary<string, ZipArchiveEntry> exactIndex)
+        {
+            _archive = archive;
+            _exactIndex = exactIndex;
+        }
+
+        public static CachedPackageZip Open(string zipPath)
+        {
+            var archive = ZipFile.OpenRead(zipPath);
+            var index = new Dictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var entry in archive.Entries)
+            {
+                if (string.IsNullOrEmpty(entry.Name))
+                {
+                    continue;
+                }
+
+                var normalized = entry.FullName.Replace('\\', '/').TrimStart('/');
+                index.TryAdd(normalized, entry);
+
+                // Also index normalized path with known wrapper prefixes stripped so full-pack zips
+                // (e.g. rFChallenge99-02_v2/rFactor/... or rFactor/...) match manifest paths in O(1)
+                // without ever causing rFactor/rFactor/ double-nesting.
+                var stripped = StripKnownGameRootPrefix(normalized);
+                if (!string.Equals(stripped, normalized, StringComparison.OrdinalIgnoreCase))
+                {
+                    index.TryAdd(stripped, entry);
+                }
+            }
+
+            return new CachedPackageZip(archive, index);
+        }
+
+        public ZipArchiveEntry? FindEntry(string relativePath)
+        {
+            var normalizedTarget = relativePath.Replace('\\', '/').TrimStart('/');
+            if (_exactIndex.TryGetValue(normalizedTarget, out var direct))
+            {
+                return direct;
+            }
+
+            return FindZipEntryForRelativePath(_archive, normalizedTarget);
+        }
+
+        private static string StripKnownGameRootPrefix(string normalizedEntry)
+        {
+            var idx = normalizedEntry.IndexOf("/rFactor/", StringComparison.OrdinalIgnoreCase);
+            if (idx >= 0)
+            {
+                return normalizedEntry[(idx + "/rFactor/".Length)..];
+            }
+
+            if (normalizedEntry.StartsWith("rFactor/", StringComparison.OrdinalIgnoreCase))
+            {
+                return normalizedEntry["rFactor/".Length..];
+            }
+
+            return normalizedEntry;
+        }
+
+        public void Dispose() => _archive.Dispose();
     }
 
     private static void TryDeleteFile(string path)

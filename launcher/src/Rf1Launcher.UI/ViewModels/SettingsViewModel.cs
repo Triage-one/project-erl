@@ -74,6 +74,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private readonly DispatcherTimer _controllerPollTimer;
     private HashSet<int> _buttonsHeldAtBindStart = new();
     private bool _isSavingSelf;
+    private bool _isSyncingFromContext;
     private bool _isLoadingDisplayGraphics;
     private DateTime _suppressExternalReloadUntilUtc = DateTime.MinValue;
     private FileSystemWatcher? _configWatcher;
@@ -298,10 +299,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public SettingsViewModel(LauncherContext context)
     {
         _context = context;
-        _gameDir = context.Settings.GameDir;
-        _vaultDir = context.Settings.VaultDir;
-        _hudDirectory = context.Settings.HudDirectory;
-        _selectedProfile = context.Settings.DriverProfile;
+        _gameDir = context.Settings.GameDir ?? string.Empty;
+        _vaultDir = context.Settings.VaultDir ?? string.Empty;
+        _hudDirectory = context.Settings.HudDirectory ?? string.Empty;
+        _selectedProfile = context.Settings.DriverProfile ?? string.Empty;
         _useFullProc = context.Settings.UseFullProc;
         _useHighPrio = context.Settings.UseHighPrio;
         _terminateOnRuntimeViolation = context.Settings.TerminateOnRuntimeViolation;
@@ -331,15 +332,23 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                 return;
             }
 
-            GameDir = _context.Settings.GameDir;
-            VaultDir = _context.Settings.VaultDir;
-            HudDirectory = _context.Settings.HudDirectory;
-            SelectedProfile = _context.Settings.DriverProfile;
-            UseTurkishGameTranslation = _context.Settings.UseTurkishGameTranslation;
-            EnableInGameHud = _context.Settings.EnableInGameHud;
-            RefreshProfiles();
-            RefreshHudAndLanguageStatus();
-            ReloadDisplayAndGraphics(isExternalTrigger: false);
+            _isSyncingFromContext = true;
+            try
+            {
+                GameDir = _context.Settings.GameDir ?? string.Empty;
+                VaultDir = _context.Settings.VaultDir ?? string.Empty;
+                HudDirectory = _context.Settings.HudDirectory ?? string.Empty;
+                SelectedProfile = _context.Settings.DriverProfile ?? string.Empty;
+                UseTurkishGameTranslation = _context.Settings.UseTurkishGameTranslation;
+                EnableInGameHud = _context.Settings.EnableInGameHud;
+                RefreshProfiles();
+                RefreshHudAndLanguageStatus();
+                ReloadDisplayAndGraphics(isExternalTrigger: false);
+            }
+            finally
+            {
+                _isSyncingFromContext = false;
+            }
         };
 
         _context.IntegrityUpdated += (_, _) =>
@@ -382,6 +391,35 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     {
         ReloadDisplayAndGraphics(isExternalTrigger: false);
         ReloadControlBindings(isExternalTrigger: false);
+
+        if (_isSyncingFromContext || _isSavingSelf || string.IsNullOrWhiteSpace(value))
+        {
+            return;
+        }
+
+        if (AvailableProfiles.Any(p => string.Equals(p, value, StringComparison.OrdinalIgnoreCase)) &&
+            !string.Equals(_context.Settings.DriverProfile, value, StringComparison.OrdinalIgnoreCase))
+        {
+            _context.Settings.DriverProfile = value;
+            _ = PersistSelectedProfileAsync();
+        }
+    }
+
+    private async Task PersistSelectedProfileAsync()
+    {
+        _isSavingSelf = true;
+        try
+        {
+            await _context.SaveSettingsAsync();
+        }
+        catch
+        {
+            // Non-fatal: in-memory selection is still active for Main Menu refresh
+        }
+        finally
+        {
+            _isSavingSelf = false;
+        }
     }
 
     partial void OnHudDirectoryChanged(string value) => RefreshHudAndLanguageStatus();
@@ -484,28 +522,36 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         ConfigureHudCommand.NotifyCanExecuteChanged();
     }
 
+    partial void OnSelectedCategoryIndexChanged(int value)
+    {
+        if (value == 1 || value == 3)
+        {
+            ReloadDisplayAndGraphics(isExternalTrigger: false);
+        }
+        else if (value == LauncherContext.ProfileSettingsCategoryIndex)
+        {
+            RefreshProfiles();
+        }
+
+        if (value == 2)
+        {
+            ScanControllers();
+            ReloadControlBindings(isExternalTrigger: false);
+            _controllerPollTimer.Start();
+        }
+        else
+        {
+            CancelBindListening();
+            _controllerPollTimer.Stop();
+        }
+    }
+
     [RelayCommand]
     private void SelectCategory(string? indexStr)
     {
         if (int.TryParse(indexStr, out var idx))
         {
             SelectedCategoryIndex = idx;
-            if (idx == 1 || idx == 3)
-            {
-                ReloadDisplayAndGraphics(isExternalTrigger: false);
-            }
-
-            if (idx == 2)
-            {
-                ScanControllers();
-                ReloadControlBindings(isExternalTrigger: false);
-                _controllerPollTimer.Start();
-            }
-            else
-            {
-                CancelBindListening();
-                _controllerPollTimer.Stop();
-            }
         }
     }
 
@@ -1367,16 +1413,18 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [RelayCommand]
     public void RefreshProfiles()
     {
-        var previous = SelectedProfile;
-        AvailableProfiles.Clear();
-        if (!Directory.Exists(GameDir))
-        {
-            DetectedProfilesInfoText = _loc["Prof_GameDirRequired"];
-            return;
-        }
-
+        var previous = SelectedProfile ?? string.Empty;
+        var prevSync = _isSyncingFromContext;
+        _isSyncingFromContext = true;
         try
         {
+            AvailableProfiles.Clear();
+            if (string.IsNullOrWhiteSpace(GameDir) || !Directory.Exists(GameDir))
+            {
+                DetectedProfilesInfoText = _loc["Prof_GameDirRequired"];
+                return;
+            }
+
             var summaries = _context.ProfileService.ListProfiles(GameDir);
             var validProfiles = summaries.Where(s => s.IsValid).Select(s => s.ProfileName).ToList();
             var invalidCount = summaries.Count - validProfiles.Count;
@@ -1410,6 +1458,10 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         {
             SettingsStatus = _loc.Format("Status_RefreshFailed", ex.Message);
             DetectedProfilesInfoText = SettingsStatus;
+        }
+        finally
+        {
+            _isSyncingFromContext = prevSync;
         }
     }
 

@@ -373,6 +373,7 @@
                             <PasswordBox x:Name="ManualPasswordBox"
                                          Grid.Row="4"
                                          Grid.Column="1"
+                                         MaxLength="15"
                                          IsEnabled="{Binding UseRotatingPassword, Converter={StaticResource InverseBoolConverter}}"
                                          PasswordChanged="ManualPasswordBox_OnPasswordChanged"
                                          Margin="0,2" />

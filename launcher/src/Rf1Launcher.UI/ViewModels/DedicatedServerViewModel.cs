@@ -20,6 +20,16 @@ namespace Rf1Launcher.UI.ViewModels;
 
 public sealed partial class DedicatedServerViewModel : ObservableObject, IDisposable
 {
+    /// <summary>
+    /// Maximum join password length allowed for rFactor 1 compatibility (overly long passwords
+    /// cause rFactor 1 clients to stop responding during server join). Auto-generated passwords
+    /// use 10 lowercase hex characters (5 random bytes), verified safe in v4.0.2.
+    /// </summary>
+    public const int MaxRfactorJoinPasswordLength = 15;
+
+    private static string GenerateSafeJoinPassword() =>
+        Convert.ToHexString(RandomNumberGenerator.GetBytes(5)).ToLowerInvariant();
+
     private readonly LauncherContext _context;
     private readonly LocalizationService _loc = LocalizationService.Instance;
     private readonly DispatcherTimer _statusTimer;
@@ -648,10 +658,18 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
             var runtimeDir = _context.DedicatedSupervisor.PrepareIsolatedRuntime(gameDir, profile);
             ApplyConfigFiles(runtimeDir);
 
-            // Generate a secret Join Password for built-in Companion Anti-Bypass when no manual password is entered.
-            var initialPassword = !string.IsNullOrWhiteSpace(ManualJoinPassword)
-                ? ManualJoinPassword.Trim()
-                : Convert.ToHexString(RandomNumberGenerator.GetBytes(5)).ToLowerInvariant();
+            // Generate a rFactor-safe (10-char) secret Join Password for built-in Companion Anti-Bypass
+            // when rotating password mode is active or no manual password is entered.
+            // (rFactor 1 hangs / stops responding with overly long join passwords; 10 chars is verified safe.)
+            var trimmedManual = ManualJoinPassword?.Trim() ?? string.Empty;
+            if (trimmedManual.Length > MaxRfactorJoinPasswordLength)
+            {
+                trimmedManual = trimmedManual[..MaxRfactorJoinPasswordLength];
+            }
+
+            var initialPassword = (!UseRotatingPassword && !string.IsNullOrEmpty(trimmedManual))
+                ? trimmedManual
+                : GenerateSafeJoinPassword();
 
             var startPort = GamePort;
             var startQueryPort = QueryPort;
@@ -702,7 +720,7 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
                 return;
             }
 
-            var newPwd = Convert.ToHexString(RandomNumberGenerator.GetBytes(5)).ToLowerInvariant();
+            var newPwd = GenerateSafeJoinPassword();
             var restarted = await _context.DedicatedSupervisor.RestartWithNewPasswordAsync(newPwd);
             IsServerRunning = restarted;
             if (restarted)

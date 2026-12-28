@@ -66,6 +66,28 @@ public sealed class CompanionClient
             ?? throw new InvalidOperationException("Companion API returned an empty heartbeat payload.");
     }
 
+    public async Task<IReadOnlyList<AdminAlertRecord>> GetAdminAlertsAsync(
+        string baseUrl,
+        CancellationToken ct = default)
+    {
+        var url = CombineUrl(baseUrl, "/api/v1/admin/alerts");
+        using var response = await _httpClient.GetAsync(url, ct);
+        await EnsureSuccessWithBodyAsync(response, ct);
+        return await response.Content.ReadFromJsonAsync<IReadOnlyList<AdminAlertRecord>>(JsonOptions, ct)
+            ?? Array.Empty<AdminAlertRecord>();
+    }
+
+    public async Task<IReadOnlyList<JoinedDriverInfo>> GetActiveDriversAsync(
+        string baseUrl,
+        CancellationToken ct = default)
+    {
+        var url = CombineUrl(baseUrl, "/api/v1/admin/drivers");
+        using var response = await _httpClient.GetAsync(url, ct);
+        await EnsureSuccessWithBodyAsync(response, ct);
+        return await response.Content.ReadFromJsonAsync<IReadOnlyList<JoinedDriverInfo>>(JsonOptions, ct)
+            ?? Array.Empty<JoinedDriverInfo>();
+    }
+
     private static async Task EnsureSuccessWithBodyAsync(HttpResponseMessage response, CancellationToken ct)
     {
         if (response.IsSuccessStatusCode)

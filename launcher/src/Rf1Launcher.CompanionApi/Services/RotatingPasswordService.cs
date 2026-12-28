@@ -120,7 +120,13 @@ public sealed class RotatingPasswordService : BackgroundService
         }
     }
 
-    private static string GeneratePassword(int length = 16)
+    /// <summary>
+    /// rFactor 1 safe default length for auto-generated join passwords (10 chars).
+    /// Overly long join passwords can cause rFactor 1 clients to stop responding on connect.
+    /// </summary>
+    public const int DefaultRfactorSafePasswordLength = 10;
+
+    private static string GeneratePassword(int length = DefaultRfactorSafePasswordLength)
     {
         Span<char> buffer = stackalloc char[length];
         for (var i = 0; i < length; i++)

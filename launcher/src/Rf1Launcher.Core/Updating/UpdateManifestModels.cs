@@ -363,6 +363,8 @@ public static class ModDeltaManifestHelper
         var skipped = 0;
         long totalDownloadBytes = 0;
 
+        var gameDirExists = Directory.Exists(gameDir);
+
         foreach (var entry in manifest.Files)
         {
             ct.ThrowIfCancellationRequested();
@@ -379,7 +381,7 @@ public static class ModDeltaManifestHelper
 
             if (entry.IsDeleteOperation)
             {
-                if (File.Exists(localPath))
+                if (gameDirExists && File.Exists(localPath))
                 {
                     deleted.Add(entry);
                 }
@@ -390,7 +392,7 @@ public static class ModDeltaManifestHelper
                 continue;
             }
 
-            if (!File.Exists(localPath))
+            if (!gameDirExists || !File.Exists(localPath))
             {
                 changed.Add(entry);
                 totalDownloadBytes += Math.Max(0, entry.Size);

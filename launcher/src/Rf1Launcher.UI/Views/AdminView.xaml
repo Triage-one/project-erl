@@ -8,6 +8,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <!-- 1. Ed25519 Keypair Generator -->
@@ -77,7 +78,7 @@
             </Border>
 
             <!-- 3. PE LAA Inspector -->
-            <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}">
+            <Border Grid.Row="2" Style="{StaticResource PanelBorderStyle}" Margin="0,0,0,14">
                 <StackPanel>
                     <TextBlock Text="{Binding [Adm_SectionPe], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SectionHeaderStyle}" />
                     <Grid Margin="0,0,0,10">
@@ -121,6 +122,56 @@
                         <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Adm_PeSha256], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource FieldLabelStyle}" />
                         <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding PeSha256Text, Mode=OneWay}" Style="{StaticResource CopyableMonoTextBoxStyle}" />
                     </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 4. RFE & Session Admin Alerts (Non-Blocking / Manual Review Only) -->
+            <Border Grid.Row="3" Style="{StaticResource PanelBorderStyle}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="{Binding AdminAlertsHeader}" Style="{StaticResource SectionHeaderStyle}" Margin="0" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="{Binding RefreshAlertsLabel}"
+                                    Command="{Binding RefreshAdminAlertsCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="{Binding CopyNoticeLabel}"
+                                    Command="{Binding CopySelectedAlertNoticeCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="{Binding CopyManualKickLabel}"
+                                    Command="{Binding CopySelectedManualKickCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="{Binding ClearAlertsLabel}"
+                                    Command="{Binding ClearAdminAlertsCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{Binding AdminAlertsSubtitle}"
+                               Style="{StaticResource FieldLabelStyle}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,8" />
+
+                    <DataGrid ItemsSource="{Binding AdminAlerts}"
+                              SelectedItem="{Binding SelectedAdminAlert}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              MaxHeight="220"
+                              Margin="0,0,0,8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="UTC" Binding="{Binding TimestampUtc, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="140" />
+                            <DataGridTextColumn Header="Driver" Binding="{Binding DriverName}" Width="140" />
+                            <DataGridTextColumn Header="Parameter" Binding="{Binding Parameter}" Width="160" />
+                            <DataGridTextColumn Header="Expected" Binding="{Binding ExpectedValue}" Width="130" />
+                            <DataGridTextColumn Header="Actual" Binding="{Binding ActualValue}" Width="100" />
+                            <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="{Binding AdminAlertsStatus}" Style="{StaticResource MonoValueStyle}" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
         </Grid>

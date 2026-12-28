@@ -724,11 +724,20 @@ def check_tracks_and_rfm(errors: list[str], report_lines: list[str]) -> None:
         else:
             tdf_text = read_text(tdf_path)
             rel_tdf = tdf_path.relative_to(LOCATIONS_DIR)
+            raw_lines_low = [ln.strip().lower() for ln in tdf_text.splitlines()]
             active_lines = [strip_comment(ln).lower() for ln in tdf_text.splitlines()]
-            has_spray = any("reaction=spray" in ln for ln in active_lines)
+            f1c_spray_ini = RFACTOR_ROOT / "F1CSpray.ini"
+            f1c_spray_active = (
+                f1c_spray_ini.is_file()
+                and (RFACTOR_ROOT / "d3d9.dll").is_file()
+                and "enabled=1" in read_text(f1c_spray_ini).lower()
+            )
+            has_spray = any("reaction=spray" in ln for ln in active_lines) or (
+                f1c_spray_active and any("f1cspray_off reaction=spray" in ln for ln in raw_lines_low)
+            )
             has_wetskid = any("reaction=wetskid" in ln for ln in active_lines)
             if not has_spray:
-                errors.append(f"[rfe tdf {rel_tdf}] Missing active Reaction=spray")
+                errors.append(f"[rfe tdf {rel_tdf}] Missing active Reaction=spray (or F1CSpray.ini + //F1CSPRAY_OFF marker)")
             if not has_wetskid:
                 errors.append(f"[rfe tdf {rel_tdf}] Missing active Reaction=wetskid")
 
@@ -760,6 +769,15 @@ def check_tracks_and_rfm(errors: list[str], report_lines: list[str]) -> None:
                         errors.append(f"[tdf {rel_tdf}] RoadWetGrip={rwg} outside [0.68, 0.76]")
                 except ValueError:
                     errors.append(f"[tdf {rel_tdf}] Non-numeric RoadWetGrip={trackvars['roadwetgrip']!r}")
+            if "rumblewetgrip" not in trackvars:
+                errors.append(f"[tdf {rel_tdf}] Missing RumbleWetGrip")
+            else:
+                try:
+                    rmb_wg = float(trackvars["rumblewetgrip"])
+                    if abs(rmb_wg - 0.52) < 1e-6:
+                        errors.append(f"[tdf {rel_tdf}] RumbleWetGrip=0.52 regressed by rain patch (must match pre-rain kerb grip)")
+                except ValueError:
+                    errors.append(f"[tdf {rel_tdf}] Non-numeric RumbleWetGrip={trackvars['rumblewetgrip']!r}")
             max_road_bump = 0.0
             road_bump_var = 0.0
             if "roadbumpamp" in trackvars:
@@ -873,9 +891,17 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
         errors.append("[rfe] RaceCastPlugin.dll still present in Plugins\\")
 
     rfe_weather_kv = parse_kv_lines(read_text(PLUGINS_DIR / "RFE" / "Config" / "rfeweather.ini"))
-    if rfe_weather_kv.get("rfeweatherminimumfxsettings", [""])[0] != "2":
+    if rfe_weather_kv.get("rfeweatherminimumfxsettings", [""])[0] != "0":
         errors.append(
-            f"[rfe] RFEWeatherMinimumFXSettings={rfe_weather_kv.get('rfeweatherminimumfxsettings')} (expected '2')"
+            f"[rfe] RFEWeatherMinimumFXSettings={rfe_weather_kv.get('rfeweatherminimumfxsettings')} (expected '0' to prevent random RFE visual-setting kicks)"
+        )
+    if rfe_weather_kv.get("rfeweatherminimumshadowsettings", [""])[0] != "0":
+        errors.append(
+            f"[rfe] RFEWeatherMinimumShadowSettings={rfe_weather_kv.get('rfeweatherminimumshadowsettings')} (expected '0' to prevent random RFE visual-setting kicks)"
+        )
+    if rfe_weather_kv.get("broadcastport", [""])[0] != "1975":
+        errors.append(
+            f"[rfe] BroadcastPort={rfe_weather_kv.get('broadcastport')} (expected '1975' for RFE/F1CSpray UDP sync)"
         )
     for w_mode in ("quick weather", "multi weather", "pract weather", "gprix weather", "champ weather"):
         if rfe_weather_kv.get(w_mode, [""])[0] != "0":

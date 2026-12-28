@@ -30,8 +30,11 @@ public sealed class CompanionSessionStore
 
     private readonly ConcurrentDictionary<string, NonceRecord> _nonces = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, TicketRecord> _tickets = new(StringComparer.Ordinal);
+    private readonly ConcurrentQueue<AdminAlertRecord> _adminAlerts = new();
     private readonly object _nonceLock = new();
+    private readonly object _alertLock = new();
     private readonly IOptionsMonitor<CompanionOptions> _options;
+    private const int MaxAdminAlerts = 250;
 
     public CompanionSessionStore(IOptionsMonitor<CompanionOptions> options)
     {
@@ -129,7 +132,11 @@ public sealed class CompanionSessionStore
         }
     }
 
-    public JoinTicketResponse CreateTicket(string driverName, string connectEndpoint, string joinPassword)
+    public JoinTicketResponse CreateTicket(
+        string driverName,
+        string connectEndpoint,
+        string joinPassword,
+        IReadOnlyList<RfeSettingMismatch>? rfeMismatches = null)
     {
         var now = DateTimeOffset.UtcNow;
         PruneExpiredTickets(now);
@@ -137,15 +144,21 @@ public sealed class CompanionSessionStore
         var opts = _options.CurrentValue;
         var ticketId = Guid.NewGuid().ToString("D");
         var expiresUtc = now.AddMinutes(Math.Max(1, opts.TicketTtlMinutes));
+        var normalizedDriver = driverName.Trim();
 
         _tickets[ticketId] = new TicketRecord
         {
             TicketId = ticketId,
-            DriverName = driverName.Trim(),
+            DriverName = normalizedDriver,
             ExpiresUtc = expiresUtc,
             LastHeartbeatUtc = now,
             Revoked = false
         };
+
+        if (rfeMismatches is { Count: > 0 })
+        {
+            RecordRfeMismatchAlerts(normalizedDriver, rfeMismatches, now);
+        }
 
         return new JoinTicketResponse(
             TicketId: ticketId,
@@ -153,6 +166,46 @@ public sealed class CompanionSessionStore
             JoinPassword: joinPassword,
             HeartbeatIntervalSeconds: Math.Max(1, opts.HeartbeatIntervalSeconds),
             ExpiresUtc: expiresUtc);
+    }
+
+    public IReadOnlyList<AdminAlertRecord> GetAdminAlerts()
+    {
+        lock (_alertLock)
+        {
+            return _adminAlerts.OrderByDescending(a => a.TimestampUtc).ToArray();
+        }
+    }
+
+    public void RecordRfeMismatchAlerts(
+        string driverName,
+        IReadOnlyList<RfeSettingMismatch> mismatches,
+        DateTimeOffset? nowUtc = null)
+    {
+        if (string.IsNullOrWhiteSpace(driverName) || mismatches is null || mismatches.Count == 0)
+        {
+            return;
+        }
+
+        var ts = nowUtc ?? DateTimeOffset.UtcNow;
+        var normalizedDriver = driverName.Trim();
+        lock (_alertLock)
+        {
+            foreach (var m in mismatches)
+            {
+                _adminAlerts.Enqueue(new AdminAlertRecord(
+                    AlertId: Guid.NewGuid().ToString("N")[..12],
+                    TimestampUtc: ts,
+                    DriverName: normalizedDriver,
+                    Category: "RFE_SETTINGS",
+                    Parameter: m.Parameter,
+                    ExpectedValue: m.ExpectedValue,
+                    ActualValue: m.ActualValue,
+                    Message: $"[ADMIN ALERT - NO AUTO-KICK] Driver '{normalizedDriver}' RFE setting mismatch: {m.Parameter} (expected {m.ExpectedValue}, actual {m.ActualValue}).",
+                    AutoKicked: false));
+            }
+
+            while (_adminAlerts.Count > MaxAdminAlerts && _adminAlerts.TryDequeue(out _)) { }
+        }
     }
 
     public HeartbeatResponse ProcessHeartbeat(HeartbeatRequest request)
@@ -195,8 +248,24 @@ public sealed class CompanionSessionStore
                 return new HeartbeatResponse(false, ticket.RevocationReason);
             }
 
+            // Non-blocking RFE performance/visual mismatches NEVER revoke or kick a driver:
+            // record structured admin alerts and let the session continue.
+            string? rfeWarning = null;
+            if (request.RfeMismatches is { Count: > 0 })
+            {
+                RecordRfeMismatchAlerts(ticket.DriverName, request.RfeMismatches, now);
+                rfeWarning = "RFE settings alert logged for server admin (no auto-kick): " +
+                    string.Join(", ", request.RfeMismatches.Select(m => $"{m.Parameter}={m.ActualValue} (expected {m.ExpectedValue})"));
+            }
+
             ticket.LastHeartbeatUtc = now;
-            return new HeartbeatResponse(true, null);
+            return new HeartbeatResponse(
+                Continue: true,
+                Reason: null,
+                Allowed: true,
+                Status: rfeWarning is null ? "Matched" : "RFE Warning",
+                HashMatch: true,
+                Warning: rfeWarning);
         }
     }
 

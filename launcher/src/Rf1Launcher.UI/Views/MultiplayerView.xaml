@@ -37,6 +37,7 @@
                     <PasswordBox x:Name="JoinPasswordBox"
                                  Grid.Row="2"
                                  Grid.Column="1"
+                                 MaxLength="15"
                                  Margin="0,3"
                                  PasswordChanged="JoinPasswordBox_OnPasswordChanged" />
 

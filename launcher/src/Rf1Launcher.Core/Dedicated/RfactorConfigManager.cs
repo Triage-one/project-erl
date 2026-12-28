@@ -328,7 +328,9 @@ public sealed class RfactorConfigManager
 
     /// <summary>
     /// Ensures <c>Plugins/RFE/Config/rfeweather.ini</c> exists with UDP broadcast enabled on port 1975
-    /// so RFE weather physics and F1CSpray (d3d9.dll) work reliably after clean installs or delta updates.
+    /// and disables RFEWeather.dll's destructive automatic visual-settings disconnects
+    /// (<c>RFEWeatherMinimumFXSettings = 0</c>, <c>RFEWeatherMinimumShadowSettings = 0</c>)
+    /// so players are never randomly kicked for performance/graphics settings.
     /// </summary>
     public static bool EnsureRfeWeatherConfig(string gameDir)
     {
@@ -354,14 +356,30 @@ public sealed class RfactorConfigManager
         }
 
         var text = File.ReadAllText(path);
+        var updates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
         if (!text.Contains("BroadcastPort", StringComparison.OrdinalIgnoreCase) ||
             System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*BroadcastPort\s*=\s*0\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
         {
-            var updates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["BroadcastAddress"] = "127.0.0.1",
-                ["BroadcastPort"] = "1975"
-            };
+            updates["BroadcastAddress"] = "127.0.0.1";
+            updates["BroadcastPort"] = "1975";
+        }
+
+        // Disable RFEWeather.dll server-side visual-settings auto-kick (random disconnects on Low/Medium/packet race).
+        if (!text.Contains("RFEWeatherMinimumFXSettings", StringComparison.OrdinalIgnoreCase) ||
+            System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*RFEWeatherMinimumFXSettings\s*=\s*[1-9]\d*\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            updates["RFEWeatherMinimumFXSettings"] = "0";
+        }
+
+        if (!text.Contains("RFEWeatherMinimumShadowSettings", StringComparison.OrdinalIgnoreCase) ||
+            System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*RFEWeatherMinimumShadowSettings\s*=\s*[1-9]\d*\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            updates["RFEWeatherMinimumShadowSettings"] = "0";
+        }
+
+        if (updates.Count > 0)
+        {
             new RfactorConfigManager().UpdateKeyValueLines(path, updates, quoteValues: false, targetSection: "[GENERAL]");
             return true;
         }
@@ -375,7 +393,7 @@ public sealed class RfactorConfigManager
         "EnablePlugin = true\r\n" +
         "RFEWeatherMinimumVersion = default\r\n" +
         "RFEWeatherMinimumShadowSettings = 0\r\n" +
-        "RFEWeatherMinimumFXSettings = 2\r\n" +
+        "RFEWeatherMinimumFXSettings = 0\r\n" +
         "use_quick_settings=false\r\n" +
         "quick weather=0\r\n" +
         "multi weather=0\r\n" +

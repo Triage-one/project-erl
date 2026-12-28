@@ -1,4 +1,4 @@
-# rFChallenge 99-02 — Project ERL (`v4.0.2`)
+# rFChallenge 99-02 — Project ERL (`v4.1.0`)
 
 rFactor tabanlı **rFChallenge 1999-2002** arkadaş paketi ve **RF1 Launcher** kaynak kodlarını tek çatı altında tutan depo (`Triage-one/project-erl`).
 

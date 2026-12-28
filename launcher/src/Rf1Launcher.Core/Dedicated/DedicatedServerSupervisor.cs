@@ -296,6 +296,10 @@ public sealed class DedicatedServerSupervisor : IDisposable
             : $"{options.ModName}.rfm";
         _configManager.UpdatePlayerPlr(runtimeDir, options.Profile, gameDescription: modRfm);
 
+        // Ensure isolated server rfeweather.ini has UDP broadcast on 1975 and non-kicking visual checks (=0)
+        // so RFEWeather.dll never randomly kicks clients over Special FX / Shadow performance presets.
+        RfactorConfigManager.EnsureRfeWeatherConfig(runtimeDir);
+
         // Enforce standing-start defaults in isolated dedicated runtime
         var isolatedPlrPath = Path.Combine(runtimeDir, "UserData", options.Profile, $"{options.Profile}.plr");
         _configManager.UpdateKeyValueLines(
@@ -668,6 +672,23 @@ public static class RfactorAdminCommandBuilder
 
     public static string BuildAnnounceMessage(string message) =>
         SanitizeToken(message, nameof(message));
+
+    /// <summary>
+    /// Formats a clear, non-destructive admin notification message for an RFE graphics/performance
+    /// setting mismatch without issuing any automatic kick or ban command.
+    /// </summary>
+    public static string BuildRfeMismatchAlertMessage(
+        string driverName,
+        string parameter,
+        string expectedValue,
+        string actualValue)
+    {
+        var safeDriver = SanitizeToken(driverName, nameof(driverName));
+        var safeParam = SanitizeToken(parameter, nameof(parameter));
+        var safeExpected = SanitizeToken(expectedValue, nameof(expectedValue));
+        var safeActual = SanitizeToken(actualValue, nameof(actualValue));
+        return $"[ADMIN ALERT - NO AUTO-KICK] Driver '{safeDriver}' RFE setting mismatch: {safeParam} (expected {safeExpected}, actual {safeActual}).";
+    }
 
     private static string SanitizeToken(string? input, string paramName)
     {

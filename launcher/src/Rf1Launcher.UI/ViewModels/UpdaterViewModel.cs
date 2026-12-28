@@ -20,7 +20,7 @@ public sealed record UpdaterConfig
     public string LauncherRepoName { get; init; } = "project-erl";
     public string ModRepoOwner { get; init; } = "Triage-one";
     public string ModRepoName { get; init; } = "project-erl";
-    public string LocalModVersion { get; init; } = "v4.0.2";
+    public string LocalModVersion { get; init; } = "v4.1.0";
     public bool AutoCheckOnStartup { get; init; } = true;
 }
 
@@ -90,7 +90,11 @@ public sealed class UpdateLocalizedStrings : INotifyPropertyChanged
         ["Upd_PlayerWhatsNew"] = "YENİLİKLER (SÜRÜM NOTLARI)",
         ["Upd_PlayerLauncherVer"] = "Başlatıcı",
         ["Upd_PlayerGameVer"] = "Oyun Paketi",
-        ["Upd_PlayerFilesToUpdate"] = "GÜNCELLENECEK DOSYALAR"
+        ["Upd_PlayerFilesToUpdate"] = "GÜNCELLENECEK DOSYALAR",
+        ["Upd_PlayerInstallGameNow"] = "OYUNU İNDİR VE KUR",
+        ["Upd_PlayerInstallHeadline"] = "Oyun kurulu değil — tek tıkla kur ({0})",
+        ["Upd_PlayerInstallDesc"] = "Tüm oyun dosyaları ve HUD paketi otomatik indirilir, SHA-256 ile doğrulanır ve kurulur. Elle ZIP açmanıza gerek yoktur.",
+        ["Upd_PlayerInstallLocation"] = "Kurulum Klasörü"
     };
 
     private static readonly Dictionary<string, string> English = new(StringComparer.Ordinal)
@@ -155,7 +159,11 @@ public sealed class UpdateLocalizedStrings : INotifyPropertyChanged
         ["Upd_PlayerWhatsNew"] = "WHAT'S NEW (RELEASE NOTES)",
         ["Upd_PlayerLauncherVer"] = "Launcher",
         ["Upd_PlayerGameVer"] = "Game Pack",
-        ["Upd_PlayerFilesToUpdate"] = "FILES TO UPDATE"
+        ["Upd_PlayerFilesToUpdate"] = "FILES TO UPDATE",
+        ["Upd_PlayerInstallGameNow"] = "DOWNLOAD & INSTALL GAME",
+        ["Upd_PlayerInstallHeadline"] = "Game not installed yet — one-click install ({0})",
+        ["Upd_PlayerInstallDesc"] = "Downloads, verifies (SHA-256), and installs the complete game and HUD bundle automatically — no manual ZIP extraction needed.",
+        ["Upd_PlayerInstallLocation"] = "Install Folder"
     };
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -237,7 +245,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private string _modRepoName = "project-erl";
 
     [ObservableProperty]
-    private string _launcherLocalVersion = "v4.0.2";
+    private string _launcherLocalVersion = "v4.1.0";
 
     [ObservableProperty]
     private string _launcherLatestTag = "-";
@@ -261,7 +269,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private bool _isLauncherUpdateAvailable;
 
     [ObservableProperty]
-    private string _modLocalVersion = "v4.0.2";
+    private string _modLocalVersion = "v4.1.0";
 
     [ObservableProperty]
     private string _modLatestTag = "-";
@@ -303,6 +311,9 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private string _bytesProgressText = "0 B / 0 B";
 
     [ObservableProperty]
+    private string _transferStatsText = string.Empty;
+
+    [ObservableProperty]
     private string _filesProgressText = "0 / 0";
 
     [ObservableProperty]
@@ -329,6 +340,13 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     public bool HasAnyUpdateAvailable => IsLauncherUpdateAvailable || IsModUpdateAvailable;
     public bool ShowProgressCard => IsWorking || CanRetry;
     public bool HasModChangedFiles => ModChangedFiles.Count > 0;
+    public bool IsFullGameInstallNeeded => ModDeltaUpdateService.IsFullGameInstallRequired(_context.Settings.GameDir);
+    public string InstallTargetPathText => ResolveTargetGameDir();
+
+    public string UnifiedPrimaryActionText =>
+        IsFullGameInstallNeeded && IsModUpdateAvailable
+            ? Strings["Upd_PlayerInstallGameNow"]
+            : Strings["Upd_PlayerUpdateNow"];
 
     public string UnifiedBadgeText =>
         IsWorking ? Strings["Upd_StatusChecking"] :
@@ -347,6 +365,14 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             if (IsWorking)
             {
                 return Strings["Upd_PlayerCheckingHeadline"];
+            }
+
+            if (IsFullGameInstallNeeded && IsModUpdateAvailable)
+            {
+                var tag = !string.IsNullOrWhiteSpace(ModLatestTag) && ModLatestTag != "-"
+                    ? ModLatestTag
+                    : LauncherLatestTag;
+                return string.Format(Strings["Upd_PlayerInstallHeadline"], tag);
             }
 
             if (HasAnyUpdateAvailable)
@@ -373,6 +399,11 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             if (IsWorking)
             {
                 return ProgressMessage;
+            }
+
+            if (IsFullGameInstallNeeded && IsModUpdateAvailable)
+            {
+                return Strings["Upd_PlayerInstallDesc"];
             }
 
             if (HasAnyUpdateAvailable)
@@ -536,6 +567,9 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(HasAnyUpdateAvailable));
         OnPropertyChanged(nameof(ShowProgressCard));
+        OnPropertyChanged(nameof(IsFullGameInstallNeeded));
+        OnPropertyChanged(nameof(InstallTargetPathText));
+        OnPropertyChanged(nameof(UnifiedPrimaryActionText));
         OnPropertyChanged(nameof(UnifiedBadgeText));
         OnPropertyChanged(nameof(UnifiedBadgeBrush));
         OnPropertyChanged(nameof(UnifiedHeadline));
@@ -765,12 +799,15 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
                 return;
             }
 
+            var targetGameDir = ResolveTargetGameDir();
             var progress = CreateProgressReporter();
-            if (_lastModCheck.Status == UpdateCheckStatus.UpdateAvailable && _lastModCheck.ChangedFiles.Count > 0)
+            if (_lastModCheck.Status == UpdateCheckStatus.UpdateAvailable &&
+                (_lastModCheck.ChangedFiles.Count > 0 || _lastModCheck.DeletedPaths.Count > 0))
             {
+                Directory.CreateDirectory(targetGameDir);
                 var applyResult = await _modDeltaUpdateService.ApplyDeltaUpdateAsync(
                     _lastModCheck,
-                    _context.Settings.GameDir,
+                    targetGameDir,
                     progress,
                     ct: cts.Token);
 
@@ -785,16 +822,28 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
                     CanRetry = true;
                     return;
                 }
+
+                // Persist newly installed GameDir (and VaultDir sibling) for Zero-to-Play fresh installs
+                if (!string.Equals(_context.Settings.GameDir, targetGameDir, StringComparison.OrdinalIgnoreCase))
+                {
+                    _context.Settings.GameDir = targetGameDir;
+                    var parentDir = Directory.GetParent(targetGameDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName;
+                    if (!string.IsNullOrWhiteSpace(parentDir) && string.IsNullOrWhiteSpace(_context.Settings.VaultDir))
+                    {
+                        _context.Settings.VaultDir = Path.Combine(parentDir, "vault");
+                    }
+                    await _context.SaveSettingsAsync();
+                }
             }
 
             // Ensure RFE weather config (BroadcastPort=1975 for F1CSpray) exists
-            Rf1Launcher.Core.Dedicated.RfactorConfigManager.EnsureRfeWeatherConfig(_context.Settings.GameDir);
+            Rf1Launcher.Core.Dedicated.RfactorConfigManager.EnsureRfeWeatherConfig(targetGameDir);
 
             // If bundled HUD (hud\_python\pythonw.exe) is missing and release includes HudBundle*.zip, install it automatically
-            if (!_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(_lastModCheck.Release))
+            if (!_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(_lastModCheck.Release, targetGameDir))
             {
                 var hudAsset = FindHudBundleAsset(_lastModCheck.Release)!;
-                await DownloadAndInstallHudBundleAsync(hudAsset, progress, cts.Token);
+                await DownloadAndInstallHudBundleAsync(hudAsset, targetGameDir, progress, cts.Token);
             }
 
             if (!_releaseClient.IsDryRun &&
@@ -836,7 +885,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             LauncherRepoName = LauncherRepoName.Trim(),
             ModRepoOwner = ModRepoOwner.Trim(),
             ModRepoName = ModRepoName.Trim(),
-            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.0.2" : ModLocalVersion.Trim(),
+            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.1.0" : ModLocalVersion.Trim(),
             AutoCheckOnStartup = AutoCheckOnStartup
         };
 
@@ -926,15 +975,38 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
 
     private async Task CheckModInternalAsync(CancellationToken ct)
     {
+        var targetGameDir = ResolveTargetGameDir();
         var result = await _modDeltaUpdateService.CheckForModDeltaAsync(
             ModRepoOwner,
             ModRepoName,
-            _context.Settings.GameDir,
+            targetGameDir,
             ModLocalVersion,
             ct);
 
         _lastModCheck = result;
         ApplyModCheckResult(result);
+    }
+
+    public string ResolveTargetGameDir()
+    {
+        if (!string.IsNullOrWhiteSpace(_context.Settings.GameDir))
+        {
+            return Path.GetFullPath(_context.Settings.GameDir.Trim());
+        }
+
+        var baseDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var leafName = Path.GetFileName(baseDir);
+        if (string.Equals(leafName, "rFactor", StringComparison.OrdinalIgnoreCase))
+        {
+            return baseDir;
+        }
+
+        if (string.Equals(leafName, "rFChallenge99-02_v2", StringComparison.OrdinalIgnoreCase))
+        {
+            return Path.Combine(baseDir, "rFactor");
+        }
+
+        return Path.Combine(baseDir, "rFChallenge99-02_v2", "rFactor");
     }
 
     private void ApplyLauncherCheckResult(LauncherUpdateCheckResult result)
@@ -967,7 +1039,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             ? Strings["Upd_MsgNoReleaseNotes"]
             : result.Release.Body;
         ModReleaseUrl = result.Release?.HtmlUrl ?? string.Empty;
-        var needsHudBundle = !_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(result.Release);
+        var needsHudBundle = !_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(result.Release, ResolveTargetGameDir());
         IsModUpdateAvailable = result.Status == UpdateCheckStatus.UpdateAvailable || needsHudBundle;
         ModSkippedUnchangedCount = result.SkippedUnchangedCount;
 
@@ -1031,15 +1103,17 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             a.Name.StartsWith("HudBundle", StringComparison.OrdinalIgnoreCase) &&
             a.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase));
 
-    private bool IsHudMissingWithReleaseBundle(GitHubReleaseInfo? release)
+    private bool IsHudMissingWithReleaseBundle(GitHubReleaseInfo? release, string? gameDirOverride = null)
     {
         if (FindHudBundleAsset(release) is null)
         {
             return false;
         }
 
-        var gameDir = _context.Settings.GameDir;
-        if (string.IsNullOrWhiteSpace(gameDir) || !Directory.Exists(gameDir))
+        var gameDir = string.IsNullOrWhiteSpace(gameDirOverride)
+            ? _context.Settings.GameDir
+            : gameDirOverride;
+        if (string.IsNullOrWhiteSpace(gameDir))
         {
             return false;
         }
@@ -1049,10 +1123,11 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
 
     private async Task DownloadAndInstallHudBundleAsync(
         GitHubReleaseAsset hudAsset,
+        string gameDirInput,
         IProgress<UpdateProgress> progress,
         CancellationToken ct)
     {
-        var gameDir = Path.GetFullPath(_context.Settings.GameDir);
+        var gameDir = Path.GetFullPath(gameDirInput);
         var parentDir = Directory.GetParent(gameDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName ?? gameDir;
         var targetHudDir = Path.Combine(parentDir, "hud");
         var tempZip = Path.Combine(Path.GetTempPath(), $"Rf1HudBundle_{Guid.NewGuid():N}.zip");
@@ -1182,6 +1257,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             CurrentFileLabel = string.IsNullOrWhiteSpace(p.CurrentFile) ? "-" : p.CurrentFile;
             BytesProgressText = $"{FormatBytes(p.BytesReceived)} / {FormatBytes(p.TotalBytes)}";
             FilesProgressText = $"{p.FilesCompleted} / {p.TotalFiles}";
+            TransferStatsText = FormatTransferStats(p.BytesPerSecond, p.EstimatedRemainingSeconds);
             ProgressMessage = p.Message;
         });
 
@@ -1190,8 +1266,29 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
         ProgressPercent = 0;
         CurrentFileLabel = "-";
         BytesProgressText = "0 B / 0 B";
+        TransferStatsText = string.Empty;
         FilesProgressText = "0 / 0";
         ProgressMessage = message;
+    }
+
+    public static string FormatTransferStats(double bytesPerSecond, double? etaSeconds)
+    {
+        if (bytesPerSecond <= 1.0)
+        {
+            return string.Empty;
+        }
+
+        var speedText = $"{FormatBytes((long)bytesPerSecond)}/s";
+        if (etaSeconds.HasValue && etaSeconds.Value >= 0 && !double.IsInfinity(etaSeconds.Value) && !double.IsNaN(etaSeconds.Value))
+        {
+            var ts = TimeSpan.FromSeconds(Math.Min(etaSeconds.Value, 99 * 3600));
+            var etaText = ts.TotalHours >= 1
+                ? $"{(int)ts.TotalHours:D2}:{ts.Minutes:D2}:{ts.Seconds:D2}"
+                : $"{ts.Minutes:D2}:{ts.Seconds:D2}";
+            return $"{speedText}  |  ETA {etaText}";
+        }
+
+        return speedText;
     }
 
     private CancellationTokenSource BeginOperation(CancellationToken externalCt)
@@ -1277,7 +1374,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.2";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.0";
     }
 
     public static string FormatBytes(long bytes)

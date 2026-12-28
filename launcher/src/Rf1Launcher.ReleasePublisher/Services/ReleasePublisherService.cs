@@ -17,7 +17,7 @@ namespace Rf1Launcher.ReleasePublisher.Services;
 public sealed record ReleasePublishInput
 {
     public string Repository { get; init; } = ReleasePublisherService.DefaultRepository;
-    public string TagName { get; init; } = "v4.0.2";
+    public string TagName { get; init; } = "v4.1.0";
     public string ReleaseTitle { get; init; } = string.Empty;
     public string ReleaseNotes { get; init; } = string.Empty;
     public string ModId { get; init; } = ReleasePublisherService.DefaultModId;
@@ -28,6 +28,10 @@ public sealed record ReleasePublishInput
     public bool IsDraft { get; init; } = true;
     public bool IsPreRelease { get; init; }
     public bool ForcePackageModAsZip { get; init; }
+    public string? PreviousManifestPath { get; init; }
+    public bool EmitDeletedEntries { get; init; }
+    public bool IsBaseGameRelease { get; init; }
+    public long MaxArchiveSplitBytes { get; init; } = ReleasePublisherService.DefaultMaxArchiveSplitBytes;
 }
 
 public sealed record ReleaseAssetHashEntry(
@@ -56,7 +60,9 @@ public sealed record GenerateManifestResult(
     IReadOnlyList<ReleaseAssetHashEntry> Assets,
     string Message,
     int SkippedPerPcCount = 0,
-    IReadOnlyList<string>? SkippedPerPcFiles = null);
+    IReadOnlyList<string>? SkippedPerPcFiles = null,
+    int CarriedForwardUnchangedCount = 0,
+    int DeltaChangedCount = 0);
 
 public sealed record SignedArtifactInfo(
     string ArtifactName,
@@ -102,6 +108,10 @@ public sealed class ReleasePublisherService : IDisposable
     public const string ChecksumsFileName = "checksums.txt";
     public const int AutoZipModFileThreshold = 10;
     public const long MaxGitHubAssetBytes = 2L * 1024 * 1024 * 1024;
+    /// <summary>
+    /// Default target max size per split archive part (~1.72 GiB), keeping comfortable headroom under GitHub's 2 GiB cap.
+    /// </summary>
+    public const long DefaultMaxArchiveSplitBytes = 1_850_000_000L;
     public const string UserAgentValue = "Rf1Launcher-ReleasePublisher/1.0";
     public const string GitHubAcceptValue = "application/vnd.github+json";
 
@@ -186,7 +196,7 @@ public sealed class ReleasePublisherService : IDisposable
 
     public static string GetDefaultStagingDirectory(string tagName)
     {
-        var safeTag = SanitizeSegment(string.IsNullOrWhiteSpace(tagName) ? "v4.0.2" : tagName);
+        var safeTag = SanitizeSegment(string.IsNullOrWhiteSpace(tagName) ? "v4.1.0" : tagName);
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         return Path.Combine(localAppData, "Rf1Launcher", "ReleaseStaging", safeTag);
     }
@@ -480,6 +490,44 @@ public sealed class ReleasePublisherService : IDisposable
         var usedAssetNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var deltaEntries = new List<ModDeltaFileEntry>();
         var skippedPerPcFiles = new List<string>();
+        var carriedForwardUnchangedCount = 0;
+        var deltaChangedCount = 0;
+
+        // Optional previous baseline manifest for true delta-only ModPatch generation
+        Dictionary<string, ModDeltaFileEntry>? previousByPath = null;
+        if (!string.IsNullOrWhiteSpace(input.PreviousManifestPath))
+        {
+            var prevPath = Path.GetFullPath(input.PreviousManifestPath.Trim());
+            if (!File.Exists(prevPath))
+            {
+                throw new FileNotFoundException($"Previous baseline manifest not found: '{prevPath}'.", prevPath);
+            }
+
+            var prevJson = await File.ReadAllTextAsync(prevPath, Encoding.UTF8, ct);
+            var prevManifest = JsonSerializer.Deserialize<ModDeltaManifest>(prevJson, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                ReadCommentHandling = JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            }) ?? throw new InvalidDataException($"Failed to parse previous baseline manifest '{prevPath}'.");
+
+            ModDeltaManifestHelper.ValidateManifest(prevManifest, allowProtectedPaths: false, skipPerPcProtectedEntries: true);
+
+            previousByPath = new Dictionary<string, ModDeltaFileEntry>(StringComparer.OrdinalIgnoreCase);
+            foreach (var prevEntry in prevManifest.Files)
+            {
+                if (prevEntry.IsDeleteOperation)
+                {
+                    continue;
+                }
+
+                if (UpdatePathGuard.TryValidateRelativePath(prevEntry.RelativePath, out var normPrev, out _, allowProtectedPaths: true) &&
+                    !IsPerPcOrRuntimeExcluded(normPrev))
+                {
+                    previousByPath[normPrev] = prevEntry;
+                }
+            }
+        }
 
         // 1A. Launcher build output (zip folder or copy pre-built .zip/.exe)
         if (hasLauncher)
@@ -534,7 +582,8 @@ public sealed class ReleasePublisherService : IDisposable
             }
         }
 
-        // 1B. Game / Mod patch folder -> exclude per-PC/runtime files, then package into ModPatch-<tag>.zip (>10 files) or individual assets
+        // 1B. Game / Mod patch folder -> exclude per-PC/runtime files, diff against optional previous baseline manifest,
+        //     and package ONLY changed/new files into ModPatch-<tag>.zip (or multi-part BaseGame/ModPatch zips if > split cap).
         if (hasModFolder)
         {
             var modDir = Path.GetFullPath(input.ModPatchFolderPath!.Trim());
@@ -543,6 +592,7 @@ public sealed class ReleasePublisherService : IDisposable
                 .ToList();
 
             var includedModFiles = new List<(string SourcePath, string RelativePath)>();
+            var currentRelativePaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var sourceFile in modFiles)
             {
@@ -568,6 +618,7 @@ public sealed class ReleasePublisherService : IDisposable
                         $"Mod patch file '{rawRel}' failed UpdatePathGuard validation: {pathError}");
                 }
 
+                currentRelativePaths.Add(normalizedRel);
                 includedModFiles.Add((sourceFile, normalizedRel));
             }
 
@@ -584,107 +635,43 @@ public sealed class ReleasePublisherService : IDisposable
                     $"Excluded {skippedPerPcFiles.Count} per-PC/runtime file(s) (Config.ini, logs, caches, UserData, etc.)."));
             }
 
-            var packageAsModZip = input.ForcePackageModAsZip || includedModFiles.Count > AutoZipModFileThreshold;
-            if (packageAsModZip && includedModFiles.Count > 0)
+            // Hash every candidate mod file up front and separate unchanged baseline files from changed/new delta files
+            var changedFilesToPackage = new List<(string SourcePath, string RelativePath, string Sha256, long Size)>();
+            for (var i = 0; i < includedModFiles.Count; i++)
             {
-                var modZipName = AllocateUniqueAssetName($"ModPatch-{tag}.zip", usedAssetNames);
-                var modZipPath = Path.Combine(stagingDir, modZipName);
-                var modZipDownloadUrl = $"https://github.com/{Uri.EscapeDataString(owner)}/{Uri.EscapeDataString(repo)}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(modZipName)}";
+                ct.ThrowIfCancellationRequested();
+                var (sourceFile, normalizedRel) = includedModFiles[i];
+                var sha = await ModDeltaManifestHelper.ComputeFileSha256Async(sourceFile, ct);
+                var fileInfo = new FileInfo(sourceFile);
 
-                progress?.Report(new PublishProgress(
-                    "Packaging",
-                    modZipName,
-                    0,
-                    0,
-                    0,
-                    includedModFiles.Count,
-                    15,
-                    $"Packaging {includedModFiles.Count} mod file(s) into {modZipName}..."));
-
-                CreateDeterministicZipFromEntries(includedModFiles, modZipPath);
-                ValidateEntrySafety(modZipPath, modZipName);
-
-                var zipInfo = new FileInfo(modZipPath);
-                var zipSha = await ModDeltaManifestHelper.ComputeFileSha256Async(modZipPath, ct);
-                await WriteSha256CompanionAsync(modZipPath, modZipName, zipSha, ct);
-
-                stagedAssets.Add(new ReleaseAssetHashEntry(
-                    modZipName,
-                    modZipName,
-                    zipSha,
-                    zipInfo.Length,
-                    "ModPatchPackage"));
-
-                for (var i = 0; i < includedModFiles.Count; i++)
+                if (previousByPath is not null
+                    && !input.IsBaseGameRelease
+                    && previousByPath.TryGetValue(normalizedRel, out var prevEntry)
+                    && string.Equals(prevEntry.Sha256.Trim(), sha, StringComparison.OrdinalIgnoreCase)
+                    && prevEntry.Size == fileInfo.Length
+                    && !string.IsNullOrWhiteSpace(prevEntry.AssetName)
+                    && !string.IsNullOrWhiteSpace(prevEntry.DownloadUrl))
                 {
-                    ct.ThrowIfCancellationRequested();
-                    var (sourceFile, normalizedRel) = includedModFiles[i];
-                    var sha = await ModDeltaManifestHelper.ComputeFileSha256Async(sourceFile, ct);
-                    var fileInfo = new FileInfo(sourceFile);
-
-                    deltaEntries.Add(new ModDeltaFileEntry
+                    // Unchanged file: carry forward previous baseline archive URL verbatim — NEVER re-bundle!
+                    deltaEntries.Add(prevEntry with
                     {
                         RelativePath = normalizedRel,
                         Sha256 = sha,
                         Size = fileInfo.Length,
-                        AssetName = modZipName,
-                        DownloadUrl = modZipDownloadUrl,
-                        Optional = false,
                         Deleted = false,
                         Remove = false
                     });
-
-                    var pct = Math.Clamp(20 + ((i + 1) * 70.0 / includedModFiles.Count), 20, 90);
-                    progress?.Report(new PublishProgress(
-                        "Hashing",
-                        normalizedRel,
-                        fileInfo.Length,
-                        fileInfo.Length,
-                        i + 1,
-                        includedModFiles.Count,
-                        pct,
-                        $"Hashed {normalizedRel} ({i + 1}/{includedModFiles.Count}) -> {modZipName}"));
+                    carriedForwardUnchangedCount++;
                 }
-            }
-            else
-            {
-                for (var i = 0; i < includedModFiles.Count; i++)
+                else
                 {
-                    ct.ThrowIfCancellationRequested();
-                    var (sourceFile, normalizedRel) = includedModFiles[i];
+                    changedFilesToPackage.Add((sourceFile, normalizedRel, sha, fileInfo.Length));
+                    deltaChangedCount++;
+                }
 
-                    var sha = await ModDeltaManifestHelper.ComputeFileSha256Async(sourceFile, ct);
-                    var fileInfo = new FileInfo(sourceFile);
-
-                    var flattenedAssetName = AllocateUniqueAssetName(normalizedRel.Replace('/', '_'), usedAssetNames);
-                    var stagedFilePath = Path.Combine(stagingDir, flattenedAssetName);
-                    File.Copy(sourceFile, stagedFilePath, overwrite: true);
-                    ValidateEntrySafety(stagedFilePath, flattenedAssetName);
-
-                    await WriteSha256CompanionAsync(stagedFilePath, flattenedAssetName, sha, ct);
-
-                    var downloadUrl = $"https://github.com/{Uri.EscapeDataString(owner)}/{Uri.EscapeDataString(repo)}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(flattenedAssetName)}";
-
-                    deltaEntries.Add(new ModDeltaFileEntry
-                    {
-                        RelativePath = normalizedRel,
-                        Sha256 = sha,
-                        Size = fileInfo.Length,
-                        AssetName = flattenedAssetName,
-                        DownloadUrl = downloadUrl,
-                        Optional = false,
-                        Deleted = false,
-                        Remove = false
-                    });
-
-                    stagedAssets.Add(new ReleaseAssetHashEntry(
-                        flattenedAssetName,
-                        normalizedRel,
-                        sha,
-                        fileInfo.Length,
-                        "ModDeltaFile"));
-
-                    var pct = includedModFiles.Count > 0 ? Math.Clamp((i + 1) * 80.0 / includedModFiles.Count, 10, 90) : 80;
+                if (includedModFiles.Count > 0)
+                {
+                    var pct = Math.Clamp(10 + ((i + 1) * 45.0 / includedModFiles.Count), 10, 55);
                     progress?.Report(new PublishProgress(
                         "Hashing",
                         normalizedRel,
@@ -696,6 +683,139 @@ public sealed class ReleasePublisherService : IDisposable
                         $"Hashed {normalizedRel} ({i + 1}/{includedModFiles.Count})"));
                 }
             }
+
+            // Emit deleted entries for files removed since the previous baseline manifest (when opted in)
+            if (previousByPath is not null && input.EmitDeletedEntries && !input.IsBaseGameRelease)
+            {
+                foreach (var (prevRel, prevEntry) in previousByPath.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase))
+                {
+                    if (!currentRelativePaths.Contains(prevRel))
+                    {
+                        deltaEntries.Add(new ModDeltaFileEntry
+                        {
+                            RelativePath = prevRel,
+                            Sha256 = prevEntry.Sha256,
+                            Size = 0,
+                            AssetName = null,
+                            DownloadUrl = null,
+                            Optional = false,
+                            Deleted = true,
+                            Remove = true
+                        });
+                    }
+                }
+            }
+
+            var effectiveSplitBytes = input.MaxArchiveSplitBytes > 0
+                ? Math.Min(input.MaxArchiveSplitBytes, _maxAssetBytes)
+                : Math.Min(DefaultMaxArchiveSplitBytes, _maxAssetBytes);
+
+            var totalChangedBytes = changedFilesToPackage.Sum(f => f.Size);
+            var archivePrefix = input.IsBaseGameRelease ? "BaseGame" : "ModPatch";
+            var packageAsModZip = input.IsBaseGameRelease
+                || input.ForcePackageModAsZip
+                || previousByPath is not null
+                || changedFilesToPackage.Count > AutoZipModFileThreshold
+                || totalChangedBytes > effectiveSplitBytes;
+
+            if (packageAsModZip && changedFilesToPackage.Count > 0)
+            {
+                var parts = PartitionFilesForMultiPartArchives(changedFilesToPackage, effectiveSplitBytes);
+                var isMultiPart = parts.Count > 1;
+
+                for (var partIdx = 0; partIdx < parts.Count; partIdx++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var partEntries = parts[partIdx];
+                    var rawZipName = isMultiPart
+                        ? $"{archivePrefix}-{tag}-part{partIdx + 1}.zip"
+                        : $"{archivePrefix}-{tag}.zip";
+                    var modZipName = AllocateUniqueAssetName(rawZipName, usedAssetNames);
+                    var modZipPath = Path.Combine(stagingDir, modZipName);
+                    var modZipDownloadUrl = $"https://github.com/{Uri.EscapeDataString(owner)}/{Uri.EscapeDataString(repo)}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(modZipName)}";
+
+                    var pct = Math.Clamp(55 + ((partIdx + 1) * 35.0 / parts.Count), 55, 90);
+                    progress?.Report(new PublishProgress(
+                        "Packaging",
+                        modZipName,
+                        0,
+                        0,
+                        partIdx + 1,
+                        parts.Count,
+                        pct,
+                        $"Packaging {partEntries.Count} file(s) into {modZipName} ({partIdx + 1}/{parts.Count})..."));
+
+                    CreateDeterministicZipFromEntries(
+                        partEntries.Select(e => (e.SourcePath, e.RelativePath)),
+                        modZipPath);
+                    ValidateEntrySafety(modZipPath, modZipName);
+
+                    var zipInfo = new FileInfo(modZipPath);
+                    var zipSha = await ModDeltaManifestHelper.ComputeFileSha256Async(modZipPath, ct);
+                    await WriteSha256CompanionAsync(modZipPath, modZipName, zipSha, ct);
+
+                    stagedAssets.Add(new ReleaseAssetHashEntry(
+                        modZipName,
+                        modZipName,
+                        zipSha,
+                        zipInfo.Length,
+                        input.IsBaseGameRelease ? "BaseGamePackage" : "ModPatchPackage"));
+
+                    foreach (var item in partEntries)
+                    {
+                        deltaEntries.Add(new ModDeltaFileEntry
+                        {
+                            RelativePath = item.RelativePath,
+                            Sha256 = item.Sha256,
+                            Size = item.Size,
+                            AssetName = modZipName,
+                            DownloadUrl = modZipDownloadUrl,
+                            Optional = false,
+                            Deleted = false,
+                            Remove = false
+                        });
+                    }
+                }
+            }
+            else
+            {
+                for (var i = 0; i < changedFilesToPackage.Count; i++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var item = changedFilesToPackage[i];
+
+                    var flattenedAssetName = AllocateUniqueAssetName(item.RelativePath.Replace('/', '_'), usedAssetNames);
+                    var stagedFilePath = Path.Combine(stagingDir, flattenedAssetName);
+                    File.Copy(item.SourcePath, stagedFilePath, overwrite: true);
+                    ValidateEntrySafety(stagedFilePath, flattenedAssetName);
+
+                    await WriteSha256CompanionAsync(stagedFilePath, flattenedAssetName, item.Sha256, ct);
+
+                    var downloadUrl = $"https://github.com/{Uri.EscapeDataString(owner)}/{Uri.EscapeDataString(repo)}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(flattenedAssetName)}";
+
+                    deltaEntries.Add(new ModDeltaFileEntry
+                    {
+                        RelativePath = item.RelativePath,
+                        Sha256 = item.Sha256,
+                        Size = item.Size,
+                        AssetName = flattenedAssetName,
+                        DownloadUrl = downloadUrl,
+                        Optional = false,
+                        Deleted = false,
+                        Remove = false
+                    });
+
+                    stagedAssets.Add(new ReleaseAssetHashEntry(
+                        flattenedAssetName,
+                        item.RelativePath,
+                        item.Sha256,
+                        item.Size,
+                        "ModDeltaFile"));
+                }
+            }
+
+            // Keep deterministic manifest entry order by RelativePath
+            deltaEntries.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.RelativePath, b.RelativePath));
         }
 
         // 1C. Extra standalone assets (e.g. .zip mod archives)
@@ -775,6 +895,10 @@ public sealed class ReleasePublisherService : IDisposable
             ? $" Excluded {skippedPerPcFiles.Count} per-PC/runtime file(s)."
             : string.Empty;
 
+        var deltaSummary = carriedForwardUnchangedCount > 0
+            ? $" ({deltaChangedCount} changed/new packaged, {carriedForwardUnchangedCount} unchanged carried forward from baseline)."
+            : ".";
+
         return new GenerateManifestResult(
             Success: true,
             StagingDirectory: stagingDir,
@@ -783,9 +907,11 @@ public sealed class ReleasePublisherService : IDisposable
             ChecksumsPath: checksumsPath,
             Manifest: manifest,
             Assets: stagedAssets,
-            Message: $"Generated {ModManifestFileName} ({deltaEntries.Count} delta file(s)) and {stagedAssets.Count} asset checksum(s) in '{stagingDir}'.{skippedSummary}",
+            Message: $"Generated {ModManifestFileName} ({deltaEntries.Count} delta file(s)) and {stagedAssets.Count} asset checksum(s) in '{stagingDir}'{deltaSummary}{skippedSummary}",
             SkippedPerPcCount: skippedPerPcFiles.Count,
-            SkippedPerPcFiles: skippedPerPcFiles);
+            SkippedPerPcFiles: skippedPerPcFiles,
+            CarriedForwardUnchangedCount: carriedForwardUnchangedCount,
+            DeltaChangedCount: deltaChangedCount);
     }
 
     /// <summary>
@@ -875,7 +1001,7 @@ public sealed class ReleasePublisherService : IDisposable
                 signedArtifacts.Add(await SignAndVerifyArtifactAsync(hashesPath, privateSeed, publicKey, ct));
             }
 
-            // Sign launcher .zip/.exe packages and ModPatch-*.zip packages so updater can verify <asset>.sig
+            // Sign launcher .zip/.exe packages and ModPatch-/BaseGame-/HudBundle- packages so updater can verify <asset>.sig
             foreach (var file in Directory.EnumerateFiles(fullStagingDir, "*", SearchOption.TopDirectoryOnly)
                 .OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
             {
@@ -883,7 +1009,9 @@ public sealed class ReleasePublisherService : IDisposable
                 if ((name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ||
                      name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) &&
                     (name.Contains("launcher", StringComparison.OrdinalIgnoreCase) ||
-                     name.StartsWith("ModPatch-", StringComparison.OrdinalIgnoreCase)))
+                     name.StartsWith("ModPatch-", StringComparison.OrdinalIgnoreCase) ||
+                     name.StartsWith("BaseGame-", StringComparison.OrdinalIgnoreCase) ||
+                     name.StartsWith("HudBundle-", StringComparison.OrdinalIgnoreCase)))
                 {
                     signedArtifacts.Add(await SignAndVerifyArtifactAsync(file, privateSeed, publicKey, ct));
                 }
@@ -1175,6 +1303,41 @@ public sealed class ReleasePublisherService : IDisposable
             var rel = Path.GetRelativePath(sourceDir, file).Replace('\\', '/');
             archive.CreateEntryFromFile(file, rel, CompressionLevel.Optimal);
         }
+    }
+
+    private static List<List<(string SourcePath, string RelativePath, string Sha256, long Size)>> PartitionFilesForMultiPartArchives(
+        IReadOnlyList<(string SourcePath, string RelativePath, string Sha256, long Size)> files,
+        long maxPartBytes)
+    {
+        var result = new List<List<(string SourcePath, string RelativePath, string Sha256, long Size)>>();
+        if (files.Count == 0)
+        {
+            return result;
+        }
+
+        var currentPart = new List<(string SourcePath, string RelativePath, string Sha256, long Size)>();
+        long currentBytes = 0;
+
+        foreach (var item in files.OrderBy(f => f.RelativePath, StringComparer.OrdinalIgnoreCase))
+        {
+            var estimatedItemBytes = Math.Max(1L, item.Size);
+            if (currentPart.Count > 0 && currentBytes + estimatedItemBytes > maxPartBytes)
+            {
+                result.Add(currentPart);
+                currentPart = new List<(string SourcePath, string RelativePath, string Sha256, long Size)>();
+                currentBytes = 0;
+            }
+
+            currentPart.Add(item);
+            currentBytes += estimatedItemBytes;
+        }
+
+        if (currentPart.Count > 0)
+        {
+            result.Add(currentPart);
+        }
+
+        return result;
     }
 
     private static void CreateDeterministicZipFromEntries(

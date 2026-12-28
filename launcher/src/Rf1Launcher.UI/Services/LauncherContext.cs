@@ -124,8 +124,12 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
     public event EventHandler<int>? NavigationRequested;
     public event EventHandler<int>? SettingsCategoryRequested;
 
+    public const int SettingsTabIndex = 4;
+    public const int ProfileSettingsCategoryIndex = 4;
+
     public void RequestNavigateToTab(int tabIndex) => NavigationRequested?.Invoke(this, tabIndex);
     public void RequestNavigateToSettingsCategory(int categoryIndex) => SettingsCategoryRequested?.Invoke(this, categoryIndex);
+    public void RequestOpenProfileSettings() => RequestNavigateToSettingsCategory(ProfileSettingsCategoryIndex);
 
     public LauncherContext()
     {
@@ -150,24 +154,43 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
         ProfileService = new DriverProfileService();
 
         TryAutoSelectFirstProfile();
-        GameProcessLauncher.RestorePendingWindowedModeIfAny(Settings.GameDir, ConfigManager);
+        if (!string.IsNullOrWhiteSpace(Settings.GameDir) && Directory.Exists(Settings.GameDir))
+        {
+            try
+            {
+                GameProcessLauncher.RestorePendingWindowedModeIfAny(Settings.GameDir, ConfigManager);
+            }
+            catch
+            {
+                // Non-fatal on zero-start or restricted directory
+            }
+        }
     }
 
     public void TryAutoSelectFirstProfile()
     {
-        if (!Directory.Exists(Settings.GameDir))
+        if (string.IsNullOrWhiteSpace(Settings.GameDir) || !Directory.Exists(Settings.GameDir))
         {
             return;
         }
 
-        var validProfiles = ProfileService.ListProfiles(Settings.GameDir)
-            .Where(p => p.IsValid)
-            .OrderByDescending(p => p.LastModifiedUtc)
-            .Select(p => p.ProfileName)
-            .ToList();
-        if (validProfiles.Count > 0 && !validProfiles.Contains(Settings.DriverProfile, StringComparer.OrdinalIgnoreCase))
+        try
         {
-            Settings.DriverProfile = validProfiles[0];
+            var validProfiles = ProfileService.ListProfiles(Settings.GameDir)
+                .Where(p => p.IsValid)
+                .OrderByDescending(p => p.LastModifiedUtc)
+                .Select(p => p.ProfileName)
+                .ToList();
+            if (validProfiles.Count > 0 &&
+                (string.IsNullOrWhiteSpace(Settings.DriverProfile) ||
+                 !validProfiles.Contains(Settings.DriverProfile, StringComparer.OrdinalIgnoreCase)))
+            {
+                Settings.DriverProfile = validProfiles[0];
+            }
+        }
+        catch
+        {
+            // Non-fatal on zero-start or restricted UserData directory
         }
     }
 

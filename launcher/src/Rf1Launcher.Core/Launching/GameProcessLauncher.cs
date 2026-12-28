@@ -5,6 +5,7 @@ using System.Text.Json;
 using Rf1Launcher.Core.Auditing;
 using Rf1Launcher.Core.Companion;
 using Rf1Launcher.Core.Dedicated;
+using Rf1Launcher.Core.Graphics;
 using Rf1Launcher.Core.Hud;
 using Rf1Launcher.Core.Integrity;
 using Rf1Launcher.Core.Monitoring;
@@ -217,6 +218,34 @@ public sealed class GameProcessLauncher
         var ownsHudSupervisor = hudSupervisor is null;
         bool hudStarted = false;
 
+        // Self-heal rfeweather.ini (UDP 1975 + RFEWeatherMinimumFXSettings=0 / Shadow=0) and inspect RFE compliance
+        // non-destructively: mismatches are logged and forwarded to the server admin without ever blocking or kicking.
+        try { RfactorConfigManager.EnsureRfeWeatherConfig(fullGameDir); } catch { }
+
+        RfeComplianceReport? rfeCompliance = null;
+        try
+        {
+            rfeCompliance = new RfeSettingsComplianceService().Inspect(fullGameDir, options.DriverProfile);
+            if (!rfeCompliance.IsCompliant)
+            {
+                if (!string.IsNullOrWhiteSpace(options.AuditDir))
+                {
+                    RfeSettingsComplianceService.RecordReportToLogs(rfeCompliance, options.AuditDir);
+                }
+
+                foreach (var alert in rfeCompliance.Alerts)
+                {
+                    onWarning?.Invoke(alert.Message);
+                }
+            }
+        }
+        catch
+        {
+            // Compliance telemetry must never block game launch.
+        }
+
+        var rfeMismatches = rfeCompliance is { IsCompliant: false } ? rfeCompliance.Mismatches : null;
+
         try
         {
             if (!string.IsNullOrWhiteSpace(options.CompanionUrl))
@@ -239,7 +268,8 @@ public sealed class GameProcessLauncher
                         gateResult.ManifestSha256 ?? string.Empty,
                         gateResult.PeLargeAddressAware,
                         gateResult.VerifiedFileCount,
-                        lease.IsActive),
+                        lease.IsActive,
+                        rfeMismatches),
                     ct).ConfigureAwait(false);
 
                 ticketId = ticket.TicketId;
@@ -314,6 +344,7 @@ public sealed class GameProcessLauncher
                 companionClient,
                 ticketId,
                 heartbeatInterval,
+                rfeMismatches,
                 monitorCts.Token), CancellationToken.None);
 
             // When HUD is active and the user's original Config.ini was fullscreen (WindowedMode=0),
@@ -730,8 +761,10 @@ public sealed class GameProcessLauncher
         CompanionClient? companionClient,
         string? ticketId,
         TimeSpan interval,
+        IReadOnlyList<RfeSettingMismatch>? rfeMismatches,
         CancellationToken ct)
     {
+        var sentInitialRfeMismatches = false;
         while (!ct.IsCancellationRequested)
         {
             RuntimeScanResult scan;
@@ -756,6 +789,7 @@ public sealed class GameProcessLauncher
             {
                 try
                 {
+                    var hbRfePayload = !sentInitialRfeMismatches ? rfeMismatches : null;
                     var hb = await companionClient.SendHeartbeatAsync(
                         companionUrl,
                         new HeartbeatRequest(
@@ -763,8 +797,10 @@ public sealed class GameProcessLauncher
                             lease.IsActive,
                             scan.IsClean,
                             scan.UnauthorizedModules,
-                            scan.SuspiciousProcesses),
+                            scan.SuspiciousProcesses,
+                            hbRfePayload),
                         ct).ConfigureAwait(false);
+                    sentInitialRfeMismatches = true;
 
                     if (!hb.Continue)
                     {

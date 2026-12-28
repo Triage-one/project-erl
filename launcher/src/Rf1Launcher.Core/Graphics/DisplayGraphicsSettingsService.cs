@@ -98,13 +98,14 @@ public sealed class DisplayGraphicsSettingsService
             throw new FileNotFoundException("Config.ini not found.", configPath);
         }
 
+        var safeShaderLevel = Math.Max(InPlaceGraphicsPresetService.MinShaderLevel, settings.ShaderLevel);
         var lines = ProfileIniCodec.ReadAllLinesLegacyAnsi(configPath).ToList();
         var updates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["WindowedMode"] = settings.WindowedMode ? "1" : "0",
             ["VSync"] = settings.VSync ? "1" : "0",
             ["WidescreenUI"] = settings.WidescreenUI ? "1" : "0",
-            ["ShaderLevel"] = settings.ShaderLevel.ToString(CultureInfo.InvariantCulture),
+            ["ShaderLevel"] = safeShaderLevel.ToString(CultureInfo.InvariantCulture),
             ["FSAA"] = settings.Fsaa.ToString(CultureInfo.InvariantCulture),
             ["VideoRefresh"] = settings.VideoRefresh.ToString(CultureInfo.InvariantCulture)
         };
