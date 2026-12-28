@@ -122,8 +122,10 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
     public event EventHandler? SettingsChanged;
     public event EventHandler? IntegrityUpdated;
     public event EventHandler<int>? NavigationRequested;
+    public event EventHandler<int>? SettingsCategoryRequested;
 
     public void RequestNavigateToTab(int tabIndex) => NavigationRequested?.Invoke(this, tabIndex);
+    public void RequestNavigateToSettingsCategory(int categoryIndex) => SettingsCategoryRequested?.Invoke(this, categoryIndex);
 
     public LauncherContext()
     {

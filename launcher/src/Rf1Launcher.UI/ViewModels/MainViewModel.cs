@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.0";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.1";
     }
 
     public bool IsTurkish => Loc.IsTurkish;
@@ -110,6 +110,11 @@ public sealed partial class MainViewModel : ObservableObject
             }
         };
         Context.NavigationRequested += (_, tabIndex) => SelectedTabIndex = tabIndex;
+        Context.SettingsCategoryRequested += (_, categoryIndex) =>
+        {
+            SelectedTabIndex = 4;
+            Settings.SelectedCategoryIndex = categoryIndex;
+        };
 
         Context.PropertyChanged += (_, e) =>
         {

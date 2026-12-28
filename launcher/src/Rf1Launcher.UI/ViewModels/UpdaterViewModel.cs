@@ -19,7 +19,7 @@ public sealed record UpdaterConfig
     public string LauncherRepoName { get; init; } = "project-erl";
     public string ModRepoOwner { get; init; } = "Triage-one";
     public string ModRepoName { get; init; } = "project-erl";
-    public string LocalModVersion { get; init; } = "v4.0.0";
+    public string LocalModVersion { get; init; } = "v4.0.1";
     public bool AutoCheckOnStartup { get; init; } = true;
 }
 
@@ -236,7 +236,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private string _modRepoName = "project-erl";
 
     [ObservableProperty]
-    private string _launcherLocalVersion = "v4.0.0";
+    private string _launcherLocalVersion = "v4.0.1";
 
     [ObservableProperty]
     private string _launcherLatestTag = "-";
@@ -260,7 +260,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private bool _isLauncherUpdateAvailable;
 
     [ObservableProperty]
-    private string _modLocalVersion = "v4.0.0";
+    private string _modLocalVersion = "v4.0.1";
 
     [ObservableProperty]
     private string _modLatestTag = "-";
@@ -822,7 +822,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             LauncherRepoName = LauncherRepoName.Trim(),
             ModRepoOwner = ModRepoOwner.Trim(),
             ModRepoName = ModRepoName.Trim(),
-            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.0.0" : ModLocalVersion.Trim(),
+            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.0.1" : ModLocalVersion.Trim(),
             AutoCheckOnStartup = AutoCheckOnStartup
         };
 
@@ -1158,7 +1158,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.0";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.1";
     }
 
     public static string FormatBytes(long bytes)

@@ -669,7 +669,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void OpenProfileCreator()
     {
-        _context.RequestNavigateToTab(4);
+        _context.RequestNavigateToSettingsCategory(4);
     }
 
     [RelayCommand(CanExecute = nameof(CanConfigureHud))]

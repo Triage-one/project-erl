@@ -781,7 +781,7 @@ public sealed class ModDeltaUpdateService
     private static ModDeltaManifest CreateDefaultDryRunManifest(GitHubReleaseInfo release) => new()
     {
         SchemaVersion = 1,
-        ModId = "F1_Challenge_1999_2002_v3",
+        ModId = "F1_Challenge_1999_2002_v4",
         Version = release.Version,
         PublishedAtUtc = release.PublishedAt ?? DateTimeOffset.UtcNow,
         Files =

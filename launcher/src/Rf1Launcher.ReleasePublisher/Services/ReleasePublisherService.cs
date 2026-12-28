@@ -17,7 +17,7 @@ namespace Rf1Launcher.ReleasePublisher.Services;
 public sealed record ReleasePublishInput
 {
     public string Repository { get; init; } = ReleasePublisherService.DefaultRepository;
-    public string TagName { get; init; } = "v4.0.0";
+    public string TagName { get; init; } = "v4.0.1";
     public string ReleaseTitle { get; init; } = string.Empty;
     public string ReleaseNotes { get; init; } = string.Empty;
     public string ModId { get; init; } = ReleasePublisherService.DefaultModId;
@@ -186,7 +186,7 @@ public sealed class ReleasePublisherService : IDisposable
 
     public static string GetDefaultStagingDirectory(string tagName)
     {
-        var safeTag = SanitizeSegment(string.IsNullOrWhiteSpace(tagName) ? "v4.0.0" : tagName);
+        var safeTag = SanitizeSegment(string.IsNullOrWhiteSpace(tagName) ? "v4.0.1" : tagName);
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         return Path.Combine(localAppData, "Rf1Launcher", "ReleaseStaging", safeTag);
     }
