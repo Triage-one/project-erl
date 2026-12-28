@@ -1,37 +1,36 @@
-# Rain & Spray Geliştirme Notları
+# Rain & Spray Development Notes
 
-## Aktif Oyun Klasörü
-- **Çalışan oyun klasörü:** `C:\Users\omerf\Downloads\rFChallenge99-02_Friends_v2.1.0.2\rFChallenge99-02\rFChallenge99-02_v2\rFactor`
-- Dikkat: `v2.1.0` klasörü eski kopya; değişiklikler **`v2.1.0.2`** içinde yapılmalı.
+## Active Game Folder
+- **Historical working test folder:** `C:\Users\omerf\Downloads\rFChallenge99-02_Friends_v2.1.0.2\rFChallenge99-02\rFChallenge99-02_v2\rFactor`
+- Note: `v2.1.0` was the legacy copy; edits were applied inside **`v2.1.0.2`** (and are now maintained in `oyun/rFChallenge99-02_v2/rFactor`).
 
-## Hot-Reload Test Sonuçları (Doğrulandı)
-- **Oyun kapatmaya gerek yok!**
-- `.tdf` dosyalarındaki `Reaction=spray` değişiklikleri:
-  - **Seans içinde** (garaj / Restart Session / Restart Weekend) **etki etmiyor**.
-  - **Ana menüye çıkıp pisti yeniden yükleyince** (oyunu kapatmadan) **anında etki ediyor**.
-- Spray'i tamamen kapatmak için `Max=0` yerine satırı `//Reaction=spray ...` şeklinde yorum satırına almak gerekiyor.
+## Hot-Reload Test Results (Verified)
+- **No need to close the game!**
+- `Reaction=spray` changes in `.tdf` files:
+  - Do **not** take effect mid-session (Garage / Restart Session / Restart Weekend).
+  - Take effect **immediately** when returning to the Main Menu and reloading the track (without restarting rFactor).
+- To disable native TDF spray completely (when using the `d3d9.dll` + `F1CSpray.ini` renderer), comment out the line with `//F1CSPRAY_OFF Reaction=spray ...` instead of setting `Max=0`.
 
-## Spray Dosya Yapısı
-- **Texture:** `rFactor\GameData\Locations\F1C_RAINSPRAY.TGA` (ayrıca `ModData\F1_Challenge\Vehicles\RAINSPRAY.TGA` mevcut)
-- **Genel TDF:** `rFactor\GameData\Locations\terrain.tdf`
-- **Pist Bazlı TDF:** Her pistin kendi `.tdf` dosyası var ve kendi `.gdb` dosyasından (`TerrainDataFile = ...`) yükleniyor.
-  - Test pisti: `rFactor\GameData\Locations\2001_Barcelona\2001_Barcelona_B\2001_Barcelona_B.tdf`
-  - Geliştirme bittiğinde seçilen nihai spray ayarları tüm pist `.tdf` dosyalarına ve `terrain.tdf`'ye topluca uygulanmalı.
+## Spray File Layout
+- **Texture:** `rFactor\GameData\Locations\F1C_RAINSPRAY.TGA` (`ModData\F1_Challenge\Vehicles\RAINSPRAY.TGA` is also present)
+- **Global TDF:** `rFactor\GameData\Locations\terrain.tdf`
+- **Track-Specific TDFs:** Every track has its own `.tdf` file referenced from its `.gdb` (`TerrainDataFile = ...`).
+  - Primary iteration track: `rFactor\GameData\Locations\2001_Barcelona\2001_Barcelona_B\2001_Barcelona_B.tdf`
+  - Once finalized, spray settings must be propagated across all track `.tdf` files and `terrain.tdf`.
 
-## Mevcut Spray Parametreleri (Başlangıç / İyi Durum)
+## Reference Native Spray Parameters (Baseline)
 ```ini
 Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 ```
 
-### Parametre Özeti
-- `Scale=(x,y,z)`: Başlangıç boyutu
-- `Growth=(x,y,z)`: Başlangıçtan bitişe büyüme miktarı
-- `GrowthVel=(x,y,z)`: Hıza bağlı ekstra büyüme
-- `Power`: Büyüme eğrisi
-- `RampSpeed`: Bu hızın altında spray şeffaflığı azalır
-- `OffsetVel`: Araca göre hız yönünde başlangıç ofseti
-- `ASDEnvelope=(Attack, Sustain, Decay)`: Partikül yaşam süresi / solma zarfı
+### Parameter Reference
+- `Scale=(x,y,z)`: Initial particle size
+- `Growth=(x,y,z)`: Size growth from start to end
+- `GrowthVel=(x,y,z)`: Additional velocity-scaled growth
+- `Power`: Growth curve exponent
+- `RampSpeed`: Below this speed, spray opacity ramps down
+- `OffsetVel`: Initial velocity-aligned offset relative to the car
+- `ASDEnvelope=(Attack, Sustain, Decay)`: Particle lifetime / fade envelope
 
-## Durum
-- `2001_Barcelona_B.tdf` test sonrası orijinal haline geri alındı (spray açık).
-- Sonraki adım: `2001_Barcelona_B.tdf` üzerinde hızlı iterasyonla (ana menüden pist reload ederek) mevcut spray'i daha da geliştirmek, ardından tüm pistlere yaymak.
+## Status
+- `2001_Barcelona_B.tdf` was used for rapid main-menu reload iteration before propagating the final rain spray and `F1CSpray.ini` / `d3d9.dll` setup across all 43 `.tdf` files.

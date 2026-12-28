@@ -1,8 +1,6 @@
 # RF1 Launcher & Mod Update Publishing Guide (`Triage-one/project-erl`)
 
-> **TR / EN Kısa Özet:** Bu rehber, kullanıcıların **`Config.ini`**, **`UserData/`** veya kayıt dosyalarını bozmadan **Launcher** ve **Oyun/Mod** güncellemelerini `Triage-one/project-erl` GitHub Releases üzerinden nasıl yayınlayacağınızı adım adım anlatır.
-
-This guide explains step-by-step how to publish **Launcher-only** updates and **Game/Mod patch** updates to **`https://github.com/Triage-one/project-erl/releases`** using **`Rf1Launcher.ReleasePublisher`** without ever overwriting players' local `Config.ini`, profiles, or logs.
+> **Quick Summary:** This guide explains step-by-step how to publish **Launcher-only** updates and **Game/Mod delta patch** updates to **`https://github.com/Triage-one/project-erl/releases`** using **`Rf1Launcher.ReleasePublisher`** without ever overwriting players' local `Config.ini`, `UserData/`, profiles, or logs.
 
 ---
 
