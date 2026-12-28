@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -19,7 +20,7 @@ public sealed record UpdaterConfig
     public string LauncherRepoName { get; init; } = "project-erl";
     public string ModRepoOwner { get; init; } = "Triage-one";
     public string ModRepoName { get; init; } = "project-erl";
-    public string LocalModVersion { get; init; } = "v4.0.1";
+    public string LocalModVersion { get; init; } = "v4.0.2";
     public bool AutoCheckOnStartup { get; init; } = true;
 }
 
@@ -236,7 +237,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private string _modRepoName = "project-erl";
 
     [ObservableProperty]
-    private string _launcherLocalVersion = "v4.0.1";
+    private string _launcherLocalVersion = "v4.0.2";
 
     [ObservableProperty]
     private string _launcherLatestTag = "-";
@@ -260,7 +261,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
     private bool _isLauncherUpdateAvailable;
 
     [ObservableProperty]
-    private string _modLocalVersion = "v4.0.1";
+    private string _modLocalVersion = "v4.0.2";
 
     [ObservableProperty]
     private string _modLatestTag = "-";
@@ -765,22 +766,35 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             }
 
             var progress = CreateProgressReporter();
-            var applyResult = await _modDeltaUpdateService.ApplyDeltaUpdateAsync(
-                _lastModCheck,
-                _context.Settings.GameDir,
-                progress,
-                ct: cts.Token);
-
-            ModStatusMessage = applyResult.Message;
-            ProgressMessage = applyResult.Message;
-
-            if (!applyResult.Success)
+            if (_lastModCheck.Status == UpdateCheckStatus.UpdateAvailable && _lastModCheck.ChangedFiles.Count > 0)
             {
-                ModStatusBadgeText = Strings["Upd_StatusError"];
-                ModStatusBrush = BrushError;
-                _lastFailedOperation = RetryOperationKind.ApplyMod;
-                CanRetry = true;
-                return;
+                var applyResult = await _modDeltaUpdateService.ApplyDeltaUpdateAsync(
+                    _lastModCheck,
+                    _context.Settings.GameDir,
+                    progress,
+                    ct: cts.Token);
+
+                ModStatusMessage = applyResult.Message;
+                ProgressMessage = applyResult.Message;
+
+                if (!applyResult.Success)
+                {
+                    ModStatusBadgeText = Strings["Upd_StatusError"];
+                    ModStatusBrush = BrushError;
+                    _lastFailedOperation = RetryOperationKind.ApplyMod;
+                    CanRetry = true;
+                    return;
+                }
+            }
+
+            // Ensure RFE weather config (BroadcastPort=1975 for F1CSpray) exists
+            Rf1Launcher.Core.Dedicated.RfactorConfigManager.EnsureRfeWeatherConfig(_context.Settings.GameDir);
+
+            // If bundled HUD (hud\_python\pythonw.exe) is missing and release includes HudBundle*.zip, install it automatically
+            if (!_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(_lastModCheck.Release))
+            {
+                var hudAsset = FindHudBundleAsset(_lastModCheck.Release)!;
+                await DownloadAndInstallHudBundleAsync(hudAsset, progress, cts.Token);
             }
 
             if (!_releaseClient.IsDryRun &&
@@ -822,7 +836,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             LauncherRepoName = LauncherRepoName.Trim(),
             ModRepoOwner = ModRepoOwner.Trim(),
             ModRepoName = ModRepoName.Trim(),
-            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.0.1" : ModLocalVersion.Trim(),
+            LocalModVersion = string.IsNullOrWhiteSpace(ModLocalVersion) ? "v4.0.2" : ModLocalVersion.Trim(),
             AutoCheckOnStartup = AutoCheckOnStartup
         };
 
@@ -953,7 +967,8 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             ? Strings["Upd_MsgNoReleaseNotes"]
             : result.Release.Body;
         ModReleaseUrl = result.Release?.HtmlUrl ?? string.Empty;
-        IsModUpdateAvailable = result.Status == UpdateCheckStatus.UpdateAvailable;
+        var needsHudBundle = !_releaseClient.IsDryRun && IsHudMissingWithReleaseBundle(result.Release);
+        IsModUpdateAvailable = result.Status == UpdateCheckStatus.UpdateAvailable || needsHudBundle;
         ModSkippedUnchangedCount = result.SkippedUnchangedCount;
 
         ModChangedFiles.Clear();
@@ -962,6 +977,10 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
             ModChangedFiles.Add(entry);
         }
 
+        var effectiveStatus = needsHudBundle && result.Status == UpdateCheckStatus.UpToDate
+            ? UpdateCheckStatus.UpdateAvailable
+            : result.Status;
+
         if (result.Status == UpdateCheckStatus.UpdateAvailable)
         {
             ModDeltaSummaryText = Strings.Format(
@@ -969,6 +988,18 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
                 result.ChangedFiles.Count,
                 FormatBytes(result.TotalDownloadBytes),
                 result.SkippedUnchangedCount);
+            if (needsHudBundle)
+            {
+                ModDeltaSummaryText += LocalizationService.Instance.IsTurkish
+                    ? " (+ eksik HUD paketi otomatik kurulacak)"
+                    : " (+ missing HUD bundle will be installed automatically)";
+            }
+        }
+        else if (needsHudBundle)
+        {
+            ModDeltaSummaryText = LocalizationService.Instance.IsTurkish
+                ? "Oyun dosyaları güncel ancak HUD paketi (hud\\_python\\pythonw.exe) eksik — ŞİMDİ GÜNCELLE ile otomatik kurulur."
+                : "Game files are up to date, but the HUD bundle (hud\\_python\\pythonw.exe) is missing — click UPDATE NOW to install automatically.";
         }
         else if (result.Status == UpdateCheckStatus.UpToDate)
         {
@@ -980,19 +1011,107 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
         }
 
         (ModStatusBadgeText, ModStatusBrush, ModStatusMessage) = FormatStatus(
-            result.Status,
+            effectiveStatus,
             result.LocalVersion,
             result.LatestVersion,
             result.Release,
-            result.Status is UpdateCheckStatus.UpdateAvailable or UpdateCheckStatus.UpToDate
+            effectiveStatus is UpdateCheckStatus.UpdateAvailable or UpdateCheckStatus.UpToDate
                 ? ModDeltaSummaryText
                 : result.Message);
 
-        if (result.Status == UpdateCheckStatus.UpdateAvailable)
+        if (effectiveStatus == UpdateCheckStatus.UpdateAvailable)
         {
             IsBannerDismissed = false;
         }
         UpdateBannerState();
+    }
+
+    private static GitHubReleaseAsset? FindHudBundleAsset(GitHubReleaseInfo? release) =>
+        release?.Assets.FirstOrDefault(a =>
+            a.Name.StartsWith("HudBundle", StringComparison.OrdinalIgnoreCase) &&
+            a.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase));
+
+    private bool IsHudMissingWithReleaseBundle(GitHubReleaseInfo? release)
+    {
+        if (FindHudBundleAsset(release) is null)
+        {
+            return false;
+        }
+
+        var gameDir = _context.Settings.GameDir;
+        if (string.IsNullOrWhiteSpace(gameDir) || !Directory.Exists(gameDir))
+        {
+            return false;
+        }
+
+        return !_context.DiscoverHud(gameDir).IsAvailable;
+    }
+
+    private async Task DownloadAndInstallHudBundleAsync(
+        GitHubReleaseAsset hudAsset,
+        IProgress<UpdateProgress> progress,
+        CancellationToken ct)
+    {
+        var gameDir = Path.GetFullPath(_context.Settings.GameDir);
+        var parentDir = Directory.GetParent(gameDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName ?? gameDir;
+        var targetHudDir = Path.Combine(parentDir, "hud");
+        var tempZip = Path.Combine(Path.GetTempPath(), $"Rf1HudBundle_{Guid.NewGuid():N}.zip");
+
+        try
+        {
+            await _releaseClient.DownloadFileAsync(
+                hudAsset.BrowserDownloadUrl,
+                tempZip,
+                progress,
+                displayFileName: hudAsset.Name,
+                fileIndex: 0,
+                totalFiles: 1,
+                ct: ct);
+
+            Directory.CreateDirectory(targetHudDir);
+            var fullTargetRoot = Path.GetFullPath(targetHudDir);
+
+            using (var archive = ZipFile.OpenRead(tempZip))
+            {
+                foreach (var entry in archive.Entries)
+                {
+                    if (string.IsNullOrEmpty(entry.Name))
+                    {
+                        continue;
+                    }
+
+                    var rel = entry.FullName.Replace('\\', '/').TrimStart('/');
+                    if (rel.StartsWith("hud/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        rel = rel["hud/".Length..];
+                    }
+
+                    var destPath = Path.GetFullPath(Path.Combine(fullTargetRoot, rel.Replace('/', Path.DirectorySeparatorChar)));
+                    if (!destPath.StartsWith(fullTargetRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    var dir = Path.GetDirectoryName(destPath);
+                    if (!string.IsNullOrEmpty(dir))
+                    {
+                        Directory.CreateDirectory(dir);
+                    }
+
+                    entry.ExtractToFile(destPath, overwrite: true);
+                }
+            }
+
+            _context.Settings.HudDirectory = fullTargetRoot;
+            await _context.SaveSettingsAsync();
+        }
+        finally
+        {
+            if (File.Exists(tempZip))
+            {
+                try { File.Delete(tempZip); } catch { }
+            }
+        }
     }
 
     private (string Badge, Brush Brush, string Message) FormatStatus(
@@ -1158,7 +1277,7 @@ public sealed partial class UpdaterViewModel : ObservableObject, IDisposable
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.1";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.2";
     }
 
     public static string FormatBytes(long bytes)

@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.1";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.0.2";
     }
 
     public bool IsTurkish => Loc.IsTurkish;
@@ -157,6 +157,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public async Task InitializeAsync()
     {
+        // Self-heal missing Plugins/RFE/Config/rfeweather.ini (UDP 1975 for F1CSpray + RFE physics)
+        try { Rf1Launcher.Core.Dedicated.RfactorConfigManager.EnsureRfeWeatherConfig(Context.Settings.GameDir); } catch { }
+
         await Home.RefreshAsync();
         await Multiplayer.LoadFavoritesAsync();
         DedicatedServer.RefreshDiscovery();

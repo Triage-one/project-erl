@@ -327,6 +327,88 @@ public sealed class RfactorConfigManager
     }
 
     /// <summary>
+    /// Ensures <c>Plugins/RFE/Config/rfeweather.ini</c> exists with UDP broadcast enabled on port 1975
+    /// so RFE weather physics and F1CSpray (d3d9.dll) work reliably after clean installs or delta updates.
+    /// </summary>
+    public static bool EnsureRfeWeatherConfig(string gameDir)
+    {
+        if (string.IsNullOrWhiteSpace(gameDir) || !Directory.Exists(gameDir))
+        {
+            return false;
+        }
+
+        var fullGameDir = Path.GetFullPath(gameDir);
+        var rfeDir = Path.Combine(fullGameDir, "Plugins", "RFE");
+        if (!Directory.Exists(rfeDir))
+        {
+            return false;
+        }
+
+        var configDir = Path.Combine(rfeDir, "Config");
+        var path = Path.Combine(configDir, "rfeweather.ini");
+        if (!File.Exists(path))
+        {
+            Directory.CreateDirectory(configDir);
+            File.WriteAllText(path, DefaultRfeWeatherIniContent, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            return true;
+        }
+
+        var text = File.ReadAllText(path);
+        if (!text.Contains("BroadcastPort", StringComparison.OrdinalIgnoreCase) ||
+            System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*BroadcastPort\s*=\s*0\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            var updates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["BroadcastAddress"] = "127.0.0.1",
+                ["BroadcastPort"] = "1975"
+            };
+            new RfactorConfigManager().UpdateKeyValueLines(path, updates, quoteValues: false, targetSection: "[GENERAL]");
+            return true;
+        }
+
+        return false;
+    }
+
+    private const string DefaultRfeWeatherIniContent =
+        "# settings file for the RFE Weather plugin.\r\n\r\n" +
+        "[GENERAL]\r\n" +
+        "EnablePlugin = true\r\n" +
+        "RFEWeatherMinimumVersion = default\r\n" +
+        "RFEWeatherMinimumShadowSettings = 0\r\n" +
+        "RFEWeatherMinimumFXSettings = 2\r\n" +
+        "use_quick_settings=false\r\n" +
+        "quick weather=0\r\n" +
+        "multi weather=0\r\n" +
+        "pract weather=0\r\n" +
+        "gprix weather=0\r\n" +
+        "champ weather=0\r\n" +
+        "RainVol = 1.0\r\n" +
+        "CamVol = 0.7\r\n" +
+        "BroadcastAddress = 127.0.0.1\r\n" +
+        "BroadcastPort    = 1975\r\n\r\n" +
+        "[Random Weather]\r\n" +
+        "Average Rain = 0.0\r\n" +
+        "Average Rain Intensity = 0.0\r\n" +
+        "Average Day Temp  = 0.0\r\n\r\n" +
+        "[Special settings]\r\n" +
+        "RandomizerEnable = true\r\n" +
+        "RandomizerUpdateInterval = 5.0\r\n" +
+        "RandomizerConditionsVariation = 0.01\r\n" +
+        "RandomizerTemperatureVariation = 0.1\r\n" +
+        "RandomMinOnPathWetness = 0.0\r\n" +
+        "RandomMaxOnPathWetness = 0.92\r\n" +
+        "RandomMinOffPathWetness = 0.0\r\n" +
+        "RandomMaxOffPathWetness = 0.96\r\n" +
+        "RandomMinAmbientTemp = 10.0\r\n" +
+        "RandomMaxAmbientTemp = 34.0\r\n" +
+        "RandomMinTrackTemp = 12.0\r\n" +
+        "RandomMaxTrackTemp = 42.0\r\n" +
+        "RandomMinConditions = 0.0\r\n" +
+        "RandomMaxConditions = 0.92\r\n" +
+        "CarDampFactor = 2.23148148e-5\r\n" +
+        "AmbDampFactor = 2.31481476475892e-6\r\n";
+
+    /// <summary>
     /// Updates <c>multi weather</c> in <c>Plugins/RFE/Config/rfeweather.ini</c> (0=Sunny..6=Scripted).
     /// </summary>
     public void UpdateRfeWeatherIni(string gameDir, int multiWeather)

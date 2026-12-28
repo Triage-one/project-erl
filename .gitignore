@@ -36,9 +36,8 @@ oyun/rFChallenge99-02_v2/rFactor/Config.ini
 oyun/rFChallenge99-02_v2/rFactor/Config.ini.bak
 oyun/rFChallenge99-02_v2/rFactor/F1CSpray.log
 
-# Runtime RFE weather config written during races
+# Runtime RFE weather logs written during races
 oyun/rFChallenge99-02_v2/rFactor/Plugins/RFE/Log/
-oyun/rFChallenge99-02_v2/rFactor/Plugins/RFE/Config/rfeweather.ini
 oyun/rFChallenge99-02_v2/rFactor/Plugins/RFE/Scripts/Weather/realtime.ini
 
 # Personal rFactor user data (driver profiles, LOG, ScreenShots, runtime caches)

@@ -14,7 +14,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
     private static readonly Dictionary<string, string> Turkish = new(StringComparer.Ordinal)
     {
         // Window & Header
-        ["Window_Title"] = "rFChallenge99-02 v4.0.1 Başlatıcı",
+        ["Window_Title"] = "rFChallenge99-02 v4.0.2 Başlatıcı",
         ["SingleInstance_AlreadyRunning"] = "rFChallenge99-02 Başlatıcı zaten çalışıyor.",
         ["Header_Brand"] = "RF1 BAŞLATICI",
         ["Header_QuickConnect"] = "HIZLI BAĞLAN",
@@ -49,7 +49,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Common_Offline"] = "Çevrimdışı",
 
         // Home View
-        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.1 // RFACTOR 1 LİG SÜRÜMÜ",
+        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.2 // RFACTOR 1 LİG SÜRÜMÜ",
         ["Home_DriverProfileLabel"] = "SÜRÜCÜ PROFİLİ: ",
         ["Home_StatusLabel"] = "DURUM: ",
         ["Home_VerifyFiles"] = "DOSYALARI DOĞRULA",
@@ -520,7 +520,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
     private static readonly Dictionary<string, string> English = new(StringComparer.Ordinal)
     {
         // Window & Header
-        ["Window_Title"] = "rFChallenge99-02 v4.0.1 Launcher",
+        ["Window_Title"] = "rFChallenge99-02 v4.0.2 Launcher",
         ["SingleInstance_AlreadyRunning"] = "rFChallenge99-02 Launcher is already running.",
         ["Header_Brand"] = "RF1 LAUNCHER",
         ["Header_QuickConnect"] = "QUICK-CONNECT",
@@ -555,7 +555,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Common_Offline"] = "Offline",
 
         // Home View
-        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.1 // RFACTOR 1 LEAGUE EDITION",
+        ["Home_HeroSubtitle"] = "F1 CHALLENGE 1999-2002 v4.0.2 // RFACTOR 1 LEAGUE EDITION",
         ["Home_DriverProfileLabel"] = "DRIVER PROFILE: ",
         ["Home_StatusLabel"] = "STATUS: ",
         ["Home_VerifyFiles"] = "VERIFY FILES",
