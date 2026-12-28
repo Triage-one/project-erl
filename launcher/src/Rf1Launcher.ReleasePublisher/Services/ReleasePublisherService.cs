@@ -300,7 +300,6 @@ public sealed class ReleasePublisherService : IDisposable
     {
         "Config.ini",
         "Config.ini.bak",
-        "F1CSpray.ini",
         "F1CSpray.log"
     };
 

@@ -355,7 +355,6 @@ public sealed class ReleasePublisherTests : IDisposable
         {
             "Config.ini",
             "Config.ini.bak",
-            "F1CSpray.ini",
             "F1CSpray.log",
             "rFactor.dxvk-cache",
             "shader.tmp",
@@ -401,7 +400,7 @@ public sealed class ReleasePublisherTests : IDisposable
         // Confirm none of the excluded files were staged
         var stagedFiles = Directory.GetFiles(stagingDir);
         Assert.DoesNotContain(stagedFiles, f => Path.GetFileName(f).Contains("Config.ini", StringComparison.OrdinalIgnoreCase));
-        Assert.DoesNotContain(stagedFiles, f => Path.GetFileName(f).Contains("F1CSpray", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(stagedFiles, f => Path.GetFileName(f).Contains("F1CSpray.log", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(stagedFiles, f => Path.GetFileName(f).Contains("dxvk-cache", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(stagedFiles, f => Path.GetFileName(f).Contains("UserData", StringComparison.OrdinalIgnoreCase));
     }

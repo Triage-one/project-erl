@@ -60,7 +60,6 @@ public static class UpdatePathGuard
     [
         "Config.ini",
         "Config.ini.bak",
-        "F1CSpray.ini",
         "F1CSpray.log",
         "Plugins/RFE/Config/rfeweather.ini",
         "Plugins/RFE/Scripts/Weather/realtime.ini"
