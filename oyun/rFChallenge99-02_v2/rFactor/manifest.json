@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "modId": "F1_Challenge_1999_2002_v4-4.1.0",
-  "generatedUtc": "2026-12-28T20:58:59.6810624+00:00",
+  "modId": "F1_Challenge_1999_2002_v4-4.1.1",
+  "generatedUtc": "2026-12-31T23:17:01.6172028+00:00",
   "signerKeyId": "09992f20149e94ca",
   "policy": {
     "requireX86": true,
@@ -108,7 +108,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona/2001_Barcelona.tdf",
-      "sha256": "6f74ddf09b46fe63ae14a20ba2d712ffbf93f8d8bad20301a31f166c11555676",
+      "sha256": "e160135467dabd76e5be0ac75ae7ea1a9ec2db6e0a358772ec06232292a73103",
       "sizeBytes": 14162,
       "category": "Track",
       "lockDuringSession": true
@@ -143,7 +143,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Barcelona/2001_Barcelona_B/2001_Barcelona_B.tdf",
-      "sha256": "6f74ddf09b46fe63ae14a20ba2d712ffbf93f8d8bad20301a31f166c11555676",
+      "sha256": "e160135467dabd76e5be0ac75ae7ea1a9ec2db6e0a358772ec06232292a73103",
       "sizeBytes": 14162,
       "category": "Track",
       "lockDuringSession": true
@@ -178,7 +178,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Imola/2001_Imola/2001_Imola.tdf",
-      "sha256": "7031ba24dffbda86520b8afcbf265bcae7b4ac7ac8f7ff663e967dea59e81f45",
+      "sha256": "6169e446512704c23c69e06d9da75434c9bcfc3d89b41862b5ee0ead40e86e61",
       "sizeBytes": 15965,
       "category": "Track",
       "lockDuringSession": true
@@ -213,7 +213,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Imola/2001_Imola_B/2001_Imola_B.tdf",
-      "sha256": "a572d81f00b63bb72ee24a4884343719e8c6e2f5915ef0066a1070b1fbace15f",
+      "sha256": "4912e1d3c8a0f7c2098b243c1ad968e4c50493da58aa75ce9f31e2d2a84525a4",
       "sizeBytes": 15963,
       "category": "Track",
       "lockDuringSession": true
@@ -248,7 +248,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Spa/2001_Spa/2001_Spa.tdf",
-      "sha256": "191d02da605e443ed54e9842430731b810d34bbea0559bcc5601b7bac04208c2",
+      "sha256": "262faaca40c26269bf859e42d0c84af9c3951b99535ed6d915d5edabd47378c2",
       "sizeBytes": 15120,
       "category": "Track",
       "lockDuringSession": true
@@ -283,7 +283,7 @@
     },
     {
       "relativePath": "GameData/Locations/2001_Spa/2001_Spa_B/2001_Spa_B.tdf",
-      "sha256": "d07d9144ffd654f3ddef78155616ac14d1d00c3bd41e76882a6f9b8da668f443",
+      "sha256": "65b424eec03bf4f0bec838a03aff830cf5e16eee1ab4fe4cc484227f6bc68774",
       "sizeBytes": 15116,
       "category": "Track",
       "lockDuringSession": true
@@ -318,7 +318,7 @@
     },
     {
       "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003/A1Ring2003.tdf",
-      "sha256": "a4f7c9a0cd1c4c9e90c7ee8d7bff51828c39327a8e974e4861b1eedd0277cd8f",
+      "sha256": "2249f3ecfd09538f7d2fca705dcccc08cfcce63a30e8689bfb67081814fe1b92",
       "sizeBytes": 14376,
       "category": "Track",
       "lockDuringSession": true
@@ -353,7 +353,7 @@
     },
     {
       "relativePath": "GameData/Locations/A1Ring2003/A1Ring2003_B/A1Ring2003_B.tdf",
-      "sha256": "019d57ac93a1ce249484b6ac21aa14ab6b8e031fd0982856585562fea1fbb009",
+      "sha256": "ef9aef4e3e38de5b3ddf228586917372505511acdcd6a9ab3a1c100ce13fded0",
       "sizeBytes": 14373,
       "category": "Track",
       "lockDuringSession": true
@@ -388,7 +388,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo/MonteCarlo_1998.tdf",
-      "sha256": "b5b061162cefc9f3c167bebaa8d0423b4508a92f1ff9450a8ac430d6ce691951",
+      "sha256": "e0974d70a9e8c0a7a4cead192730c1204d9f48714cbe6116c072ddb9867cc825",
       "sizeBytes": 14642,
       "category": "Track",
       "lockDuringSession": true
@@ -423,7 +423,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/06_MonteCarlo_B/MonteCarlo98_B.tdf",
-      "sha256": "71951957310967b4312f2e57470747edf1d9fd200a509c5620328be0cb8d2155",
+      "sha256": "ec542f1fa379dce890a7e1cfff2656ca0ed8dcaf45d24171d4a15af40560d4c7",
       "sizeBytes": 14640,
       "category": "Track",
       "lockDuringSession": true
@@ -458,7 +458,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/08_MagnyCours/MagnyCours_1998.tdf",
-      "sha256": "65bf4ad5ea8914afab9e69f4c2f9bf1c8b38e2b86c1c7d004128eac850ff2504",
+      "sha256": "b0b08cb3d8a12cefd7d045b4f20938207b664e576ee1e76f29202a946f8e1370",
       "sizeBytes": 13935,
       "category": "Track",
       "lockDuringSession": true
@@ -493,7 +493,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/08_MagnyCours_B/MagnyCours98_B.tdf",
-      "sha256": "44e5da286489f3a1965febdc416b89fdb650ff4569751e73d70ad6de4ef35e7f",
+      "sha256": "ed6a0e5025e6e8c10b83629f904bb6b9e0ca5ba4be0dfdacac142f1f1b3c6a45",
       "sizeBytes": 13933,
       "category": "Track",
       "lockDuringSession": true
@@ -528,7 +528,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/12_Hungaroring/Hungaroring_1998.tdf",
-      "sha256": "22b9165a8e695fdde2183417a61f373f017c8ccbbdb894cf563dcf9ebb2baae6",
+      "sha256": "6690d14debd151b8014dcbf6e9bdc2fdd09f40057492d3ec6ed247e2385fcc7c",
       "sizeBytes": 13913,
       "category": "Track",
       "lockDuringSession": true
@@ -563,7 +563,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/12_Hungaroring_B/Hungaroring98_B.tdf",
-      "sha256": "b12298a99e728b9fd51985588bb2b59928ceeeecaf25628b8498ce5a3e714c66",
+      "sha256": "912d0eb0ff3b8c330e45837506695815197fe4d520313519ac0df7f40298ef37",
       "sizeBytes": 13911,
       "category": "Track",
       "lockDuringSession": true
@@ -598,7 +598,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/14_Monza/Monza98.tdf",
-      "sha256": "59e7829d5c3901614b8baaf9327bf0358bb1e1aa466fa5590cc16f85e815bcbf",
+      "sha256": "5bf46e8a2c49cbb86c2236e7f7708ff34017f85a6366dd43766125c9a30e0b81",
       "sizeBytes": 17707,
       "category": "Track",
       "lockDuringSession": true
@@ -633,7 +633,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/14_Monza_B/Monza98_B.tdf",
-      "sha256": "747233ef54dd4b6d3fdd7b596097c4222c3b89ed2a5cb33cc37fe35fb9b68ccb",
+      "sha256": "23582708febdcf37450adb2987c6ecf370e354c3122de2404ae2ef7b68a7f674",
       "sizeBytes": 17701,
       "category": "Track",
       "lockDuringSession": true
@@ -668,7 +668,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/16_Suzuka/Suzuka_1998.tdf",
-      "sha256": "f20368f51f8cf17be6c1ab553beec8c870b6c1b4947f418da3be27962a8c1842",
+      "sha256": "3e6c3c48372d7c0e844d62752435447f375ea483e5596d6f958715daaa802884",
       "sizeBytes": 29467,
       "category": "Track",
       "lockDuringSession": true
@@ -703,7 +703,7 @@
     },
     {
       "relativePath": "GameData/Locations/F1_1998/16_Suzuka_B/Suzuka98_B.tdf",
-      "sha256": "910ecbf0a4c10610df9bd1c4b5039e17403704bb9a7d3e4e02a094f219c5e411",
+      "sha256": "7b59edab048e4ffdfba7734dedcbdce8376fd24f47834d2268bf3f571f266243",
       "sizeBytes": 29454,
       "category": "Track",
       "lockDuringSession": true
@@ -738,7 +738,7 @@
     },
     {
       "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006/Hockenheim2006.tdf",
-      "sha256": "594bf2dbfd52b35c5417b0b163fd3eacdc7397fddacb73044c201d26ca41f0dc",
+      "sha256": "4b8c32c17b4cb568ebfd73202d5ada6bda2700a2d408ef46f434d6d3a7897abd",
       "sizeBytes": 14434,
       "category": "Track",
       "lockDuringSession": true
@@ -773,7 +773,7 @@
     },
     {
       "relativePath": "GameData/Locations/Hockenheim2006/Hockenheim2006_B/Hockenheim2006_B.tdf",
-      "sha256": "fcd14d22784ce256cc5b4d2f5ddf85816f5f5ae226489cb862da9ae3e82659e6",
+      "sha256": "5def484c77583dc855f66959af0e75d25d560d28ac40d0a2987506e775e39b8b",
       "sizeBytes": 14432,
       "category": "Track",
       "lockDuringSession": true
@@ -808,7 +808,7 @@
     },
     {
       "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE/Hockenheim_RFE.tdf",
-      "sha256": "9a674030f382020c76476bac7fb66e3737168845da0e6d22592970a5363fd020",
+      "sha256": "13419750b93f07249960a3f7b7ddae2a54ce4334088f9480382fcb2e9da6957f",
       "sizeBytes": 13408,
       "category": "Track",
       "lockDuringSession": true
@@ -843,7 +843,7 @@
     },
     {
       "relativePath": "GameData/Locations/Hockenheim_RFE/Hockenheim_RFE_B/Hockenheim_RFE_B.tdf",
-      "sha256": "fa6bfdbfee1b77b814c10633564bd7bad201030600c7c628e37d4150d79f2b17",
+      "sha256": "da62ec1ea46a386c8e52de1c13b27bd308db942ec3d97849fe7ad92816f0e2f6",
       "sizeBytes": 13406,
       "category": "Track",
       "lockDuringSession": true
@@ -878,7 +878,7 @@
     },
     {
       "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006/Indianapolis2006.tdf",
-      "sha256": "7b86827d32e1460d6963d3e53420f439d75330bccb83cfa3a1ecf91e8b7957e4",
+      "sha256": "961d5b31a0f0560787b6b53b809ee7fd5d8a78c0d7d71aa6a056f77d61df0afa",
       "sizeBytes": 15003,
       "category": "Track",
       "lockDuringSession": true
@@ -913,7 +913,7 @@
     },
     {
       "relativePath": "GameData/Locations/Indianapolis2006/Indianapolis2006_B/Indianapolis2006_B.tdf",
-      "sha256": "880858f79eeb9665597e3b8332b3ab8c58460de86e8dfe73d13896b8fc488448",
+      "sha256": "8fadab7b132a90c985b7da17507d31a637bb643e75f5943aebb376f0ceddbd4f",
       "sizeBytes": 14999,
       "category": "Track",
       "lockDuringSession": true
@@ -948,7 +948,7 @@
     },
     {
       "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006/Interlagos2006.tdf",
-      "sha256": "0ca9c30e0a9d11c47b72293a235d50971b402d79b1dbdfb18204713f910f6360",
+      "sha256": "7ef559cb9635fe5c559e919a829769a0a487676e5c780572144e35c8d919f655",
       "sizeBytes": 14729,
       "category": "Track",
       "lockDuringSession": true
@@ -983,7 +983,7 @@
     },
     {
       "relativePath": "GameData/Locations/Interlagos2006/Interlagos2006_B/Interlagos2006_B.tdf",
-      "sha256": "c59b14bb1df6bcbdf167b72b858a81104592192a00bdf30b477f9f63a728a38d",
+      "sha256": "cb29ffdd1b951ff5f2db4a292326f3f7c9d66dbc4dcbb942bde6ba2ad63a9abf",
       "sizeBytes": 14724,
       "category": "Track",
       "lockDuringSession": true
@@ -1018,7 +1018,7 @@
     },
     {
       "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006/Melbourne2006.tdf",
-      "sha256": "176a62d89980b7b219dbf29f42183e2f72e07ea30ee1a291cba41281671124e8",
+      "sha256": "6ed10df85300b5d2e2bc95d04eebe37bed986c014101cf5b5f217c7e275246f3",
       "sizeBytes": 13097,
       "category": "Track",
       "lockDuringSession": true
@@ -1053,7 +1053,7 @@
     },
     {
       "relativePath": "GameData/Locations/Melbourne2006/Melbourne2006_B/Melbourne2006_B.tdf",
-      "sha256": "3de2192430582e1c6f1109d2472857d301fdf771ad9276d23bc60de3a67ef643",
+      "sha256": "af5845be8549bb9c397ad07990eb4d1a55863e24b555913f8d9b545e48c151fb",
       "sizeBytes": 13093,
       "category": "Track",
       "lockDuringSession": true
@@ -1088,7 +1088,7 @@
     },
     {
       "relativePath": "GameData/Locations/Montreal/2001_Montreal/2001_Montreal.tdf",
-      "sha256": "407a82147a1229f37672e99f4437305930447d54842ee9989d7d7fba4eb99005",
+      "sha256": "85934d633ea9f19eb499be36f373e9cfee4f44c4f2a76eb8b8b645d7f97d7028",
       "sizeBytes": 15252,
       "category": "Track",
       "lockDuringSession": true
@@ -1123,14 +1123,14 @@
     },
     {
       "relativePath": "GameData/Locations/Montreal/2001_Montreal_B/2001_Montreal_B.tdf",
-      "sha256": "1ce1d4bfa1c5bb75070f22631afea6877b63829b9f1b36e3843aa5670e56adf8",
+      "sha256": "91849b94f584142c44ccb99a13fcceb5ed72666478f227a5182bc59ba28d3485",
       "sizeBytes": 15250,
       "category": "Track",
       "lockDuringSession": true
     },
     {
       "relativePath": "GameData/Locations/Montreal/Montreal2006.tdf",
-      "sha256": "cc3ae979d26c9143d23b033d145a5cff106f844a02f9464b5e09d2182f2fbac6",
+      "sha256": "a3311b12b9825c6ffda3104e0fe6b346eebac345b7d13bded54ea3dd9cb6fd6c",
       "sizeBytes": 11382,
       "category": "Track",
       "lockDuringSession": true
@@ -1193,7 +1193,7 @@
     },
     {
       "relativePath": "GameData/Locations/Montreal/Montreal2006_B/Montreal2006_B.tdf",
-      "sha256": "f2c2164c35cd42126691ccc2f1da6f78fe37e6f904d792ac72e2ba24988ceaa9",
+      "sha256": "6c2e804e189d7b57f99cf62f71082c0b8d797685293f334bc454f9dd9ea98fcf",
       "sizeBytes": 11380,
       "category": "Track",
       "lockDuringSession": true
@@ -1228,7 +1228,7 @@
     },
     {
       "relativePath": "GameData/Locations/Monza2006/Monza2006/Monza2006.tdf",
-      "sha256": "c7cf0117ab5799629181b73487de8fc36520e301f989ea7f2967230ed87f36e9",
+      "sha256": "8409567c529592d1c0a7b0d01c1948b575d1b1d3512a6a3442077c6b72c1c6e4",
       "sizeBytes": 16997,
       "category": "Track",
       "lockDuringSession": true
@@ -1263,14 +1263,14 @@
     },
     {
       "relativePath": "GameData/Locations/Monza2006/Monza2006_B/Monza2006_B.tdf",
-      "sha256": "2a414f2514b2540c8722f3c91e3275f9d6806361c433a5cc99f95498688cc658",
+      "sha256": "d811b123523878ca65735aee61a171f391fb58a486154a5e9b6eb60b1b88b996",
       "sizeBytes": 16992,
       "category": "Track",
       "lockDuringSession": true
     },
     {
       "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006.tdf",
-      "sha256": "ae98ad7f98603a210b229baaad2894109870b440654a618b084940c3fc38db29",
+      "sha256": "ffd65725f2351b5a944dacf99f53e2cdf330bbe1b909399cf30c6dfd7249d484",
       "sizeBytes": 15115,
       "category": "Track",
       "lockDuringSession": true
@@ -1333,14 +1333,14 @@
     },
     {
       "relativePath": "GameData/Locations/Nuerburgring2006/Nuerburgring2006_B/Nuerburgring2006_B.tdf",
-      "sha256": "6c285d7690764ef4e14c2255ddbd87164e83742481e3270845cc983a25098491",
+      "sha256": "dc5f74d4191141e20426f818a5ff650b45346768ada018ceb5bd5c4508a08eb2",
       "sizeBytes": 15112,
       "category": "Track",
       "lockDuringSession": true
     },
     {
       "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001.tdf",
-      "sha256": "ae98ad7f98603a210b229baaad2894109870b440654a618b084940c3fc38db29",
+      "sha256": "ffd65725f2351b5a944dacf99f53e2cdf330bbe1b909399cf30c6dfd7249d484",
       "sizeBytes": 15115,
       "category": "Track",
       "lockDuringSession": true
@@ -1403,7 +1403,7 @@
     },
     {
       "relativePath": "GameData/Locations/Nurburgring2001/Nurburgring2001_B/Nurburgring2001_B.tdf",
-      "sha256": "6c285d7690764ef4e14c2255ddbd87164e83742481e3270845cc983a25098491",
+      "sha256": "dc5f74d4191141e20426f818a5ff650b45346768ada018ceb5bd5c4508a08eb2",
       "sizeBytes": 15112,
       "category": "Track",
       "lockDuringSession": true
@@ -1438,7 +1438,7 @@
     },
     {
       "relativePath": "GameData/Locations/Sepang2006/Sepang2006/Sepang2006.tdf",
-      "sha256": "f175c8c9ce06cce57ffd07c66f1967f5afed733ff0216327b546ad2852b1eee3",
+      "sha256": "e870fedea6cc1f8c4e95aef448de20031dec4487126b92d86ff778c823ead700",
       "sizeBytes": 11623,
       "category": "Track",
       "lockDuringSession": true
@@ -1473,14 +1473,14 @@
     },
     {
       "relativePath": "GameData/Locations/Sepang2006/Sepang2006_B/Sepang2006_B.tdf",
-      "sha256": "09ae574857b1b35163a091d1c3880d21669d9d4b951323ab5d4afd3a7c09c3f7",
+      "sha256": "24807bbbfb33db32473c6c0ce7dedbadc85f99261abdba94df61d2361d722f08",
       "sizeBytes": 11621,
       "category": "Track",
       "lockDuringSession": true
     },
     {
       "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006.tdf",
-      "sha256": "ffeb1fb2752394459daf583bab42f1304fbbc42af82c35df70a73d89a6d900d0",
+      "sha256": "609d54f32c1bcf4c44f7a2b36d0f9ec542544796b8581d39bbf2101c4cfa490d",
       "sizeBytes": 15096,
       "category": "Track",
       "lockDuringSession": true
@@ -1543,14 +1543,14 @@
     },
     {
       "relativePath": "GameData/Locations/Silverstone2006/Silverstone2006_B/Silverstone2006_B.tdf",
-      "sha256": "24e67890d0e71b93d680f6789dd9b88a1ec4f858ec4e81f6c7fbe93103ef85fb",
+      "sha256": "d04edd999efbd04cf00bfed4b372b7ed75873b8a25583b16440259e575fc0779",
       "sizeBytes": 15093,
       "category": "Track",
       "lockDuringSession": true
     },
     {
       "relativePath": "GameData/Locations/terrain.tdf",
-      "sha256": "cffde01100fcb0e6afebcba4c9d81e82cea7d1fbf9f87e2e3bcc3dfd2f738614",
+      "sha256": "d37eaf806652cd3e64aea2a2d0bb9b7701dd3cd12983ed1de98aaf2eb26285ec",
       "sizeBytes": 14128,
       "category": "Track",
       "lockDuringSession": true
@@ -3979,8 +3979,8 @@
     },
     {
       "relativePath": "Plugins/RFE/Config/RFETire.ini",
-      "sha256": "74347b22351a2ffac7b870806ce84110e5024b6e887cddb6449dbe6f91f082d4",
-      "sizeBytes": 3460,
+      "sha256": "451e463ee169e01bd33ddf92c3757c02d1068be56bcb0eb5f44cf241cb7857ad",
+      "sizeBytes": 3455,
       "category": "Plugin",
       "lockDuringSession": true
     },

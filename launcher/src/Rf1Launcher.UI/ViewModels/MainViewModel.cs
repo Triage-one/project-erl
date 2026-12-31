@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.0";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.1";
     }
 
     public bool IsTurkish => Loc.IsTurkish;
@@ -95,6 +95,7 @@ public sealed partial class MainViewModel : ObservableObject
         DedicatedServer = new DedicatedServerViewModel(context);
         Integrity = new IntegrityViewModel(context);
         Settings = new SettingsViewModel(context);
+        Settings.SetSettingsTabActive(SelectedTabIndex == LauncherContext.SettingsTabIndex);
         Admin = new AdminViewModel(context);
 
         Updates.NavigateToUpdatesRequested += (_, _) => SelectedTabIndex = 5;
@@ -148,6 +149,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnSelectedTabIndexChanged(int value)
     {
+        Settings.SetSettingsTabActive(value == LauncherContext.SettingsTabIndex);
+
         if (value == 0)
         {
             Home.RefreshDriverProfiles();

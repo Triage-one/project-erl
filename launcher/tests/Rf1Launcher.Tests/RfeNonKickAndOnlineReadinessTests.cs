@@ -247,6 +247,7 @@ public sealed class RfeNonKickAndOnlineReadinessTests
 
         Assert.True(RfactorConfigManager.EnsureRfeWeatherConfig(fixture.GameDir));
         var healed = new RfactorConfigManager().ReadIniValues(rfeIni);
+        Assert.Equal("0", healed["RFEWeatherMinimumVersion"]);
         Assert.Equal("0", healed["RFEWeatherMinimumFXSettings"]);
         Assert.Equal("0", healed["RFEWeatherMinimumShadowSettings"]);
         Assert.Equal("1975", healed["BroadcastPort"]);
@@ -255,13 +256,24 @@ public sealed class RfeNonKickAndOnlineReadinessTests
         // Second call is idempotent (no-op)
         Assert.False(RfactorConfigManager.EnsureRfeWeatherConfig(fixture.GameDir));
 
-        // Now verify DedicatedServerSupervisor ALSO heals stale isolated runtime rfeweather.ini on start
+        // Seed RFETire.ini with legacy version gate 0.100f and verify EnsureRfeTireConfig heals to 0
+        var rfeTireIni = Path.Combine(fixture.GameDir, "Plugins", "RFE", "Config", "RFETire.ini");
+        MockGameFixture.WriteText(rfeTireIni,
+            "[GENERAL]\r\nEnablePlugin = true\r\nEnableLogFiles = true\r\nBroadcastPort = 1975\r\nRFETireMinimumVersion = 0.100f\r\n");
+
+        // Now verify DedicatedServerSupervisor copies rFactor.exe (prevents "Performance" kicks),
+        // heals stale isolated rfeweather.ini & RFETire.ini, and tunes Multiplayer.ini bandwidth caps
         var isolatedRoot = Path.Combine(fixture.RootDir, "isolated-rfe-heal");
         using var supervisor = new DedicatedServerSupervisor(isolatedRuntimeRootOverride: isolatedRoot);
         var runtimeDir = supervisor.PrepareIsolatedRuntime(fixture.GameDir, "HostDriver");
+        Assert.True(File.Exists(Path.Combine(runtimeDir, "rFactor.exe")));
+
         var isolatedRfeIni = Path.Combine(runtimeDir, "Plugins", "RFE", "Config", "rfeweather.ini");
         MockGameFixture.WriteText(isolatedRfeIni,
-            "[GENERAL]\r\nEnablePlugin = true\r\nRFEWeatherMinimumShadowSettings = 1\r\nRFEWeatherMinimumFXSettings = 2\r\nBroadcastPort = 0\r\n");
+            "[GENERAL]\r\nEnablePlugin = true\r\nRFEWeatherMinimumVersion = default\r\nRFEWeatherMinimumShadowSettings = 1\r\nRFEWeatherMinimumFXSettings = 2\r\nBroadcastPort = 0\r\n");
+        var isolatedTireIni = Path.Combine(runtimeDir, "Plugins", "RFE", "Config", "RFETire.ini");
+        MockGameFixture.WriteText(isolatedTireIni,
+            "[GENERAL]\r\nEnablePlugin = true\r\nEnableLogFiles = true\r\nBroadcastPort = 1975\r\nRFETireMinimumVersion = 0.100f\r\n");
 
         try
         {
@@ -275,9 +287,22 @@ public sealed class RfeNonKickAndOnlineReadinessTests
         }
 
         var isolatedHealed = new RfactorConfigManager().ReadIniValues(isolatedRfeIni);
+        Assert.Equal("0", isolatedHealed["RFEWeatherMinimumVersion"]);
         Assert.Equal("0", isolatedHealed["RFEWeatherMinimumFXSettings"]);
         Assert.Equal("0", isolatedHealed["RFEWeatherMinimumShadowSettings"]);
         Assert.Equal("1975", isolatedHealed["BroadcastPort"]);
+
+        var isolatedTireHealed = new RfactorConfigManager().ReadIniValues(isolatedTireIni);
+        Assert.Equal("0", isolatedTireHealed["RFETireMinimumVersion"]);
+        Assert.Equal("true", isolatedTireHealed["EnableLogFiles"]);
+        Assert.Equal("1975", isolatedTireHealed["BroadcastPort"]);
+
+        var isolatedMpIni = Path.Combine(runtimeDir, "UserData", "HostDriver", "Multiplayer.ini");
+        var mpValues = new RfactorConfigManager().ReadIniValues(isolatedMpIni);
+        Assert.Equal("6", mpValues["Net Connection Type"]);
+        Assert.Equal("256", mpValues["Max Data Per Client"]);
+        Assert.Equal("0", mpValues["Live Updates"]);
+        Assert.Equal("0", mpValues["RaceCast Auto Login"]);
     }
 
     [Fact]

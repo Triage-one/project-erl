@@ -65,7 +65,7 @@ RumbleBumpLen=0.0
 Dry=RoadDryGrip Wet=RoadWetGrip Resistance=0.0 BumpAmp=RoadBumpAmp BumpWavelen=RoadBumpLen Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=2048 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=road,conc,new_roadgreen,new_runoff1
 
@@ -74,7 +74,7 @@ Materials=road,conc,new_roadgreen,new_runoff1
 Dry=0.95 Wet=0.70 Resistance=0.0 BumpAmp=0.020 BumpWavelen=1.0 Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=256 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=lgroad,trackgreen,anticutdrag2,anticutdrag3
 
@@ -83,7 +83,7 @@ Materials=lgroad,trackgreen,anticutdrag2,anticutdrag3
 Dry=RoadDryGrip Wet=RoadWetGrip Resistance=0.0 BumpAmp=RoadBumpAmp BumpWavelen=RoadBumpLen  Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=512 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=b1road
 
@@ -92,7 +92,7 @@ Materials=b1road
 Dry=RoadDryGrip Wet=RoadWetGrip Resistance=0.0 BumpAmp=0.024 BumpWavelen=14.0 Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=512 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=b2road
 
@@ -101,7 +101,7 @@ Materials=b2road
 Dry=RoadDryGrip Wet=RoadWetGrip Resistance=0.0 BumpAmp=0.030 BumpWavelen=18.0 Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=512 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=b3road
 
@@ -110,7 +110,7 @@ Materials=b3road
 Dry=0.50 Wet=0.48 Resistance=5000.0 BumpAmp=0.020 BumpWavelen=2.0 Legal=true Spring=0.0 Damper=0.0 CollFrict=1.0 Sparks=1 Scraping=1 Sound=dry
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=512 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=marbles
 
@@ -147,7 +147,7 @@ Materials=bsand
 Dry=RumbleDryGrip Wet=RumbleWetGrip Resistance=0.0 BumpAmp=RumbleBumpAmp BumpWavelen=RumbleBumpLen Legal=true Spring=0.0 Damper=0.0 CollFrict=0.4 Sparks=1 Scraping=1 Sound=rumble
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=2048 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=brick,rmbl,rmbbl,rdgreen
 
@@ -156,7 +156,7 @@ Materials=brick,rmbl,rmbbl,rdgreen
 Dry=0.80 Wet=0.60 Resistance=0.0 BumpAmp=RumbleBumpAmp BumpWavelen=RumbleBumpLen Legal=true Spring=0.0 Damper=0.0 CollFrict=0.4 Sparks=1 Scraping=1 Sound=rumble
 Reaction=tiresmoke Tex=smokewhite.tga Max=512 Scale=(1.5,1.0,1.5) Growth=(1.0,0.5,1.0) ASDEnvelope=(0.2,0.2,7.5) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Reaction=skid Tex=skidhard.tga Max=2048 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
-Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=8192 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
+Reaction=wetskid Tex=F1C_SKIDWET.TGA Max=4096 Duration=1.80 Pixel=NoReduceDetail Particle=Plane+Deformable+SingleSided DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 //F1CSPRAY_OFF Reaction=spray Tex=F1C_RAINSPRAY.TGA Max=6144 Pixel=NoReduceDetail Scale=(1.5,.7,2.6) Growth=(2.4,1.15,3.2) GrowthVel=(.068,.055,.36) Power=.16 RampSpeed=48 OffsetVel=.1 ASDEnvelope=(.35,1.15,2.3) DestBlend=InvSrcAlpha SrcBlend=SrcAlpha
 Materials=drain
 

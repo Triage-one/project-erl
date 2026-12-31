@@ -1,4 +1,4 @@
-# rFChallenge 99-02 — Project ERL (`v4.1.0`)
+# rFChallenge 99-02 — Project ERL (`v4.1.1`)
 
 Monorepo containing the rFactor-based **rFChallenge 1999–2002** league pack and the **RF1 Launcher** source code (`Triage-one/project-erl`).
 
@@ -18,7 +18,7 @@ project-erl/
 ## Player Installation (First Time)
 
 ### Option 1 — Zero-to-Play via Launcher (Recommended)
-1. Download **`Rf1Launcher-v4.1.0-win-x64.zip`** from [GitHub Releases](https://github.com/Triage-one/project-erl/releases/latest) and extract `Rf1Launcher.exe` to a clean folder (e.g., `C:\Games\rFChallenge99-02`).
+1. Download **`Rf1Launcher-v4.1.1-win-x64.zip`** from [GitHub Releases](https://github.com/Triage-one/project-erl/releases/latest) and extract `Rf1Launcher.exe` to a clean folder (e.g., `C:\Games\rFChallenge99-02`).
 2. Run **`Rf1Launcher.exe`** (no `.NET` or `Python` installation required) and click **Install Game** in the Updates tab to automatically download, verify, and install the complete game and HUD bundle.
 
 ### Option 2 — Shallow Git Clone

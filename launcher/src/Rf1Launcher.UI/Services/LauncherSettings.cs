@@ -7,10 +7,14 @@ namespace Rf1Launcher.UI.Services;
 
 public sealed class LauncherSettings
 {
+    public const int CurrentSchemaVersion = 2;
+
+    // Defaults to 0 so legacy pre-v4.1.1 settings.json files without this property trigger one-time migration.
+    public int SettingsSchemaVersion { get; set; }
     public string GameDir { get; set; } = string.Empty;
     public string VaultDir { get; set; } = string.Empty;
     public string DriverProfile { get; set; } = "Player";
-    public bool UseFullProc { get; set; } = false;
+    public bool UseFullProc { get; set; } = true;
     public bool UseHighPrio { get; set; }
     public bool TerminateOnRuntimeViolation { get; set; }
     public bool EnableSuspiciousProcessScan { get; set; } = true;
@@ -79,7 +83,23 @@ public static class LauncherSettingsStore
             }
         }
 
-        var settings = loaded ?? new LauncherSettings();
+        var settings = loaded ?? new LauncherSettings { SettingsSchemaVersion = LauncherSettings.CurrentSchemaVersion };
+        // One-time v4.1.1 migration: pre-v4.1.1 settings.json files saved UseFullProc=false
+        // (which causes rFactor.exe + DXVK to self-pin to Logical Core 0). Migrate once to true
+        // while preserving any explicit user choice made in v4.1.1+.
+        if (loaded is not null && settings.SettingsSchemaVersion < LauncherSettings.CurrentSchemaVersion)
+        {
+            settings.UseFullProc = true;
+            settings.SettingsSchemaVersion = LauncherSettings.CurrentSchemaVersion;
+            try
+            {
+                File.WriteAllText(SettingsFilePath, JsonSerializer.Serialize(settings, JsonOptions), new UTF8Encoding(false));
+            }
+            catch
+            {
+                // Non-fatal: migrated value is still active in memory.
+            }
+        }
         settings.UiLanguage = LocalizationService.NormalizeLanguage(settings.UiLanguage);
 
         var (defaultGameDir, defaultVaultDir, defaultHudDir) = DiscoverDefaultWorkspacePaths();

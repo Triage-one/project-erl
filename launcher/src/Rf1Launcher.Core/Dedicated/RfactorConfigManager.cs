@@ -365,7 +365,13 @@ public sealed class RfactorConfigManager
             updates["BroadcastPort"] = "1975";
         }
 
-        // Disable RFEWeather.dll server-side visual-settings auto-kick (random disconnects on Low/Medium/packet race).
+        // Disable RFEWeather.dll server-side version + visual-settings auto-kick (0 skips CheckClientVersionAndFX).
+        if (!text.Contains("RFEWeatherMinimumVersion", StringComparison.OrdinalIgnoreCase) ||
+            !System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*RFEWeatherMinimumVersion\s*=\s*0(?:\.0+f?)?\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            updates["RFEWeatherMinimumVersion"] = "0";
+        }
+
         if (!text.Contains("RFEWeatherMinimumFXSettings", StringComparison.OrdinalIgnoreCase) ||
             System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*RFEWeatherMinimumFXSettings\s*=\s*[1-9]\d*\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
         {
@@ -387,11 +393,44 @@ public sealed class RfactorConfigManager
         return false;
     }
 
+    /// <summary>
+    /// Ensures <c>Plugins/RFE/Config/RFETire.ini</c> disables <c>RFETire.dll</c>'s server-side version-check
+    /// auto-DQ (<c>RFETireMinimumVersion = 0</c>) while preserving <c>BroadcastPort</c>, logging, and visual settings.
+    /// </summary>
+    public static bool EnsureRfeTireConfig(string gameDir)
+    {
+        if (string.IsNullOrWhiteSpace(gameDir) || !Directory.Exists(gameDir))
+        {
+            return false;
+        }
+
+        var fullGameDir = Path.GetFullPath(gameDir);
+        var path = Path.Combine(fullGameDir, "Plugins", "RFE", "Config", "RFETire.ini");
+        if (!File.Exists(path))
+        {
+            return false;
+        }
+
+        var text = File.ReadAllText(path);
+        if (text.Contains("RFETireMinimumVersion", StringComparison.OrdinalIgnoreCase) &&
+            System.Text.RegularExpressions.Regex.IsMatch(text, @"^\s*RFETireMinimumVersion\s*=\s*0(?:\.0+f?)?\s*$", System.Text.RegularExpressions.RegexOptions.Multiline | System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            return false;
+        }
+
+        var updates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["RFETireMinimumVersion"] = "0"
+        };
+        new RfactorConfigManager().UpdateKeyValueLines(path, updates, quoteValues: false, targetSection: "[GENERAL]");
+        return true;
+    }
+
     private const string DefaultRfeWeatherIniContent =
         "# settings file for the RFE Weather plugin.\r\n\r\n" +
         "[GENERAL]\r\n" +
         "EnablePlugin = true\r\n" +
-        "RFEWeatherMinimumVersion = default\r\n" +
+        "RFEWeatherMinimumVersion = 0\r\n" +
         "RFEWeatherMinimumShadowSettings = 0\r\n" +
         "RFEWeatherMinimumFXSettings = 0\r\n" +
         "use_quick_settings=false\r\n" +
@@ -456,7 +495,13 @@ public sealed class RfactorConfigManager
         int? practice1Time = null,
         int? qualifyingTime = null,
         string? serverName = null,
-        string? adminPassword = null)
+        string? adminPassword = null,
+        int? netConnectionType = null,
+        int? upstreamRatedKbps = null,
+        int? downstreamRatedKbps = null,
+        int? maxDataPerClient = null,
+        int? lessenRestrictions = null,
+        bool disableLegacyMatchmakerPolling = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(gameDir);
         ValidateSingleName(profile, nameof(profile));
@@ -464,12 +509,24 @@ public sealed class RfactorConfigManager
         var path = ResolveProfileFilePath(gameDir, profile, "Multiplayer.ini");
 
         var generalUpdates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (netConnectionType.HasValue) generalUpdates["Net Connection Type"] = netConnectionType.Value.ToString();
+        if (upstreamRatedKbps.HasValue) generalUpdates["Upstream Rated KBPS"] = upstreamRatedKbps.Value.ToString();
+        if (downstreamRatedKbps.HasValue) generalUpdates["Downstream Rated KBPS"] = downstreamRatedKbps.Value.ToString();
         if (portStart.HasValue) generalUpdates["Port Start"] = portStart.Value.ToString();
         if (queryPortStart.HasValue) generalUpdates["Query Port Start"] = queryPortStart.Value.ToString();
+        if (disableLegacyMatchmakerPolling)
+        {
+            generalUpdates["Buddy List Announce"] = "0";
+            generalUpdates["Auto Join Chat Server"] = "0";
+            generalUpdates["Live Updates"] = "0";
+            generalUpdates["RaceCast Auto Login"] = "0";
+        }
 
         var serverUpdates = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         if (joinPassword is not null) serverUpdates["Join Password"] = joinPassword;
         if (maxMpPlayers.HasValue) serverUpdates["Max MP Players"] = maxMpPlayers.Value.ToString();
+        if (maxDataPerClient.HasValue) serverUpdates["Max Data Per Client"] = maxDataPerClient.Value.ToString();
+        if (lessenRestrictions.HasValue) serverUpdates["Lessen Restrictions"] = lessenRestrictions.Value.ToString();
         if (practice1Time.HasValue) serverUpdates["Practice 1 Time"] = practice1Time.Value.ToString();
         if (qualifyingTime.HasValue) serverUpdates["Qualifying Time"] = qualifyingTime.Value.ToString();
         if (!string.IsNullOrWhiteSpace(serverName)) serverUpdates["Default Game Name"] = serverName.Trim();

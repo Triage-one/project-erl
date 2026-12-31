@@ -169,6 +169,9 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
     private bool _allowAutoClutch = true;
 
     [ObservableProperty]
+    private bool _recordServerReplays;
+
+    [ObservableProperty]
     private int _aiOpponents;
 
     [ObservableProperty]
@@ -261,6 +264,10 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
                 OnPropertyChanged(nameof(OnlineGateBlockReason));
                 NotifyServerCommandsChanged();
             }
+            else if (e.PropertyName == nameof(LauncherContext.IsGameRunning))
+            {
+                UpdateStatusTimerInterval();
+            }
         };
 
         _loc.LanguageChanged += (_, _) =>
@@ -290,6 +297,22 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
                 _context.StatusMessage = _loc.Format("Ded_PollError", ex.Message);
             }
         };
+    }
+
+    private void UpdateStatusTimerInterval()
+    {
+        var desired = _context.IsGameRunning
+            ? TimeSpan.FromSeconds(61)
+            : TimeSpan.FromSeconds(2);
+        if (_statusTimer.Interval != desired)
+        {
+            _statusTimer.Interval = desired;
+        }
+
+        if (!_context.IsGameRunning && IsServerRunning)
+        {
+            _ = PollServerStatusAsync();
+        }
     }
 
     partial void OnIsServerRunningChanged(bool value)
@@ -515,7 +538,7 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
         _context.ConfigManager.UpdatePlayerPlr(
             targetDir,
             profile,
-            recordReplays: true,
+            recordReplays: RecordServerReplays,
             multiFailureRate: failRate,
             multiTireWearMultiplier: tireMult,
             multiFuelUsageMultiplier: fuelMult,
@@ -541,7 +564,13 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
             practice1Time: PracticeMinutes,
             qualifyingTime: QualifyingMinutes,
             serverName: ServerName,
-            adminPassword: string.IsNullOrWhiteSpace(AdminPassword) ? null : AdminPassword);
+            adminPassword: string.IsNullOrWhiteSpace(AdminPassword) ? null : AdminPassword,
+            netConnectionType: 6,
+            upstreamRatedKbps: 8000,
+            downstreamRatedKbps: 16000,
+            maxDataPerClient: 256,
+            lessenRestrictions: 0,
+            disableLegacyMatchmakerPolling: true);
 
         _context.ConfigManager.UpdateRfeWeatherIni(targetDir, SelectedWeatherModeIndex);
 
@@ -674,7 +703,7 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
             var startPort = GamePort;
             var startQueryPort = QueryPort;
 
-            await _builtInCompanion.StartAsync(gameDir, SelectedMod, startPort, initialPassword);
+            await _builtInCompanion.StartAsync(gameDir, SelectedMod, startPort, initialPassword, queryPort: startQueryPort);
 
             var started = await _context.DedicatedSupervisor.StartAsync(
                 new DedicatedServerOptions(
@@ -963,7 +992,8 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
         int MechFailIndex,
         int TireWearIndex,
         int FuelUsageIndex,
-        List<string> Tracks);
+        List<string> Tracks,
+        bool RecordServerReplays = false);
 
     private static string PresetsFilePath => Path.Combine(LauncherSettingsStore.AppDataDirectory, "server-presets.json");
 
@@ -1020,7 +1050,7 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
             AllowTractionControl, AllowAbs, AllowAutoClutch,
             AiOpponents, AiStrength, AiAggression, SelectedWeatherModeIndex,
             SelectedMechanicalFailureIndex, SelectedTireWearIndex, SelectedFuelUsageIndex,
-            TrackRotation.ToList());
+            TrackRotation.ToList(), RecordServerReplays);
 
         Directory.CreateDirectory(LauncherSettingsStore.AppDataDirectory);
         File.WriteAllText(PresetsFilePath, JsonSerializer.Serialize(map.Values.ToList(), new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
@@ -1065,6 +1095,7 @@ public sealed partial class DedicatedServerViewModel : ObservableObject, IDispos
         SelectedMechanicalFailureIndex = Math.Clamp(p.MechFailIndex, 0, MechanicalFailureOptions.Count - 1);
         SelectedTireWearIndex = Math.Clamp(p.TireWearIndex, 0, MultiplierOptions.Count - 1);
         SelectedFuelUsageIndex = Math.Clamp(p.FuelUsageIndex, 0, MultiplierOptions.Count - 1);
+        RecordServerReplays = p.RecordServerReplays;
         TrackRotation.Clear();
         foreach (var t in p.Tracks) TrackRotation.Add(t);
         PresetNameInput = p.Name;

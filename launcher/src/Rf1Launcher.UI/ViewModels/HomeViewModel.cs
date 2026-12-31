@@ -161,6 +161,20 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
                 RefreshCommand.NotifyCanExecuteChanged();
                 ConfigureHudCommand.NotifyCanExecuteChanged();
             }
+            else if (e.PropertyName == nameof(LauncherContext.IsGameRunning))
+            {
+                try
+                {
+                    if (_profileWatcher is not null)
+                    {
+                        _profileWatcher.EnableRaisingEvents = !_context.IsGameRunning;
+                    }
+                }
+                catch
+                {
+                    // Non-fatal
+                }
+            }
         };
 
         _loc.LanguageChanged += async (_, _) =>
@@ -331,7 +345,7 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
             {
                 IncludeSubdirectories = true,
                 NotifyFilter = NotifyFilters.DirectoryName | NotifyFilters.FileName | NotifyFilters.LastWrite,
-                EnableRaisingEvents = true
+                EnableRaisingEvents = !_context.IsGameRunning
             };
             watcher.Created += OnUserDataChanged;
             watcher.Renamed += OnUserDataChanged;
@@ -347,6 +361,11 @@ public sealed partial class HomeViewModel : ObservableObject, IDisposable
 
     private void OnUserDataChanged(object sender, FileSystemEventArgs e)
     {
+        if (_context.IsGameRunning)
+        {
+            return;
+        }
+
         if (Interlocked.Exchange(ref _profileRefreshQueued, 1) != 0)
         {
             return;

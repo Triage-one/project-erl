@@ -201,6 +201,17 @@ public sealed partial class ResultsViewModel : ObservableObject, IDisposable
                 StartWatcher();
             }
         };
+        _context.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(LauncherContext.IsGameRunning) && !_disposed)
+            {
+                _archiveService.SetPaused(_context.IsGameRunning);
+                if (!_context.IsGameRunning && AutoWatchEnabled)
+                {
+                    _ = ScanNowAsync();
+                }
+            }
+        };
     }
 
     private bool IsTurkish => string.Equals(_loc.CurrentLanguage, "tr", StringComparison.OrdinalIgnoreCase);

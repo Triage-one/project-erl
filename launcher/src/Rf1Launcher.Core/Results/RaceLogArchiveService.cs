@@ -21,6 +21,7 @@ public sealed class RaceLogArchiveService : IDisposable
     private readonly object _watcherSync = new();
     private CancellationTokenSource? _debounceCts;
     private IReadOnlyList<string> _watchedDirectories = Array.Empty<string>();
+    private bool _paused;
     private bool _disposed;
 
     public string SavedLogsDirectory { get; }
@@ -440,7 +441,7 @@ public sealed class RaceLogArchiveService : IDisposable
                     {
                         IncludeSubdirectories = false,
                         NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite | NotifyFilters.Size,
-                        EnableRaisingEvents = true
+                        EnableRaisingEvents = !_paused
                     };
                     watcher.Created += OnWatcherEvent;
                     watcher.Changed += OnWatcherEvent;
@@ -479,12 +480,43 @@ public sealed class RaceLogArchiveService : IDisposable
         }
     }
 
+    public void SetPaused(bool paused)
+    {
+        lock (_watcherSync)
+        {
+            if (_disposed || _paused == paused)
+            {
+                return;
+            }
+
+            _paused = paused;
+            if (paused)
+            {
+                _debounceCts?.Cancel();
+                _debounceCts?.Dispose();
+                _debounceCts = null;
+            }
+
+            foreach (var watcher in _watchers)
+            {
+                try
+                {
+                    watcher.EnableRaisingEvents = !paused;
+                }
+                catch
+                {
+                    // Non-fatal
+                }
+            }
+        }
+    }
+
     private void OnWatcherEvent(object sender, FileSystemEventArgs e)
     {
         CancellationTokenSource cts;
         lock (_watcherSync)
         {
-            if (_disposed)
+            if (_disposed || _paused)
             {
                 return;
             }

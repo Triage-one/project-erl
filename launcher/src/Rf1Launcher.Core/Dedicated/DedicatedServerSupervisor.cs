@@ -57,6 +57,7 @@ public sealed class DedicatedServerSupervisor : IDisposable
     private static readonly string[] DedicatedRootFiles =
     [
         "rFactor Dedicated.exe",
+        "rFactor.exe",
         "binkw32.dll",
         "mss32.dll",
         "libmysql.dll",
@@ -75,6 +76,17 @@ public sealed class DedicatedServerSupervisor : IDisposable
     private DateTimeOffset? _startedUtc;
     private bool _hasJoinPassword;
     private string? _activeJoinPassword;
+    private nint? _activeServerAffinityMask;
+
+    /// <summary>
+    /// Whether the supervised local dedicated server process is currently running.
+    /// </summary>
+    public bool IsRunning => _process is { HasExited: false };
+
+    /// <summary>
+    /// CPU affinity bitmask assigned to the running local dedicated server, if any.
+    /// </summary>
+    public nint? ActiveServerAffinityMask => IsRunning ? _activeServerAffinityMask : null;
 
     /// <summary>
     /// Active plaintext join password for the currently running local server instance, if set.
@@ -103,7 +115,8 @@ public sealed class DedicatedServerSupervisor : IDisposable
 
     /// <summary>
     /// Builds the explicit CLI argument string for <c>rFactor Dedicated.exe</c> with mandatory literal quotes
-    /// around <c>+profile</c> (rFactor 1 parses <c>+profile "</c> literally and has no <c>+mod</c> switch).
+    /// around <c>+profile</c> (rFactor 1 parses <c>+profile "</c> literally and has no <c>+mod</c> switch)
+    /// and <c>+fullproc</c> so rFactor 1 does not self-pin to Logical Core 0.
     /// </summary>
     public static string BuildDedicatedArguments(string profile, int maxPlayers)
     {
@@ -113,7 +126,41 @@ public sealed class DedicatedServerSupervisor : IDisposable
             throw new ArgumentOutOfRangeException(nameof(maxPlayers), "MaxPlayers must be positive.");
         }
 
-        return $"+profile \"{profile}\" +maxplayers {maxPlayers} +oneclick";
+        return $"+profile \"{profile}\" +maxplayers {maxPlayers} +oneclick +fullproc";
+    }
+
+    /// <summary>
+    /// Computes a dedicated non-Core-0 logical-core affinity mask (upper 2 logical cores) for
+    /// <c>rFactor Dedicated.exe</c> on systems with at least 4 logical processors.
+    /// </summary>
+    public static nint? ComputeDedicatedAffinityMask(int processorCount)
+    {
+        if (processorCount < 4)
+        {
+            return null;
+        }
+
+        var usableBits = Math.Min(processorCount, 63);
+        var mask = (1L << (usableBits - 1)) | (1L << (usableBits - 2));
+        return (nint)mask;
+    }
+
+    /// <summary>
+    /// Computes a disjoint non-Core-0 logical-core affinity mask for the local host's <c>rFactor.exe</c>
+    /// client so it never shares Logical Core 0 or the Dedicated Server's cores.
+    /// </summary>
+    public static nint? ComputeClientDisjointAffinityMask(int processorCount)
+    {
+        var serverMask = ComputeDedicatedAffinityMask(processorCount);
+        if (!serverMask.HasValue)
+        {
+            return null;
+        }
+
+        var usableBits = Math.Min(processorCount, 63);
+        var allMask = usableBits == 63 ? long.MaxValue : ((1L << usableBits) - 1L);
+        var clientMask = allMask & ~1L & ~(long)serverMask.Value;
+        return clientMask != 0 ? (nint)clientMask : null;
     }
 
     /// <summary>
@@ -278,14 +325,21 @@ public sealed class DedicatedServerSupervisor : IDisposable
         var exePath = Path.Combine(runtimeDir, "rFactor Dedicated.exe");
 
         // Update isolated Multiplayer.ini: clear Join Password when blank/null (no forced auto-password),
-        // and store the trimmed manual password when explicitly provided.
+        // store the trimmed manual password when explicitly provided, and apply Radmin/WAN-safe bandwidth caps
+        // + disable dead ISI matchmaker polling while preserving Dedicated Target Rate (250 Hz).
         _configManager.UpdateMultiplayerIni(
             runtimeDir,
             options.Profile,
             joinPassword: effectiveJoinPassword,
             maxMpPlayers: options.MaxPlayers,
             portStart: options.GamePort,
-            queryPortStart: options.QueryPort);
+            queryPortStart: options.QueryPort,
+            netConnectionType: 6,
+            upstreamRatedKbps: 8000,
+            downstreamRatedKbps: 16000,
+            maxDataPerClient: 256,
+            lessenRestrictions: 0,
+            disableLegacyMatchmakerPolling: true);
 
         _hasJoinPassword = effectiveJoinPassword.Length > 0;
         _activeJoinPassword = _hasJoinPassword ? effectiveJoinPassword : null;
@@ -296,9 +350,10 @@ public sealed class DedicatedServerSupervisor : IDisposable
             : $"{options.ModName}.rfm";
         _configManager.UpdatePlayerPlr(runtimeDir, options.Profile, gameDescription: modRfm);
 
-        // Ensure isolated server rfeweather.ini has UDP broadcast on 1975 and non-kicking visual checks (=0)
-        // so RFEWeather.dll never randomly kicks clients over Special FX / Shadow performance presets.
+        // Ensure isolated server rfeweather.ini and RFETire.ini have all kick/DQ gates disabled (=0)
+        // while preserving BroadcastPort=1975.
         RfactorConfigManager.EnsureRfeWeatherConfig(runtimeDir);
+        RfactorConfigManager.EnsureRfeTireConfig(runtimeDir);
 
         // Enforce standing-start defaults in isolated dedicated runtime
         var isolatedPlrPath = Path.Combine(runtimeDir, "UserData", options.Profile, $"{options.Profile}.plr");
@@ -325,6 +380,33 @@ public sealed class DedicatedServerSupervisor : IDisposable
         if (_process is null)
         {
             return Task.FromResult(false);
+        }
+
+        _activeServerAffinityMask = null;
+        if (OperatingSystem.IsWindows())
+        {
+            try
+            {
+                _process.PriorityClass = ProcessPriorityClass.AboveNormal;
+            }
+            catch
+            {
+                // Best-effort priority boost.
+            }
+
+            var affinityMask = ComputeDedicatedAffinityMask(Environment.ProcessorCount);
+            if (affinityMask.HasValue)
+            {
+                try
+                {
+                    _process.ProcessorAffinity = affinityMask.Value;
+                    _activeServerAffinityMask = affinityMask.Value;
+                }
+                catch
+                {
+                    // Best-effort affinity isolation.
+                }
+            }
         }
 
         _options = options;
@@ -418,6 +500,7 @@ public sealed class DedicatedServerSupervisor : IDisposable
         _startedUtc = null;
         _hasJoinPassword = false;
         _activeJoinPassword = null;
+        _activeServerAffinityMask = null;
 
         if (proc is null)
         {
@@ -455,6 +538,7 @@ public sealed class DedicatedServerSupervisor : IDisposable
         _startedUtc = null;
         _hasJoinPassword = false;
         _activeJoinPassword = null;
+        _activeServerAffinityMask = null;
 
         if (proc is null)
         {

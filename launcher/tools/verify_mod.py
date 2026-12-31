@@ -891,6 +891,10 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
         errors.append("[rfe] RaceCastPlugin.dll still present in Plugins\\")
 
     rfe_weather_kv = parse_kv_lines(read_text(PLUGINS_DIR / "RFE" / "Config" / "rfeweather.ini"))
+    if rfe_weather_kv.get("rfeweatherminimumversion", [""])[0] != "0":
+        errors.append(
+            f"[rfe] RFEWeatherMinimumVersion={rfe_weather_kv.get('rfeweatherminimumversion')} (expected '0' to prevent RFEWeather version auto-DQ kicks)"
+        )
     if rfe_weather_kv.get("rfeweatherminimumfxsettings", [""])[0] != "0":
         errors.append(
             f"[rfe] RFEWeatherMinimumFXSettings={rfe_weather_kv.get('rfeweatherminimumfxsettings')} (expected '0' to prevent random RFE visual-setting kicks)"
@@ -906,6 +910,12 @@ def check_rfe_plugins(errors: list[str], report_lines: list[str]) -> None:
     for w_mode in ("quick weather", "multi weather", "pract weather", "gprix weather", "champ weather"):
         if rfe_weather_kv.get(w_mode, [""])[0] != "0":
             errors.append(f"[rfe] {w_mode}={rfe_weather_kv.get(w_mode)} (expected '0' Sunny)")
+
+    rfe_tire_kv = parse_kv_lines(read_text(PLUGINS_DIR / "RFE" / "Config" / "RFETire.ini"))
+    if rfe_tire_kv.get("rfetireminimumversion", [""])[0] != "0":
+        errors.append(
+            f"[rfe] RFETireMinimumVersion={rfe_tire_kv.get('rfetireminimumversion')} (expected '0' to prevent RFETire version auto-DQ kicks)"
+        )
 
     # Check _backup_tyre_thermal_20261215 backup files exist
     if not SKIP_BACKUPS:

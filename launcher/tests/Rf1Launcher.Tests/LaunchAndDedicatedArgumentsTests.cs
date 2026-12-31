@@ -79,12 +79,42 @@ public sealed class LaunchAndDedicatedArgumentsTests
     }
 
     [Fact]
-    public void BuildDedicatedArguments_EmitsQuotedProfileMaxPlayersOneClick_WithoutModSwitch()
+    public void BuildDedicatedArguments_EmitsQuotedProfileMaxPlayersOneClickFullProc_WithoutModSwitch()
     {
         var args = DedicatedServerSupervisor.BuildDedicatedArguments("Server", 30);
 
-        Assert.Equal("+profile \"Server\" +maxplayers 30 +oneclick", args);
+        Assert.Equal("+profile \"Server\" +maxplayers 30 +oneclick +fullproc", args);
         Assert.DoesNotContain("+mod", args, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void ComputeAffinityMasks_ReturnsNullBelowFourCores(int cpuCount)
+    {
+        Assert.Null(DedicatedServerSupervisor.ComputeDedicatedAffinityMask(cpuCount));
+        Assert.Null(DedicatedServerSupervisor.ComputeClientDisjointAffinityMask(cpuCount));
+    }
+
+    [Theory]
+    [InlineData(4)]
+    [InlineData(8)]
+    [InlineData(16)]
+    [InlineData(32)]
+    [InlineData(64)]
+    public void ComputeAffinityMasks_AreNonCoreZeroAndDisjointOnFourPlusCores(int cpuCount)
+    {
+        var serverMask = DedicatedServerSupervisor.ComputeDedicatedAffinityMask(cpuCount);
+        var clientMask = DedicatedServerSupervisor.ComputeClientDisjointAffinityMask(cpuCount);
+
+        Assert.True(serverMask.HasValue);
+        Assert.True(clientMask.HasValue);
+        Assert.Equal(0L, (long)serverMask!.Value & 1L);
+        Assert.Equal(0L, (long)clientMask!.Value & 1L);
+        Assert.Equal(0L, (long)serverMask.Value & (long)clientMask.Value);
+        Assert.NotEqual(0L, (long)serverMask.Value);
+        Assert.NotEqual(0L, (long)clientMask.Value);
     }
 
     [Theory]

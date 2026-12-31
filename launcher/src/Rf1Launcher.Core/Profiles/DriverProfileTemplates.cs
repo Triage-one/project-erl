@@ -281,7 +281,7 @@ Mipmap LOD Bias="0.00000"
 Allow HUD in cockpit="1"
 Allow Swingman in Pitlane="1"
 Display Icons="2" // Icons displayed if HUD is off: 0 = none, 1 = flags only, 2 = all
-Auto Detail Framerate="120" // Details and visible vehicles will be automatically reduced (by up to half) if framerate is under this threshold (0 to disable)
+Auto Detail Framerate="0" // Details and visible vehicles will be automatically reduced (by up to half) if framerate is under this threshold (0 to disable)
 Max Framerate="0" // 0 to disable, for regular exe only, see multiplayer.ini for dedicated server framerate, new: use negative values for alternate timing
 Delay Video Swap="0" // Whether to delay video swap if card is busy - this should only be used if framerate clearly improves - otherwise it is only delaying response time
 Always Rebuild HAT="0" // Build HAT database everytime tracks are loaded (for development purposes)
@@ -820,9 +820,9 @@ FFB Joy[02] Axis[07] Spring Coefficient Neg="0.00000" // DirectInput Coefficient
 //[[gMa1.002f (c)2007    ]] [[            ]]
 [MULTIPLAYER]
 [ Multiplayer General Options ]
-Net Connection Type="5" // 0=28k, 1=56k, 2=ISDN, 3=128kbps cable/dsl 4=256kbps cable/dsl, 5=LAN, 6=custom
-Upstream Rated KBPS="5000" // Rated uploading speed of connection, in kilobits per second
-Downstream Rated KBPS="5000" // Rated downloading speed of connection, in kilobits per second
+Net Connection Type="6" // 0=28k, 1=56k, 2=ISDN, 3=128kbps cable/dsl 4=256kbps cable/dsl, 5=LAN, 6=custom
+Upstream Rated KBPS="8000" // Rated uploading speed of connection, in kilobits per second
+Downstream Rated KBPS="16000" // Rated downloading speed of connection, in kilobits per second
 Multiplayer Enum Type="0" // where to look for servers: 0=LAN, 1=Internet
 Net Flush Threshold="472" // threshold for auto-accumulation flush while building data chunks (default is standard MTU of 536, minus 64 bytes room for layer headers: 472)
 Net Join Timeout="150.00000" // How long to wait (without a response) before a game join will be considered a failure
@@ -850,14 +850,14 @@ Matchmaker TCP Port="39001" // TCP port to use when communicating with the Match
 Matchmaker UDP Port="39002" // UDP port to use when communicating with the Matchmaking Server
 Default IP Address="" // IP to show as default in the Add Game menu
 Enable Voice Chat="0" // Set to 1 if you want to turn on voice chat
-Buddy List Announce="1" // whether to allow other players to see what game you are in
-Auto Join Chat Server="1" // Whether to auto join to lobby chat during start up
+Buddy List Announce="0" // whether to allow other players to see what game you are in
+Auto Join Chat Server="0" // Whether to auto join to lobby chat during start up
 Spectator Mode="0" // Join games in spectator mode (rather than with a separate vehicle)
 Show Seating="0" // Show vehicle seating and status (driver/passenger/spectator) when vehicle labels are on
 Lobby Chat Nickname="" // Nickname to use in Lobby Chat, if this is blank player name will be used
-Live Updates="1" // whether to download news and UI elements on game load. (28.8s turn this off)
+Live Updates="0" // whether to download news and UI elements on game load. (28.8s turn this off)
 Auto Exit="0" // whether to automatically exit after leaving auto-hosted/auto-joined games
-RaceCast Auto Login="1" // whether to auto login to RaceCast on startup
+RaceCast Auto Login="0" // whether to auto login to RaceCast on startup
 
 [ Multiplayer Server Options ]
 Default Game Name="" // Name of last multiplayer game we hosted
@@ -897,7 +897,7 @@ Allow Hotswaps="0" // 0=drivers can only change at pitstops using the pit menu, 
 Allow Spectator Chat="1" // Whether to allow spectators to send chat messages
 Allow Passenger Chat="1" // Whether to allow passengers to send chat messages
 Max MP Players="31"
-Max Data Per Client="9999" // if desired, a per-client upload limit (in kbps) will be used if lower than the computed throttle rate
+Max Data Per Client="256" // if desired, a per-client upload limit (in kbps) will be used if lower than the computed throttle rate
 Unique Vehicle Check="0" // server setting, will check client vehicles to deny duplicates of the same vehicle
 Minimum AI="0" // server will ensure this number of AI, but only at the beginning of practice/qual sessions
 Maximum AI="32" // prevent more than this # of AI (there may be other limits)
@@ -926,7 +926,7 @@ RC Rank Minimum="0.00000" // Minimum normalized ranking (of given type) for peop
 RC Rank Maximum="1.00000" // Maximum normalized ranking (of given type) for people to join
 Unthrottle Prefix="_" // Prefix of any clients to be unthrottled (use with caution!)
 Unthrottle ID="-9999999" // Unique ID of client to be unthrottled (use with caution!)
-Lessen Restrictions="1" // Allows careful users to test the limits
+Lessen Restrictions="0" // Allows careful users to test the limits
 Join Password="" // Password for clients to join game
 MOTD="" // Message of the day
 """;

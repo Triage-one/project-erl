@@ -27,6 +27,7 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
     private WebApplication? _app;
     private string _gameHost = "127.0.0.1";
     private int _gamePort = 34397;
+    private int _queryPort = 34297;
     private string _modId = "F1_Challenge";
     private string _joinPassword = string.Empty;
     private string _manifestSha256 = string.Empty;
@@ -64,6 +65,7 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
         string modId,
         int gamePort,
         string joinPassword,
+        int? queryPort = null,
         CancellationToken ct = default)
     {
         await _lifecycleLock.WaitAsync(ct);
@@ -76,6 +78,9 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
 
             _modId = string.IsNullOrWhiteSpace(modId) ? "F1_Challenge" : modId.Trim();
             _gamePort = gamePort;
+            _queryPort = queryPort.HasValue
+                ? Math.Clamp(queryPort.Value, 1, 65535)
+                : Math.Clamp(gamePort - 100, 1025, 65535);
             _joinPassword = joinPassword ?? string.Empty;
             (_manifestVerified, _manifestSha256) = LoadManifestState(gameDir);
 
@@ -195,12 +200,11 @@ public sealed class BuiltInCompanionService : IAsyncDisposable, IDisposable
                     }
                 }
 
-                // Use the exact host the client connected to + rFactor 1's UDP Query Port (GamePort - 100, e.g. 34297).
+                // Use the exact host the client connected to + configured rFactor 1 UDP Query Port.
                 var connectHost = string.IsNullOrWhiteSpace(httpContext.Request.Host.Host)
                     ? _gameHost
                     : httpContext.Request.Host.Host;
-                var queryPort = Math.Clamp(_gamePort - 100, 1025, 65535);
-                var connectEndpoint = $"{connectHost}:{queryPort}";
+                var connectEndpoint = $"{connectHost}:{_queryPort}";
 
                 _logger.Log("JOIN_OK", ("Driver", driverName), ("IP", ip), ("Files", request.VerifiedFileCount), ("LAA", request.PeLargeAddressAware), ("RfeAlerts", request.RfeMismatches?.Count ?? 0), ("Endpoint", connectEndpoint));
                 return Results.Ok(new JoinTicketResponse(

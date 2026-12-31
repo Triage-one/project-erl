@@ -108,7 +108,7 @@ public sealed class DriverProfileServiceTests
         Assert.Equal("0", ak["Pitcrew Detail"]);
         Assert.Equal("4", ak["Special FX"]);
         Assert.Equal("20", ak["Max Visible Vehicles"]);
-        Assert.Equal("120", ak["Auto Detail Framerate"]);
+        Assert.Equal("0", ak["Auto Detail Framerate"]);
         Assert.Equal("2", ak["Rearview"]);
         Assert.Equal("34", ak["Vertical FOV Angle"]);
         Assert.Equal("7", ak["HUD"]);

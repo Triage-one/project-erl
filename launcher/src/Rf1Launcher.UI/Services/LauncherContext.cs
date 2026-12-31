@@ -61,6 +61,9 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(OnlineGateBlockReason))]
     private bool _hasPendingUpdate;
 
+    [ObservableProperty]
+    private bool _isGameRunning;
+
     public bool IsIntegrityVerified =>
         LastGateResult is { Passed: true } &&
         BadgeState is VerificationBadgeState.Verified or VerificationBadgeState.Locked;
@@ -321,6 +324,7 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
         }
         finally
         {
+            IsGameRunning = false;
             IsBusy = false;
         }
     }
@@ -350,6 +354,7 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
         }
 
         IsBusy = true;
+        IsGameRunning = true;
         BadgeState = VerificationBadgeState.Unknown;
         StatusMessage = string.IsNullOrWhiteSpace(connectEndpoint)
             ? Loc["Status_LaunchingSinglePlayer"]
@@ -357,6 +362,13 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
 
         try
         {
+            var localServerRunning = DedicatedSupervisor.IsRunning;
+            var effectiveUseFullProc = Settings.UseFullProc || localServerRunning;
+            var effectiveUseHighPrio = Settings.UseHighPrio && !localServerRunning;
+            nint? clientAffinity = localServerRunning
+                ? DedicatedServerSupervisor.ComputeClientDisjointAffinityMask(Environment.ProcessorCount)
+                : null;
+
             var options = new LaunchOptions(
                 GameDir: Settings.GameDir,
                 DriverProfile: Settings.DriverProfile,
@@ -367,11 +379,13 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
                 AuditDir: LauncherSettingsStore.AuditLogsDirectory,
                 RuntimePolicy: BuildRuntimePolicy(),
                 DirectJoinPassword: directPassword,
-                UseFullProc: Settings.UseFullProc,
-                UseHighPrio: Settings.UseHighPrio,
+                UseFullProc: effectiveUseFullProc,
+                UseHighPrio: effectiveUseHighPrio,
                 EnableTurkishGameTranslation: Settings.UseTurkishGameTranslation,
                 EnableInGameHud: Settings.EnableInGameHud,
-                HudDirectory: string.IsNullOrWhiteSpace(Settings.HudDirectory) ? null : Settings.HudDirectory);
+                HudDirectory: string.IsNullOrWhiteSpace(Settings.HudDirectory) ? null : Settings.HudDirectory,
+                ProcessorAffinity: clientAffinity,
+                ForceNormalPriority: localServerRunning);
 
             var companion = string.IsNullOrWhiteSpace(companionUrl) ? null : CompanionClient;
             var result = await Task.Run(
@@ -434,6 +448,7 @@ public sealed partial class LauncherContext : ObservableObject, IDisposable
         }
         finally
         {
+            IsGameRunning = false;
             IsBusy = false;
         }
     }

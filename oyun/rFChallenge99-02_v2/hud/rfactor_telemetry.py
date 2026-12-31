@@ -8,6 +8,7 @@ import ctypes as c
 from ctypes import wintypes as w
 import math
 import struct
+import threading
 import time
 
 MAP_NAME = '$rFactorShared$'
@@ -49,6 +50,88 @@ def decode_pedals(data):
     return (brake, throttle), (clock, delta)
 
 
+class _SharedMemoryHub:
+    """Single-producer snapshot cache shared across all HUD overlay threads.
+
+    Avoids 7 overlay threads each calling OpenFileMappingW/MapViewOfFile/UnmapViewOfFile/CloseHandle
+    hundreds of times per second. Preserves the non-owning contract (handle is closed immediately
+    after each refresh so a defunct game's mapping is never kept alive).
+    """
+    REFRESH_PERIOD_S = 1.0 / 120.0
+    MISSING_BACKOFF_S = 0.05
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._kernel = None
+        self._entries = {}
+
+    def _ensure_kernel(self):
+        if self._kernel is None:
+            k = c.WinDLL('kernel32', use_last_error=True)
+            k.OpenFileMappingW.argtypes = [w.DWORD, w.BOOL, w.LPCWSTR]
+            k.OpenFileMappingW.restype = w.HANDLE
+            k.MapViewOfFile.argtypes = [w.HANDLE, w.DWORD, w.DWORD, w.DWORD, c.c_size_t]
+            k.MapViewOfFile.restype = c.c_void_p
+            k.UnmapViewOfFile.argtypes = [c.c_void_p]
+            k.CloseHandle.argtypes = [w.HANDLE]
+            self._kernel = k
+        return self._kernel
+
+    @property
+    def kernel(self):
+        with self._lock:
+            return self._ensure_kernel()
+
+    def read_snapshot(self, name, min_size):
+        """Return (status_code, bytes_or_none, ctypes_buf_or_none) where status_code is 'ok' | 'missing' | 'map_error' | 'updating'."""
+        now = time.monotonic()
+        with self._lock:
+            kernel = self._ensure_kernel()
+            entry = self._entries.get(name)
+            if entry is not None:
+                ts, status, raw, buf = entry
+                ttl = self.MISSING_BACKOFF_S if status == 'missing' else self.REFRESH_PERIOD_S
+                if (now - ts) < ttl and (status != 'ok' or (raw is not None and len(raw) >= min_size)):
+                    return status, raw, buf
+
+            capture_size = max(FULL_SNAPSHOT_SIZE, min_size)
+            handle = kernel.OpenFileMappingW(4, False, name)
+            if not handle:
+                self._entries[name] = (now, 'missing', None, None)
+                return 'missing', None, None
+
+            pointer = None
+            try:
+                pointer = kernel.MapViewOfFile(handle, 4, 0, 0, capture_size)
+                if not pointer:
+                    pointer = kernel.MapViewOfFile(handle, 4, 0, 0, min_size)
+                    capture_size = min_size
+                if not pointer:
+                    self._entries[name] = (now, 'map_error', None, None)
+                    return 'map_error', None, None
+
+                previous = c.string_at(pointer, capture_size)
+                for _ in range(3):
+                    data = c.string_at(pointer, capture_size)
+                    if data == previous:
+                        break
+                    previous = data
+                else:
+                    self._entries[name] = (now, 'updating', None, None)
+                    return 'updating', None, None
+
+                buf = (c.c_char * len(data)).from_buffer_copy(data)
+                self._entries[name] = (now, 'ok', data, buf)
+                return 'ok', data, buf
+            finally:
+                if pointer:
+                    kernel.UnmapViewOfFile(pointer)
+                kernel.CloseHandle(handle)
+
+
+_SHARED_MEMORY_HUB = _SharedMemoryHub()
+
+
 class RFactorPedals:
     snapshot_size = SNAPSHOT_SIZE
     decode = staticmethod(decode_pedals)
@@ -61,13 +144,7 @@ class RFactorPedals:
 
     def __init__(self, name=MAP_NAME):
         self.name = name
-        self.kernel = c.WinDLL('kernel32', use_last_error=True)
-        self.kernel.OpenFileMappingW.argtypes = [w.DWORD, w.BOOL, w.LPCWSTR]
-        self.kernel.OpenFileMappingW.restype = w.HANDLE
-        self.kernel.MapViewOfFile.argtypes = [w.HANDLE, w.DWORD, w.DWORD, w.DWORD, c.c_size_t]
-        self.kernel.MapViewOfFile.restype = c.c_void_p
-        self.kernel.UnmapViewOfFile.argtypes = [c.c_void_p]
-        self.kernel.CloseHandle.argtypes = [w.HANDLE]
+        self.kernel = _SHARED_MEMORY_HUB.kernel
         self.stamp = None
         self.updated = 0
         self._last_in_car_at = 0.0
@@ -115,10 +192,57 @@ class RFactorPedals:
     def copy_snapshot(self, pointer):
         return c.string_at(pointer, self.snapshot_size)
 
+    def _decode_and_update(self, data):
+        self.raw_snapshot = data
+        values, stamp = self.decode(data)
+        now = time.monotonic()
+        if values is None:
+            return self._handle_transient_dropout(now, 'Piste cik / surusu baslat')
+        if stamp != self.stamp:
+            self.stamp, self.updated = stamp, now
+        if now - self.updated > 1.5:
+            # The plugin writes inRealtime only from its update callbacks;
+            # after ExitRealtime they can stop with the flag still set, so
+            # frozen telemetry means the monitor/garage (or a pause).
+            self.in_car = False
+            self._last_in_car_at = 0.0
+            self._last_values = None
+            self._last_raw_snapshot = None
+            self._clear_scoring_hold()
+            self.status = 'Telemetri duraklatildi'
+            return None
+        self.in_car = True
+        self._last_in_car_at = now
+        self._last_values = values
+        self._last_raw_snapshot = data
+        self.status = 'rF'
+        return values
+
     def read(self):
         # Open existing mapping only: never create a fake producer or keep a
         # defunct game's mapping alive between frames/restarts.
         self.raw_snapshot = None
+        if self.kernel is _SHARED_MEMORY_HUB.kernel:
+            status, cached, buf = _SHARED_MEMORY_HUB.read_snapshot(self.name, self.snapshot_size)
+            if status == 'missing':
+                self.stamp = None
+                self.in_car = False
+                self._clear_scoring_hold()
+                self.status = 'rFactor / eklenti bekleniyor'
+                return None
+            if status == 'map_error':
+                return self._handle_transient_dropout(time.monotonic(), 'Telemetri acilamadi')
+            if status == 'updating' or cached is None or buf is None:
+                return self._handle_transient_dropout(time.monotonic(), 'Telemetri guncelleniyor')
+            try:
+                if type(self).copy_snapshot is RFactorPedals.copy_snapshot:
+                    data = cached[:self.snapshot_size]
+                else:
+                    data = self.copy_snapshot(c.addressof(buf))
+                return self._decode_and_update(data)
+            except ValueError as exc:
+                return self._handle_transient_dropout(time.monotonic(), str(exc))
+
         handle = self.kernel.OpenFileMappingW(4, False, self.name)
         if not handle:
             self.stamp = None
@@ -141,30 +265,7 @@ class RFactorPedals:
                 previous = data
             else:
                 return self._handle_transient_dropout(time.monotonic(), 'Telemetri guncelleniyor')
-            self.raw_snapshot = data
-            values, stamp = self.decode(data)
-            now = time.monotonic()
-            if values is None:
-                return self._handle_transient_dropout(now, 'Piste cik / surusu baslat')
-            if stamp != self.stamp:
-                self.stamp, self.updated = stamp, now
-            if now-self.updated > 1.5:
-                # The plugin writes inRealtime only from its update callbacks;
-                # after ExitRealtime they can stop with the flag still set, so
-                # frozen telemetry means the monitor/garage (or a pause).
-                self.in_car = False
-                self._last_in_car_at = 0.0
-                self._last_values = None
-                self._last_raw_snapshot = None
-                self._clear_scoring_hold()
-                self.status = 'Telemetri duraklatildi'
-                return None
-            self.in_car = True
-            self._last_in_car_at = now
-            self._last_values = values
-            self._last_raw_snapshot = data
-            self.status = 'rF'
-            return values
+            return self._decode_and_update(data)
         except ValueError as exc:
             return self._handle_transient_dropout(time.monotonic(), str(exc))
         finally:

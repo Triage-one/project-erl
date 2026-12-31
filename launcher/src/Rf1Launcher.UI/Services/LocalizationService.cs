@@ -270,6 +270,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Ded_ShowPassword"] = "GÖSTER",
         ["Ded_HidePassword"] = "GİZLE",
         ["Ded_RulesSection"] = "KURALLAR VE SÜRÜŞ YARDIMLARI",
+        ["Ded_RecordServerReplays"] = "Sunucu Tekrarlarını Kaydet (.Vcr)",
 
         // Integrity View
         ["Int_SectionTitle"] = "BÜTÜNLÜK VE İÇERİK DOĞRULAMA",
@@ -779,6 +780,7 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["Ded_ShowPassword"] = "SHOW",
         ["Ded_HidePassword"] = "HIDE",
         ["Ded_RulesSection"] = "RULES & DRIVING AIDS",
+        ["Ded_RecordServerReplays"] = "Record Server Replays (.Vcr)",
 
         // Integrity View
         ["Int_SectionTitle"] = "INTEGRITY & CONTENT VERIFICATION",

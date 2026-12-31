@@ -82,6 +82,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     private string? _watchedConfigDir;
     private string? _watchedPlrDir;
     private int _externalReloadQueued;
+    private bool _isSettingsTabActive;
 
     public ObservableCollection<string> AvailableProfiles { get; } = new();
     public ObservableCollection<ProfilePresetOption> ProfilePresets { get; } = new();
@@ -325,6 +326,15 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _pressedButtonsDisplayText = _loc["Set_CtrlNoButtons"];
         ReloadControlBindings(isExternalTrigger: false);
 
+        _context.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(LauncherContext.IsGameRunning))
+            {
+                UpdateControllerPollTimerState();
+                SetFileWatchersPaused(_context.IsGameRunning);
+            }
+        };
+
         _context.SettingsChanged += (_, _) =>
         {
             if (_isSavingSelf)
@@ -537,12 +547,71 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         {
             ScanControllers();
             ReloadControlBindings(isExternalTrigger: false);
-            _controllerPollTimer.Start();
+        }
+
+        UpdateControllerPollTimerState();
+    }
+
+    public void SetSettingsTabActive(bool isActive)
+    {
+        if (_isSettingsTabActive == isActive)
+        {
+            return;
+        }
+
+        _isSettingsTabActive = isActive;
+        if (isActive && SelectedCategoryIndex == 2 && !_context.IsGameRunning)
+        {
+            ScanControllers();
+            ReloadControlBindings(isExternalTrigger: false);
+        }
+
+        UpdateControllerPollTimerState();
+    }
+
+    private void UpdateControllerPollTimerState()
+    {
+        if (_isSettingsTabActive && SelectedCategoryIndex == 2 && !_context.IsGameRunning)
+        {
+            if (!_controllerPollTimer.IsEnabled)
+            {
+                _controllerPollTimer.Start();
+            }
         }
         else
         {
             CancelBindListening();
-            _controllerPollTimer.Stop();
+            if (_controllerPollTimer.IsEnabled)
+            {
+                _controllerPollTimer.Stop();
+            }
+        }
+    }
+
+    private void SetFileWatchersPaused(bool paused)
+    {
+        try
+        {
+            if (_configWatcher is not null)
+            {
+                _configWatcher.EnableRaisingEvents = !paused;
+            }
+        }
+        catch
+        {
+            // Non-fatal
+        }
+
+        try
+        {
+            if (_plrWatcher is not null)
+            {
+                _plrWatcher.EnableRaisingEvents = !paused;
+            }
+        }
+        catch
+        {
+            // Non-fatal
         }
     }
 
@@ -1090,7 +1159,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                     var w = new FileSystemWatcher(normalizedGameDir, "Config.ini")
                     {
                         NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
-                        EnableRaisingEvents = true
+                        EnableRaisingEvents = !_context.IsGameRunning
                     };
                     w.Changed += OnExternalDisplayGraphicsFileChanged;
                     w.Created += OnExternalDisplayGraphicsFileChanged;
@@ -1120,7 +1189,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
                     var w = new FileSystemWatcher(plrDir, "*.*")
                     {
                         NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
-                        EnableRaisingEvents = true
+                        EnableRaisingEvents = !_context.IsGameRunning
                     };
                     w.Changed += OnExternalDisplayGraphicsFileChanged;
                     w.Created += OnExternalDisplayGraphicsFileChanged;
@@ -1138,7 +1207,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
 
     private void OnExternalDisplayGraphicsFileChanged(object sender, FileSystemEventArgs e)
     {
-        if (DateTime.UtcNow < _suppressExternalReloadUntilUtc)
+        if (_context.IsGameRunning || DateTime.UtcNow < _suppressExternalReloadUntilUtc)
         {
             return;
         }

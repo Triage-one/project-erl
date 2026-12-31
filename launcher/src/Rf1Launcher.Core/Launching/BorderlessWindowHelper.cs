@@ -158,9 +158,9 @@ public static class BorderlessWindowHelper
     }
 
     /// <summary>
-    /// Runs a lightweight background watcher that keeps <paramref name="processId"/>'s window
-    /// borderless fullscreen across startup and D3D9 menu-to-track device resets.
-    /// Checks every 500ms for the first 15s, then every 2s until cancelled.
+    /// Runs a lightweight startup watcher that applies borderless edge-to-edge fullscreen
+    /// to <paramref name="processId"/>'s render window and stops polling once applied and
+    /// confirmed stable (avoiding continuous EnumWindows/GetWindowRect syscalls mid-race).
     /// </summary>
     public static async Task WatchAndApplyBorderlessAsync(int processId, CancellationToken ct)
     {
@@ -170,15 +170,31 @@ public static class BorderlessWindowHelper
         }
 
         var stopwatch = Stopwatch.StartNew();
+        var consecutiveApplied = 0;
         while (!ct.IsCancellationRequested)
         {
+            var applied = false;
             try
             {
-                TryApplyBorderless(processId);
+                applied = TryApplyBorderless(processId);
             }
             catch
             {
                 // Best-effort window styling must never crash the launcher lifecycle.
+            }
+
+            if (applied)
+            {
+                consecutiveApplied++;
+                // Allow a brief post-apply settle window for initial D3D9 startup, then stop polling.
+                if (consecutiveApplied >= 3 && stopwatch.Elapsed >= TimeSpan.FromSeconds(10))
+                {
+                    break;
+                }
+            }
+            else
+            {
+                consecutiveApplied = 0;
             }
 
             var delay = stopwatch.Elapsed < TimeSpan.FromSeconds(15)

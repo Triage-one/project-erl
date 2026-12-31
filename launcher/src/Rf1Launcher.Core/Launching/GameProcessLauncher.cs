@@ -32,7 +32,10 @@ public sealed record LaunchOptions(
     bool UseHighPrio = false,
     bool EnableTurkishGameTranslation = false,
     bool EnableInGameHud = false,
-    string? HudDirectory = null);
+    string? HudDirectory = null,
+    nint? ProcessorAffinity = null,
+    bool ForceNormalPriority = false,
+    TimeSpan? RuntimeScanInterval = null);
 
 /// <summary>
 /// Final outcome of a managed rFactor.exe launch session.
@@ -282,12 +285,13 @@ public sealed class GameProcessLauncher
             }
 
             // Build & validate CLI arguments before mutating Config.ini or starting rFactor.exe
+            var effectiveHighPrio = options.UseHighPrio && !options.ForceNormalPriority;
             var launchArgs = BuildLaunchArguments(
                 options.DriverProfile,
                 connectEndpoint,
                 joinPassword,
                 options.UseFullProc,
-                options.UseHighPrio);
+                effectiveHighPrio);
 
             // Apply Config.ini language and HUD WindowedMode=1 settings if Config.ini exists and differs
             previousWindowedModeToRestore = ApplyPreLaunchConfigIni(fullGameDir, options, onWarning);
@@ -308,6 +312,19 @@ public sealed class GameProcessLauncher
 
             using var process = Process.Start(psi)
                 ?? throw new InvalidOperationException("Failed to start rFactor.exe.");
+
+            if (OperatingSystem.IsWindows())
+            {
+                if (options.ForceNormalPriority)
+                {
+                    try { process.PriorityClass = ProcessPriorityClass.Normal; } catch { }
+                }
+
+                if (options.ProcessorAffinity.HasValue)
+                {
+                    try { process.ProcessorAffinity = options.ProcessorAffinity.Value; } catch { }
+                }
+            }
 
             onSessionLocked?.Invoke();
 
@@ -333,6 +350,7 @@ public sealed class GameProcessLauncher
             var monitor = new RuntimeIntegrityMonitor();
             using var monitorCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 
+            var runtimeScanInterval = options.RuntimeScanInterval ?? TimeSpan.FromSeconds(120);
             var monitorTask = Task.Run(() => RunMonitorAndHeartbeatLoopAsync(
                 process.Id,
                 fullGameDir,
@@ -344,6 +362,7 @@ public sealed class GameProcessLauncher
                 companionClient,
                 ticketId,
                 heartbeatInterval,
+                runtimeScanInterval,
                 rfeMismatches,
                 monitorCts.Token), CancellationToken.None);
 
@@ -761,30 +780,41 @@ public sealed class GameProcessLauncher
         CompanionClient? companionClient,
         string? ticketId,
         TimeSpan interval,
+        TimeSpan scanInterval,
         IReadOnlyList<RfeSettingMismatch>? rfeMismatches,
         CancellationToken ct)
     {
+        var effectiveScanInterval = scanInterval > TimeSpan.Zero ? scanInterval : TimeSpan.FromSeconds(120);
         var sentInitialRfeMismatches = false;
+        RuntimeScanResult? lastScan = null;
+        var lastScanUtc = DateTimeOffset.MinValue;
+
         while (!ct.IsCancellationRequested)
         {
-            RuntimeScanResult scan;
-            try
-            {
-                scan = monitor.ScanOnce(pid, gameDir, manifestPaths, policy);
-            }
-            catch (Exception)
+            var nowUtc = DateTimeOffset.UtcNow;
+            var shouldScan = lastScan is null || (nowUtc - lastScanUtc) >= effectiveScanInterval;
+            if (shouldScan)
             {
                 try
                 {
-                    await Task.Delay(interval, ct).ConfigureAwait(false);
+                    lastScan = monitor.ScanOnce(pid, gameDir, manifestPaths, policy);
+                    lastScanUtc = nowUtc;
                 }
-                catch (OperationCanceledException)
+                catch (Exception)
                 {
-                    break;
+                    try
+                    {
+                        await Task.Delay(interval, ct).ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        break;
+                    }
+                    continue;
                 }
-                continue;
             }
 
+            var scan = lastScan!;
             if (!string.IsNullOrWhiteSpace(companionUrl) && companionClient is not null && !string.IsNullOrWhiteSpace(ticketId))
             {
                 try
