@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var ver = asm.GetName().Version;
-        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.1";
+        return ver is not null ? $"v{ver.Major}.{ver.Minor}.{ver.Build}" : "v4.1.2";
     }
 
     public bool IsTurkish => Loc.IsTurkish;

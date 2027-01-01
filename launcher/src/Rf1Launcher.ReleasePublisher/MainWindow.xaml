@@ -98,7 +98,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Version / Tag" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
-                                <TextBox x:Name="VersionTagTextBox" Text="v4.1.1" FontFamily="{StaticResource MonoFont}" TextChanged="VersionTagTextBox_TextChanged" />
+                                <TextBox x:Name="VersionTagTextBox" Text="v4.1.2" FontFamily="{StaticResource MonoFont}" TextChanged="VersionTagTextBox_TextChanged" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Mod ID" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
@@ -107,7 +107,7 @@
                         </Grid>
 
                         <TextBlock Text="Release Title" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
-                        <TextBox x:Name="ReleaseTitleTextBox" Text="F1 Challenge 99-02 v4.1.1" Margin="0,0,0,8" />
+                        <TextBox x:Name="ReleaseTitleTextBox" Text="F1 Challenge 99-02 v4.1.2" Margin="0,0,0,8" />
 
                         <TextBlock Text="Release Notes" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,3" />
                         <TextBox x:Name="ReleaseNotesTextBox"
